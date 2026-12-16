@@ -1,76 +1,71 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>GANHAPOSTA | Central de palpites</title>
-<style>
-:root{--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#293950;--text:#f4f7fb;--muted:#9aabc0;--green:#22c55e;--green2:#16a34a;--gold:#f5c451}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{background:#101a2a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.wrap{max-width:1050px;margin:auto;padding:0 16px}
-.top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;font-size:23px;letter-spacing:.4px}.brand span{color:#4ade80}
-.demo{font-size:11px;color:#052e16;background:#86efac;padding:5px 9px;border-radius:20px;font-weight:800}
-.balance{font-size:13px;color:var(--muted);text-align:right}.balance b{display:block;color:#86efac;font-size:16px;margin-top:3px}
-nav{display:flex;gap:8px;padding:0 0 12px;overflow:auto}nav a{white-space:nowrap;color:#c5d1df;text-decoration:none;background:var(--panel2);padding:9px 13px;border-radius:8px;font-size:13px}
-.hero{margin:22px 0;background:linear-gradient(120deg,#123b2b,#14283a 65%,#1a2940);border:1px solid #28533e;border-radius:16px;padding:22px}
-.hero small{color:#86efac;font-weight:800;letter-spacing:1px}.hero h1{font-size:27px;margin:9px 0}.hero p{color:#c4d3df;line-height:1.5;margin:0;max-width:620px}
-.notice{font-size:12px;color:#d6e2ef;background:#17263a;border:1px solid var(--line);padding:11px 13px;border-radius:10px;margin:14px 0 20px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
-.section-title{font-size:18px;margin:0 0 12px}.filters{display:flex;gap:8px;margin-bottom:12px}.filters button{border:1px solid var(--line);background:var(--panel);color:#dce6f2;border-radius:20px;padding:8px 12px}
-.match{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:11px}
-.matchhead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:14px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;font-weight:700}.teams .vs{color:var(--muted);font-size:11px}.team{font-size:14px}
-.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.odd{background:#1c2c43;border:1px solid #344963;color:white;border-radius:9px;padding:10px 4px;cursor:pointer}.odd small{display:block;color:#aebdd0;font-size:11px;margin-bottom:5px}.odd b{color:#86efac;font-size:15px}.odd.selected{border-color:var(--green);background:#173d2d;box-shadow:0 0 0 1px var(--green)}
-.slip{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;position:sticky;top:130px}.slip h2{font-size:17px;margin:0 0 12px}.empty{color:var(--muted);font-size:13px;line-height:1.5;background:#1a2940;padding:14px;border-radius:9px}
-.pick{font-size:12px;background:#1a2940;padding:10px;border-radius:8px;margin-bottom:8px}.pick strong{display:block;margin-bottom:4px}.pick button{float:right;border:0;background:transparent;color:#fca5a5;font-size:17px}
-label{display:block;color:var(--muted);font-size:12px;margin:14px 0 6px}input{width:100%;background:#0b1524;border:1px solid var(--line);border-radius:8px;color:white;padding:11px;font-size:15px}
-.calc{display:flex;justify-content:space-between;font-size:13px;margin-top:12px;color:var(--muted)}.calc b{color:#fff}.return b{color:#86efac;font-size:18px}
-.primary{width:100%;border:0;background:var(--green2);color:white;font-weight:800;padding:12px;border-radius:9px;margin-top:14px;cursor:pointer}.primary:disabled{opacity:.4;cursor:not-allowed}
-.history{margin:26px 0}.history-item{padding:11px;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin-bottom:8px;font-size:12px;color:#cbd5e1}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:11px;padding:22px 0;margin-top:25px;line-height:1.6}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.slip{position:static}.hero h1{font-size:23px}.balance{font-size:11px}.brand{font-size:20px}}
-</style>
-</head>
-<body>
-<header><div class="wrap">
- <div class="top"><div class="brand">GANHA<span>POSTA</span> <span class="demo">DEMO</span></div><div class="balance">SALDO VIRTUAL<b id="balance">R$ 1.000,00</b></div></div>
- <nav><a href="#jogos">⚽ Futebol</a><a href="#boletim">🧾 Meu boletim</a><a href="#historico">📋 Histórico</a></nav>
-</div></header>
-<main class="wrap">
- <section class="hero"><small>SEU ESPAÇO DE PALPITES</small><h1>O jogo começa com um palpite.</h1><p>Explore partidas demonstrativas, escolha seus resultados e acompanhe seus palpites usando apenas saldo virtual.</p></section>
- <div class="notice">⚠️ <b>AMBIENTE DE DEMONSTRAÇÃO:</b> partidas e odds fictícias. Não aceita dinheiro real, depósitos ou saques. Nenhuma aposta real é realizada.</div>
- <div class="layout">
-  <section id="jogos"><h2 class="section-title">⚽ Jogos em destaque</h2><div class="filters"><button>Todos</button><button>Futebol</button></div>
-   <div id="matches"></div>
-  </section>
-  <aside class="slip" id="boletim"><h2>🧾 Boletim de palpites</h2><div id="picks"><div class="empty">Escolha uma odd em uma das partidas para adicionar seu palpite ao boletim.</div></div>
-   <label for="stake">Valor virtual (R$)</label><input id="stake" type="number" min="1" max="1000" step="1" value="10">
-   <div class="calc"><span>Odd total</span><b id="totalOdd">—</b></div><div class="calc return"><span>Retorno potencial</span><b id="potential">R$ 0,00</b></div>
-   <button class="primary" id="confirm" disabled>Registrar palpite demonstrativo</button>
-   <p style="color:var(--muted);font-size:10px;line-height:1.5">O valor é apenas virtual. O registro não representa uma aposta financeira.</p>
-  </aside>
- </div>
- <section class="history" id="historico"><h2 class="section-title">📋 Histórico de demonstração</h2><div id="historyList" class="empty">Seus palpites simulados aparecerão aqui.</div></section>
-</main>
-<footer><div class="wrap">GANHAPOSTA • Projeto demonstrativo independente. Não é uma casa de apostas e não oferece jogos de azar ou transações financeiras. Times, partidas e odds desta versão são fictícios.</div></footer>
-<script>
-const games=[
- {id:1,league:"LIGA DEMONSTRATIVA • 16:00",home:"Estrela FC",away:"União Azul",odds:[1.85,3.20,2.10]},
- {id:2,league:"TORNEIO FICTÍCIO • 18:30",home:"Atlético Vale",away:"Real do Norte",odds:[2.00,3.10,1.95]},
- {id:3,league:"COPA DE TESTE • 20:00",home:"Porto Verde",away:"Vila Nova",odds:[1.70,3.60,2.40]}
-];
-const labels=["Casa","Empate","Fora"];let picks=[];let balance=1000;let history=[];
-const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function renderGames(){document.getElementById("matches").innerHTML=games.map(g=>`<article class="match"><div class="matchhead"><span>⚽ ${g.league}</span><span>FICTÍCIO</span></div><div class="teams"><div class="team">${g.home}</div><div class="vs">VS</div><div class="team">${g.away}</div></div><div class="odds">${g.odds.map((o,i)=>{let selected=picks.some(p=>p.gameId===g.id&&p.index===i);return `<button class="odd ${selected?'selected':''}" onclick="togglePick(${g.id},${i})"><small>${labels[i]}</small><b>${o.toFixed(2)}</b></button>`}).join("")}</div></article>`).join("")}
-function togglePick(id,index){let g=games.find(x=>x.id===id);let existing=picks.findIndex(p=>p.gameId===id);if(existing>=0&&picks[existing].index===index){picks.splice(existing,1)}else{if(existing>=0)picks.splice(existing,1);picks.push({gameId:id,index,home:g.home,away:g.away,label:labels[index],odd:g.odds[index]})}render()}
-function renderSlip(){let box=document.getElementById("picks");if(!picks.length){box.innerHTML='<div class="empty">Escolha uma odd em uma das partidas para adicionar seu palpite ao boletim.</div>'}else{box.innerHTML=picks.map((p,i)=>`<div class="pick"><button aria-label="Remover" onclick="removePick(${i})">×</button><strong>${p.home} x ${p.away}</strong>${p.label} • Odd ${p.odd.toFixed(2)}</div>`).join("")}
-let odd=picks.reduce((a,p)=>a*p.odd,1);let stake=Math.max(0,Number(document.getElementById("stake").value)||0);document.getElementById("totalOdd").textContent=picks.length?odd.toFixed(2):"—";document.getElementById("potential").textContent=money(picks.length?odd*stake:0);document.getElementById("confirm").disabled=!picks.length||stake<=0||stake>balance}
-function removePick(i){picks.splice(i,1);render()}
-function render(){renderGames();renderSlip();document.getElementById("balance").textContent=money(balance)}
-document.getElementById("stake").addEventListener("input",renderSlip);
-document.getElementById("confirm").addEventListener("click",()=>{let stake=Number(document.getElementById("stake").value);if(!picks.length||stake<=0||stake>balance)return;let summary=picks.map(p=>`${p.home} x ${p.away}: ${p.label}`).join(" | ");let odd=picks.reduce((a,p)=>a*p.odd,1);balance-=stake;history.unshift({summary,stake,odd,ret:stake*odd});picks=[];document.getElementById("stake").value=10;render();document.getElementById("historyList").innerHTML=history.map(h=>`<div class="history-item"><b>${h.summary}</b><br>Valor virtual: ${money(h.stake)} • Odd: ${h.odd.toFixed(2)} • Retorno potencial: ${money(h.ret)}</div>`).join("");});
-render();
-</script>
-</body></html>
+G GANHA
+POSTA
+Início
+Jogos
+Campeonatos
+Palpites
+● CENTRAL ESPORTIVA
+INFORMAÇÃO • ANÁLISE • FUTEBOL
+O futebol acontece. Acompanhe cada jogo.
+Seu ponto de encontro com partidas, campeonatos e análises esportivas em um só lugar.
+Explorar partidas →
+PAINEL DO USUÁRIO
+R$ 1.000,00 saldo virtual
+Área demonstrativa para acompanhar palpites e estatísticas. Nenhuma transação ou aposta com dinheiro real.
+Partidas em destaque
+Acompanhe os confrontos e prepare suas análises.
+FUTEBOL
+Todos
+Brasileirão A
+Brasileirão B
+Libertadores
+Copa do Brasil
+Sul-Americana
+Champions
+Premier League
+La Liga
+🇧🇷 Brasileirão Série A
+Agenda ilustrativa
+⚫Time da casa
+VS
+⚪Visitante
+Consulte a programação oficial
+Pré-jogo
+🏆 Champions League
+Agenda ilustrativa
+🔵Time da casa
+VS
+🔴Visitante
+Consulte a programação oficial
+Pré-jogo
+🌎 Libertadores
+Agenda ilustrativa
+🟢Time da casa
+VS
+🟡Visitante
+Consulte a programação oficial
+Pré-jogo
+🏴 Premier League
+Agenda ilustrativa
+🔴Time da casa
+VS
+🔵Visitante
+Consulte a programação oficial
+Pré-jogo
+Campeonatos acompanhados
+Uma central organizada para encontrar as principais competições nacionais e internacionais.
+Brasileirão Série A
+Brasileirão Série B
+Copa do Brasil
+Libertadores
+Sul-Americana
+Champions League
+Premier League
+La Liga
+Outros campeonatos
+Central de palpites
+Em breve: análises pré-jogo, tendências, estatísticas e histórico de palpites para ajudar você a acompanhar cada confronto com mais informação.
+Análises esportivas
+GANHAPOSTA
+Futebol, informação e análise em um só lugar.
+Ambiente demonstrativo — saldo virtual, sem apostas ou transações com dinheiro real.
