@@ -370,5 +370,171 @@ document.querySelectorAll(".filter").forEach(button => {
   });
 });
 </script>
+  
+<style>
+#gp-login {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #080d0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#gp-login .login-box {
+  width: 100%;
+  max-width: 390px;
+  background: #111a16;
+  border: 1px solid #24553c;
+  border-radius: 16px;
+  padding: 28px;
+}
+#gp-login h2 { color: #00d68f; text-align: center; }
+#gp-login p { color: #91a49a; text-align: center; }
+#gp-login input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #26372e;
+  background: #080d0b;
+  color: white;
+  font-size: 16px;
+}
+#gp-login button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #00d68f;
+  color: #04130c;
+  font-weight: bold;
+  font-size: 16px;
+}
+#gp-login-message {
+  color: #00d68f !important;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#gp-user-area {
+  display: none;
+  padding: 12px;
+  margin: 15px 0;
+  background: #142019;
+  border: 1px solid #24553c;
+  border-radius: 10px;
+  color: white;
+}
+#gp-user-area button {
+  background: #26372e;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+</style>
+
+<div id="gp-login">
+  <div class="login-box">
+    <div class="logo" style="text-align:center">G<span style="color:#00d68f">GANHA</span>POSTA</div>
+    <h2>Acesse sua conta</h2>
+    <p>Entre com seu e-mail e senha.</p>
+    <form id="gp-login-form">
+      <input id="gp-email" type="email" placeholder="Seu e-mail" required>
+      <input id="gp-password" type="password" placeholder="Sua senha" required>
+      <button type="submit" id="gp-login-button">ENTRAR</button>
+    </form>
+    <p id="gp-login-message"></p>
+  </div>
+</div>
+
+<div id="gp-user-area">
+  <span id="gp-user-description"></span>
+  <button id="gp-logout" type="button">Sair</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const GP_SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
+const GP_SUPABASE_KEY = "COLE_SUA_PUBLISHABLE_KEY_AQUI";
+
+const gpSupabase = window.supabase.createClient(
+  GP_SUPABASE_URL,
+  GP_SUPABASE_KEY
+);
+
+const gpLogin = document.getElementById("gp-login");
+const gpMessage = document.getElementById("gp-login-message");
+const gpUserArea = document.getElementById("gp-user-area");
+
+async function gpCheckSession() {
+  const { data: { session } } = await gpSupabase.auth.getSession();
+
+  if (!session) {
+    gpLogin.style.display = "flex";
+    gpUserArea.style.display = "none";
+    return;
+  }
+
+  const { data: profile, error } = await gpSupabase
+    .from("profiles")
+    .select("role")
+    .eq("id", session.user.id)
+    .single();
+
+  if (error || !profile) {
+    gpMessage.textContent = "Não foi possível consultar seu perfil. Procure o administrador.";
+    await gpSupabase.auth.signOut();
+    gpLogin.style.display = "flex";
+    return;
+  }
+
+  gpLogin.style.display = "none";
+  gpUserArea.style.display = "block";
+  document.getElementById("gp-user-description").textContent =
+    "Acesso: " + profile.role + " | " + session.user.email;
+}
+
+document.getElementById("gp-login-form").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("gp-email").value.trim();
+  const password = document.getElementById("gp-password").value;
+  const button = document.getElementById("gp-login-button");
+
+  button.disabled = true;
+  button.textContent = "Entrando...";
+  gpMessage.textContent = "";
+
+  const { error } = await gpSupabase.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  button.disabled = false;
+  button.textContent = "ENTRAR";
+
+  if (error) {
+    gpMessage.textContent = "Não foi possível entrar. Confira seu e-mail e senha.";
+    return;
+  }
+
+  await gpCheckSession();
+});
+
+document.getElementById("gp-logout").addEventListener("click", async function() {
+  await gpSupabase.auth.signOut();
+  await gpCheckSession();
+});
+
+gpCheckSession();
+
+gpSupabase.auth.onAuthStateChange(() => {
+  gpCheckSession();
+});
+</script>
+
 </body>
 </html>
