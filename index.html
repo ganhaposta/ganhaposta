@@ -475,6 +475,8 @@ async function gpCheckSession() {
   if (!session) {
     gpLogin.style.display = "flex";
     gpUserArea.style.display = "none";
+    const gpAdmin = document.getElementById("gp-admin");
+gpAdmin.style.display = profile.role === "admin" ? "block" : "none";
     return;
   }
 
@@ -535,6 +537,24 @@ gpSupabase.auth.onAuthStateChange(() => {
   gpCheckSession();
 });
 </script>
-
+<!-- PAINEL ADMINISTRATIVO GANHAPOSTA -->
+<section id="gp-admin" style="display:none;max-width:1150px;margin:25px auto;padding:22px;background:#111a16;border:1px solid #24553c;border-radius:14px;color:white">
+  <h2 style="color:#00d68f">Painel Administrativo</h2>
+  <p>Bem-vindo à administração do GANHAPOSTA.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+    <div style="padding:18px;background:#17231d;border-radius:10px">
+      <h3>Cambistas</h3>
+      <p>Gerenciar contas de cambistas.</p>
+    </div>
+    <div style="padding:18px;background:#17231d;border-radius:10px">
+      <h3>Clientes</h3>
+      <p>Acompanhar clientes cadastrados.</p>
+    </div>
+    <div style="padding:18px;background:#17231d;border-radius:10px">
+      <h3>Bilhetes</h3>
+      <p>Consultar bilhetes demonstrativos.</p>
+    </div>
+  </div>
+</section>
 </body>
 </html>
