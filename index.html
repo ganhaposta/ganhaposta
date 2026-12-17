@@ -475,8 +475,7 @@ async function gpCheckSession() {
   if (!session) {
     gpLogin.style.display = "flex";
     gpUserArea.style.display = "none";
-    const gpAdmin = document.getElementById("gp-admin");
-gpAdmin.style.display = profile.role === "admin" ? "block" : "none";
+
     return;
   }
 
@@ -495,6 +494,8 @@ gpAdmin.style.display = profile.role === "admin" ? "block" : "none";
 
   gpLogin.style.display = "none";
   gpUserArea.style.display = "block";
+  const gpAdmin = document.getElementById("gp-admin");
+gpAdmin.style.display = profile.role === "admin" ? "block" : "none";
   document.getElementById("gp-user-description").textContent =
     "Acesso: " + profile.role + " | " + session.user.email;
 }
