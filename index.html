@@ -1,71 +1,374 @@
-G GANHA
-POSTA
-Início
-Jogos
-Campeonatos
-Palpites
-● CENTRAL ESPORTIVA
-INFORMAÇÃO • ANÁLISE • FUTEBOL
-O futebol acontece. Acompanhe cada jogo.
-Seu ponto de encontro com partidas, campeonatos e análises esportivas em um só lugar.
-Explorar partidas →
-PAINEL DO USUÁRIO
-R$ 1.000,00 saldo virtual
-Área demonstrativa para acompanhar palpites e estatísticas. Nenhuma transação ou aposta com dinheiro real.
-Partidas em destaque
-Acompanhe os confrontos e prepare suas análises.
-FUTEBOL
-Todos
-Brasileirão A
-Brasileirão B
-Libertadores
-Copa do Brasil
-Sul-Americana
-Champions
-Premier League
-La Liga
-🇧🇷 Brasileirão Série A
-Agenda ilustrativa
-⚫Time da casa
-VS
-⚪Visitante
-Consulte a programação oficial
-Pré-jogo
-🏆 Champions League
-Agenda ilustrativa
-🔵Time da casa
-VS
-🔴Visitante
-Consulte a programação oficial
-Pré-jogo
-🌎 Libertadores
-Agenda ilustrativa
-🟢Time da casa
-VS
-🟡Visitante
-Consulte a programação oficial
-Pré-jogo
-🏴 Premier League
-Agenda ilustrativa
-🔴Time da casa
-VS
-🔵Visitante
-Consulte a programação oficial
-Pré-jogo
-Campeonatos acompanhados
-Uma central organizada para encontrar as principais competições nacionais e internacionais.
-Brasileirão Série A
-Brasileirão Série B
-Copa do Brasil
-Libertadores
-Sul-Americana
-Champions League
-Premier League
-La Liga
-Outros campeonatos
-Central de palpites
-Em breve: análises pré-jogo, tendências, estatísticas e histórico de palpites para ajudar você a acompanhar cada confronto com mais informação.
-Análises esportivas
-GANHAPOSTA
-Futebol, informação e análise em um só lugar.
-Ambiente demonstrativo — saldo virtual, sem apostas ou transações com dinheiro real.
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GANHAPOSTA | Central Esportiva</title>
+<style>
+:root {
+  --bg: #080d0b;
+  --panel: #111a16;
+  --panel2: #17231d;
+  --green: #00d68f;
+  --green2: #00a96b;
+  --white: #f4f8f5;
+  --muted: #91a49a;
+  --border: #26372e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #0d1511;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav {
+  max-width: 1150px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.logo span { color: var(--green); }
+nav { display: flex; gap: 22px; }
+nav a {
+  color: #c2d0c8;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: var(--green); }
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 22px;
+}
+.hero {
+  margin-top: 24px;
+  padding: 55px 35px;
+  border: 1px solid #234b38;
+  border-radius: 18px;
+  background: radial-gradient(circle at 85% 20%, #164b35 0, transparent 42%), linear-gradient(120deg,#14231b,#0c1510);
+}
+.tag {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.hero h1 {
+  font-size: clamp(32px, 6vw, 55px);
+  line-height: 1.08;
+  margin: 18px 0;
+  max-width: 650px;
+}
+.hero p {
+  color: #b5c5bb;
+  line-height: 1.7;
+  max-width: 570px;
+}
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: #04130c;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 19px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.btn:hover { background: #35efb0; }
+.section-title {
+  margin: 38px 0 18px;
+}
+.section-title h2 { margin: 0 0 7px; font-size: 24px; }
+.section-title p { color: var(--muted); margin: 0; font-size: 14px; }
+.balance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: linear-gradient(110deg,#10271c,#142019);
+  border: 1px solid #24553c;
+  padding: 22px;
+  border-radius: 14px;
+  margin-top: 22px;
+}
+.balance small { color: #a9bdb0; }
+.balance strong {
+  display: block;
+  color: var(--green);
+  font-size: 27px;
+  margin-top: 7px;
+}
+.notice {
+  color: #91a49a;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.filter {
+  background: #142019;
+  color: #c8d7ce;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.filter.active, .filter:hover {
+  background: var(--green);
+  color: #04130c;
+  border-color: var(--green);
+}
+.matches {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+.match {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px;
+}
+.match-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+}
+.status { color: #a6b5ac; font-weight: normal; }
+.teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  text-align: center;
+  margin: 25px 0;
+}
+.team { font-weight: bold; }
+.team span {
+  display: block;
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+.vs { color: var(--muted); font-size: 12px; }
+.match-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.leagues {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+}
+.league {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px 12px;
+  text-align: center;
+  font-size: 13px;
+}
+.league span { display: block; font-size: 25px; margin-bottom: 9px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+}
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 45px;
+  padding: 27px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer strong { color: var(--green); }
+@media(max-width:650px) {
+  .nav { flex-wrap: wrap; }
+  nav { width: 100%; justify-content: space-between; gap: 8px; }
+  nav a { font-size: 12px; }
+  .container { padding: 18px 14px; }
+  .hero { padding: 35px 22px; }
+  .matches { grid-template-columns: 1fr; }
+  .leagues { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .balance { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">G<span>GANHA</span>POSTA</div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#jogos">Jogos</a>
+      <a href="#campeonatos">Campeonatos</a>
+      <a href="#palpites">Palpites</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="inicio">
+    <div class="tag">● CENTRAL ESPORTIVA</div>
+    <div class="tag" style="margin-top:15px;color:#a9bdb0">
+      INFORMAÇÃO • ANÁLISE • FUTEBOL
+    </div>
+    <h1>O futebol acontece.<br>Acompanhe cada jogo.</h1>
+    <p>Seu ponto de encontro com partidas, campeonatos e análises esportivas em um só lugar.</p>
+    <a class="btn" href="#jogos">Explorar partidas →</a>
+  </section>
+
+  <section class="balance">
+    <div>
+      <small>PAINEL DO USUÁRIO</small>
+      <strong>R$ 1.000,00</strong>
+      <small>Saldo virtual demonstrativo</small>
+    </div>
+    <div class="tag">● AMBIENTE DE TESTES</div>
+  </section>
+  <div class="notice">Área demonstrativa. Nenhuma transação ou aposta com dinheiro real.</div>
+
+  <section id="jogos">
+    <div class="section-title">
+      <h2>Partidas em destaque</h2>
+      <p>Acompanhe os confrontos e prepare suas análises.</p>
+    </div>
+    <div class="tag">FUTEBOL</div>
+    <div class="filters">
+      <button class="filter active" data-filter="todos">Todos</button>
+      <button class="filter" data-filter="brasileirao">Brasileirão A</button>
+      <button class="filter" data-filter="brasileiraob">Brasileirão B</button>
+      <button class="filter" data-filter="libertadores">Libertadores</button>
+      <button class="filter" data-filter="copa">Copa do Brasil</button>
+      <button class="filter" data-filter="sula">Sul-Americana</button>
+      <button class="filter" data-filter="champions">Champions</button>
+      <button class="filter" data-filter="premier">Premier League</button>
+      <button class="filter" data-filter="laliga">La Liga</button>
+    </div>
+
+    <div class="matches">
+      <article class="match" data-league="brasileirao">
+        <div class="match-top"><span>🇧🇷 BRASILEIRÃO SÉRIE A</span><span class="status">PRÉ-JOGO</span></div>
+        <div class="teams">
+          <div class="team"><span>⚫</span>Time da casa</div>
+          <div class="vs">VS</div>
+          <div class="team"><span>⚪</span>Visitante</div>
+        </div>
+        <div class="match-bottom">Agenda ilustrativa • Consulte a programação oficial</div>
+      </article>
+
+      <article class="match" data-league="champions">
+        <div class="match-top"><span>🏆 CHAMPIONS LEAGUE</span><span class="status">PRÉ-JOGO</span></div>
+        <div class="teams">
+          <div class="team"><span>🔵</span>Time da casa</div>
+          <div class="vs">VS</div>
+          <div class="team"><span>🔴</span>Visitante</div>
+        </div>
+        <div class="match-bottom">Agenda ilustrativa • Consulte a programação oficial</div>
+      </article>
+
+      <article class="match" data-league="libertadores">
+        <div class="match-top"><span>🌎 LIBERTADORES</span><span class="status">PRÉ-JOGO</span></div>
+        <div class="teams">
+          <div class="team"><span>🟢</span>Time da casa</div>
+          <div class="vs">VS</div>
+          <div class="team"><span>🟡</span>Visitante</div>
+        </div>
+        <div class="match-bottom">Agenda ilustrativa • Consulte a programação oficial</div>
+      </article>
+
+      <article class="match" data-league="premier">
+        <div class="match-top"><span>🏴 PREMIER LEAGUE</span><span class="status">PRÉ-JOGO</span></div>
+        <div class="teams">
+          <div class="team"><span>🔴</span>Time da casa</div>
+          <div class="vs">VS</div>
+          <div class="team"><span>🔵</span>Visitante</div>
+        </div>
+        <div class="match-bottom">Agenda ilustrativa • Consulte a programação oficial</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="campeonatos">
+    <div class="section-title">
+      <h2>Campeonatos acompanhados</h2>
+      <p>Uma central organizada para encontrar as principais competições nacionais e internacionais.</p>
+    </div>
+    <div class="leagues">
+      <div class="league"><span>🇧🇷</span>Brasileirão Série A</div>
+      <div class="league"><span>🇧🇷</span>Brasileirão Série B</div>
+      <div class="league"><span>🏆</span>Copa do Brasil</div>
+      <div class="league"><span>🌎</span>Libertadores</div>
+      <div class="league"><span>🌎</span>Sul-Americana</div>
+      <div class="league"><span>🏆</span>Champions League</div>
+      <div class="league"><span>🏴</span>Premier League</div>
+      <div class="league"><span>🇪🇸</span>La Liga</div>
+    </div>
+  </section>
+
+  <section id="palpites">
+    <div class="section-title">
+      <h2>Central de palpites</h2>
+      <p>Análises esportivas e acompanhamento demonstrativo.</p>
+    </div>
+    <div class="panel">
+      <div class="tag">ANÁLISES ESPORTIVAS</div>
+      <h3>Informação para acompanhar cada confronto.</h3>
+      <p style="color:#91a49a;line-height:1.7">
+        Em breve: análises pré-jogo, tendências, estatísticas e histórico de palpites para ajudar você a acompanhar cada confronto com mais informação.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>GANHAPOSTA</strong><br>
+  Futebol, informação e análise em um só lugar.<br><br>
+  Ambiente demonstrativo — saldo virtual, sem apostas ou transações com dinheiro real.
+</footer>
+
+<script>
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    const selected = button.dataset.filter;
+    document.querySelectorAll(".match").forEach(match => {
+      match.style.display = selected === "todos" || match.dataset.league === selected ? "" : "none";
+    });
+  });
+});
+</script>
+</body>
+</html>
