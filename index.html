@@ -1149,5 +1149,159 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+  
+<!-- CASSINO DEMO GANHAPOSTA -->
+<style>
+#cassinoDemo{padding:18px;background:#101d31;border:1px solid #29496b;border-radius:16px;margin:20px 0;color:#fff}
+#cassinoDemo h2{color:#68b2ff}
+.slot-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:15px 0}
+.slot-game{background:#192d49;border:1px solid #34577c;border-radius:12px;padding:14px;text-align:center}
+.slot-game button{width:100%;margin-top:10px;background:#286fc1;color:white}
+.slot-game .emoji{font-size:38px;margin:10px}
+.slot-machine{background:#071321;border:2px solid #3978b5;border-radius:14px;padding:18px;text-align:center;margin-top:15px}
+.slot-reels{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.slot-reel{background:#fff;color:#17243a;border-radius:10px;width:75px;height:75px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.slot-action{background:#087d60;color:white;width:100%;font-size:17px;padding:15px}
+.slot-message{min-height:28px;color:#68e0b2;margin:12px 0}
+.slot-balance{font-size:22px;font-weight:bold;color:#60e0ad}
+</style>
+
+<section id="cassinoDemo">
+  <div style="text-align:center">
+    <span class="pill">ENTRETENIMENTO DEMONSTRATIVO</span>
+    <h2 style="margin-top:12px">🎰 CASSINO DEMO</h2>
+    <p class="muted">Jogos originais demonstrativos do GANHAPOSTA.</p>
+    <p class="muted">Créditos fictícios, sem dinheiro real.</p>
+  </div>
+
+  <div class="panel" style="text-align:center;margin-top:15px">
+    <p class="muted">SEU SALDO DEMONSTRATIVO</p>
+    <div class="slot-balance" id="slotBalance">10.000 créditos</div>
+    <p class="muted">Saldo independente da carteira GP.</p>
+  </div>
+
+  <h3>Escolha seu jogo</h3>
+  <div class="slot-games">
+    <div class="slot-game">
+      <div class="emoji">🍒</div>
+      <strong>Fortune Fruits</strong>
+      <p class="muted">Frutas da sorte</p>
+      <button onclick="selectDemoSlot('fruits')">JOGAR</button>
+    </div>
+    <div class="slot-game">
+      <div class="emoji">💎</div>
+      <strong>Golden Treasure</strong>
+      <p class="muted">Tesouros dourados</p>
+      <button onclick="selectDemoSlot('treasure')">JOGAR</button>
+    </div>
+    <div class="slot-game">
+      <div class="emoji">7️⃣</div>
+      <strong>Lucky 7</strong>
+      <p class="muted">Slot clássico</p>
+      <button onclick="selectDemoSlot('lucky')">JOGAR</button>
+    </div>
+  </div>
+
+  <div class="slot-machine">
+    <h3 id="slotTitle">Fortune Fruits</h3>
+    <p class="muted">Cada rodada demonstrativa custa 100 créditos.</p>
+    <div class="slot-reels">
+      <div class="slot-reel" id="slotR1">🍒</div>
+      <div class="slot-reel" id="slotR2">🍋</div>
+      <div class="slot-reel" id="slotR3">🍇</div>
+    </div>
+    <button class="slot-action" id="slotSpin" onclick="spinDemoSlot()">GIRAR — 100 CRÉDITOS</button>
+    <p class="slot-message" id="slotMessage">Escolha um jogo e boa diversão!</p>
+  </div>
+
+  <div style="text-align:center;margin-top:15px">
+    <button class="dark-btn small-btn" onclick="resetDemoSlot()">REINICIAR CRÉDITOS DEMO</button>
+    <p class="muted" style="margin-top:10px">Somente simulação. Não há depósitos, saques, prêmios ou conversão em dinheiro.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  const KEY="ganhaposta_demo_slots_v1";
+  const games={
+    fruits:{name:"Fortune Fruits",symbols:["🍒","🍋","🍇","🍉","🍊","⭐"]},
+    treasure:{name:"Golden Treasure",symbols:["💎","👑","🏆","🪙","⭐","💰"]},
+    lucky:{name:"Lucky 7",symbols:["7️⃣","🍀","🔔","🍒","⭐","💎"]}
+  };
+  let selected="fruits";
+  let balance=10000;
+  let busy=false;
+
+  try{
+    const saved=localStorage.getItem(KEY);
+    if(saved!==null){
+      const value=Number(saved);
+      if(Number.isFinite(value)&&value>=0)balance=value;
+    }
+  }catch(e){}
+
+  function save(){
+    try{localStorage.setItem(KEY,String(balance))}catch(e){}
+  }
+
+  function update(){
+    const el=document.getElementById("slotBalance");
+    if(el)el.textContent=balance.toLocaleString("pt-BR")+" créditos";
+  }
+
+  window.selectDemoSlot=function(game){
+    if(!games[game])return;
+    selected=game;
+    document.getElementById("slotTitle").textContent=games[game].name;
+    document.getElementById("slotMessage").textContent="Jogo selecionado. Boa diversão!";
+  };
+
+  window.spinDemoSlot=function(){
+    if(busy)return;
+    if(balance<100){
+      document.getElementById("slotMessage").textContent="Créditos insuficientes. Reinicie os créditos demo.";
+      return;
+    }
+
+    busy=true;
+    balance-=100;
+    const symbols=games[selected].symbols;
+    const result=[
+      symbols[Math.floor(Math.random()*symbols.length)],
+      symbols[Math.floor(Math.random()*symbols.length)],
+      symbols[Math.floor(Math.random()*symbols.length)]
+    ];
+
+    document.getElementById("slotR1").textContent=result[0];
+    document.getElementById("slotR2").textContent=result[1];
+    document.getElementById("slotR3").textContent=result[2];
+
+    let prize=0;
+    if(result[0]===result[1]&&result[1]===result[2])prize=1000;
+    else if(result[0]===result[1]||result[1]===result[2]||result[0]===result[2])prize=200;
+
+    balance+=prize;
+    save();
+    update();
+
+    document.getElementById("slotMessage").textContent=
+      prize>0?"🎉 Combinação demonstrativa! Você recebeu "+prize+" créditos fictícios!":"Não foi dessa vez. Tente novamente!";
+
+    busy=false;
+  };
+
+  window.resetDemoSlot=function(){
+    if(busy)return;
+    balance=10000;
+    save();
+    update();
+    document.getElementById("slotMessage").textContent="Seus créditos demonstrativos foram reiniciados.";
+  };
+
+  update();
+})();
+</script>
+<!-- FIM DO CASSINO DEMO GANHAPOSTA -->
+
 </body>
 </html>
