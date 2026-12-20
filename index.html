@@ -7,1018 +7,645 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GANHAPOSTA">
-<link rel="apple-touch-icon" href="./icons/icon-180.png">
-<link rel="manifest" href="./manifest.webmanifest">
-
+<link rel="manifest" href="manifest.webmanifest">
 <title>GANHAPOSTA | Futebol e Bingo</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#090909;color:white;font-family:Arial,sans-serif}
-header{background:#111;padding:15px;border-bottom:2px solid #d6a928;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{color:#e8bd45;font-size:24px;font-weight:900}
-.logo span{color:white}
-.header-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.login-btn,.action{background:#d5aa35;color:#111;padding:10px 12px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none;font-size:12px}
-.login-btn:hover,.action:hover{background:#f0c84d}
-.menu{background:#181818;padding:13px;display:flex;gap:18px;overflow-x:auto;border-bottom:1px solid #333}
-.menu a{color:#ddd;text-decoration:none;white-space:nowrap;font-size:13px}
-.menu a:hover{color:#e8bd45}
-.container{max-width:1000px;margin:auto;padding:18px 13px}
-.hero{min-height:400px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.35)),url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=90");background-size:cover;background-position:center;border:2px solid #d6a928;border-radius:15px;padding:30px;margin-bottom:25px}
-.hero h1{color:#edc34e;font-size:clamp(27px,5vw,43px);max-width:600px;margin-bottom:14px}
-.hero p{color:white;line-height:1.6;font-size:15px;max-width:530px}
-.hero .action{margin-top:20px;padding:14px 20px}
-.section-title{color:#e8bd45;font-size:19px;margin:25px 0 14px}
-.filters{display:flex;gap:9px;overflow-x:auto;margin-bottom:15px}
-.filters button{background:#202020;color:white;border:1px solid #444;padding:10px 14px;border-radius:7px;white-space:nowrap;cursor:pointer}
-.filters button.active{background:#d4a72c;color:#111;font-weight:bold}
-.competition,.card{background:#171717;border:1px solid #333;border-radius:10px;margin-bottom:13px;overflow:hidden}
-.competition-title{background:#222;padding:13px;color:#e8bd45;font-weight:bold}
-.match{padding:15px 12px;border-top:1px solid #333}
-.match-top{display:flex;justify-content:space-between;color:#999;font-size:11px;margin-bottom:12px}
-.teams{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.team{font-size:13px;font-weight:bold;width:38%}
-.team:last-child{text-align:right}
-.vs{color:#e8bd45;font-size:12px}
-.status{color:#aaa;font-size:11px;margin-top:12px}
-.card{padding:17px}
-.card h3{color:#e8bd45;margin-bottom:9px}
-.card p{color:#bbb;font-size:13px;line-height:1.6}
-footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;margin-top:30px;font-size:12px}
+body{background:#090909;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+:root{--gold:#d8ad45;--gold2:#f5d77b;--panel:#171717;--muted:#aaa;--green:#21c875;--red:#ed5555}
+header{background:#111;border-bottom:1px solid #443817;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+.logo{font-size:24px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.logo span{color:#fff}
+.header-right{display:flex;align-items:center;gap:8px}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.gold-btn{background:linear-gradient(135deg,var(--gold2),#b98927);color:#17110a}
+.dark-btn{background:#292929;color:#fff;border:1px solid #444}
+.red-btn{background:#8f2929;color:#fff}
+.green-btn{background:#087c49;color:#fff}
+.small-btn{padding:8px 10px;font-size:12px}
+main{max-width:1100px;margin:auto;padding:16px}
+section{margin-bottom:22px}
+h2{font-size:20px;color:var(--gold);margin-bottom:13px}
+h3{font-size:16px;margin-bottom:10px}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid #333;border-radius:13px;padding:15px;margin-bottom:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#0e0e0e;color:white;margin:6px 0 12px}
+label{font-size:13px;color:#ccc}
 .hidden{display:none!important}
-
-/* MODAIS */
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:1000;justify-content:center;align-items:center;padding:15px;overflow-y:auto}
-.modal.open{display:flex}
-.login-box{background:#171717;border:1px solid #d6a928;border-radius:13px;padding:25px;width:100%;max-width:430px;position:relative;margin:auto;max-height:90vh;overflow-y:auto}
-.login-box h2{color:#e8bd45;text-align:center;margin-bottom:20px}
-.login-box input{width:100%;padding:13px;margin-bottom:12px;background:#090909;color:white;border:1px solid #555;border-radius:7px;font-size:15px}
-.login-box button{width:100%;padding:13px;border:0;border-radius:7px;background:#d5aa35;color:#111;font-weight:bold;cursor:pointer;margin-bottom:10px}
-.login-box button:disabled{opacity:.6;cursor:wait}
-.login-box .secondary{background:#292929;color:white;border:1px solid #555}
-.login-box p{text-align:center;color:#bbb;font-size:13px;margin-top:10px;overflow-wrap:anywhere}
-.login-box a{color:#e8bd45;cursor:pointer}
-.close-modal{position:absolute;right:14px;top:10px;color:white;background:none!important;width:auto!important;padding:5px!important;font-size:22px}
-#auth-message{font-size:13px;color:#e8bd45;line-height:1.5;overflow-wrap:anywhere}
-.info-line{background:#222;border:1px solid #444;border-radius:8px;padding:13px;margin:10px 0;color:#eee;font-size:14px;overflow-wrap:anywhere}
-.info-line strong{color:#e8bd45;display:block;margin-bottom:5px}
-.transaction{border-bottom:1px solid #444;padding:10px 3px;font-size:13px;color:#ddd}
-.transaction small{display:block;color:#999;margin-top:4px}
-.positive{color:#7bd88f!important}
-.negative{color:#ff8585!important}
-
-/* BINGO */
-#gp-bingo{background:#111;border:2px solid #d6a928;border-radius:15px;padding:20px;margin:28px 0;text-align:center;color:white}
-#gp-bingo h2{color:#e8bd45;font-size:27px;margin-bottom:8px}
-.bingo-subtitle{color:#aaa;font-size:13px;line-height:1.5}
-.bingo-status{background:#202020;border:1px solid #444;border-radius:8px;padding:13px;margin:18px auto;color:#e8bd45;font-weight:bold;max-width:500px}
-.bingo-wallet{background:#202020;border:1px solid #d6a928;border-radius:8px;padding:12px;margin:15px auto;max-width:320px;color:#e8bd45;font-weight:bold}
-.bingo-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:470px;margin:15px auto}
-.bingo-head{background:#d6a928;color:#111;font-weight:900;padding:10px 3px;border-radius:6px;font-size:19px}
-.bingo-cell{min-width:0;aspect-ratio:1;background:#252525;border:1px solid #555;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:clamp(13px,3.5vw,19px);cursor:pointer;user-select:none}
-.bingo-cell.drawn{border:2px solid #d6a928;color:#e8bd45}
-.bingo-cell.marked{background:#d6a928;color:#111;border-color:#f5d56b}
-.bingo-cell.free{background:#333;color:#e8bd45;font-size:12px;cursor:default}
-.bingo-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0}
-.bingo-btn{border:0;border-radius:7px;padding:13px 18px;font-weight:bold;cursor:pointer;background:#d6a928;color:#111}
-.bingo-btn.secondary{background:#292929;color:white;border:1px solid #d6a928}
-.bingo-btn:disabled{opacity:.5;cursor:not-allowed}
-.bingo-current{margin:15px auto;background:#202020;border:1px solid #d6a928;border-radius:12px;padding:14px;max-width:180px}
-.bingo-current strong{display:block;font-size:38px;color:#e8bd45;margin-top:5px}
-.bingo-history{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:500px;margin:12px auto}
-.bingo-history span{background:#292929;border:1px solid #555;border-radius:5px;padding:7px 9px;font-size:12px}
-.bingo-help{color:#aaa;font-size:12px;line-height:1.6;margin-top:15px}
-.bingo-result{color:#e8bd45;font-weight:bold;margin:12px 0}
-.purchased-card{background:#202020;border:1px solid #555;border-radius:8px;padding:12px;margin:8px auto;max-width:500px;text-align:left;font-size:13px}
-.purchased-card button{float:right;background:#d6a928;border:0;border-radius:5px;padding:7px 10px;font-weight:bold}
-@media(max-width:600px){
- .hero{min-height:330px;padding:22px 16px}
- .hero p{font-size:14px}
- .logo{font-size:20px}
- header{padding:12px 9px}
- .login-btn{padding:9px 10px;font-size:11px}
- #gp-bingo{padding:13px 9px}
- .bingo-board{gap:5px}
- .bingo-head{padding:8px 2px}
- .bingo-cell{border-radius:5px}
-}
-
-/* FUTEBOL AO VIVO */
-.football-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 15px}
-#football-updated{color:#999;font-size:11px}
-.football-empty{background:#171717;border:1px solid #333;border-radius:10px;padding:22px;text-align:center;color:#bbb;line-height:1.6}
-.football-league{background:#171717;border:1px solid #333;border-radius:10px;margin-bottom:14px;overflow:hidden}
-.football-league-title{background:#222;padding:12px;color:#e8bd45;font-weight:bold}
-.football-match{padding:14px 12px;border-top:1px solid #333}
-.football-match-top{display:flex;justify-content:space-between;gap:8px;color:#999;font-size:11px;margin-bottom:12px}
-.football-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px}
-.football-team{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:bold;min-width:0}
-.football-team:last-child{justify-content:flex-end;text-align:right}
-.football-team img{width:25px;height:25px;object-fit:contain}
-.football-score{font-size:20px;font-weight:900;color:#fff;white-space:nowrap}
-.football-score.soon{font-size:13px;color:#e8bd45}
-.football-status{font-size:11px;color:#e8bd45;margin-top:10px}
-.football-details{margin-top:11px;background:#252525;border:1px solid #444;color:#e8bd45;border-radius:6px;padding:9px 12px;cursor:pointer;font-weight:bold}
-.football-detail-box{margin-top:10px;padding:12px;background:#101010;border-radius:7px;color:#ccc;font-size:12px;line-height:1.7}
-.football-detail-box h4{color:#e8bd45;margin:8px 0 4px}
-.football-detail-box .muted{color:#888}
-
-/* PAGINA EXCLUSIVA DE ACOMPANHAMENTO */
-body.match-page-open main>section:not(#football-match-page){display:none!important}
-#football-match-page{padding-top:8px}
-.match-page-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:10px 14px;border:1px solid #555;border-radius:8px;background:#222;color:#e8bd45;font-weight:bold;cursor:pointer}
-.match-page-heading{background:#171717;border:1px solid #383838;border-radius:12px;padding:16px;margin-bottom:14px}
-.match-page-league{color:#e8bd45;font-size:12px;margin-bottom:10px}
-.match-page-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
-.match-page-team{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
-.match-page-team img{display:block;width:42px;height:42px;object-fit:contain;margin:0 auto 7px}
-.match-page-goals{font-size:28px;font-weight:900;color:#fff;white-space:nowrap}
-.match-page-status{text-align:center;color:#e8bd45;font-size:12px;margin-top:12px}
-.match-page-content{background:#171717;border:1px solid #333;border-radius:12px;padding:12px}
-.match-page-content .football-detail-box{margin:0;padding:0;background:transparent}
-.match-page-content h4{font-size:14px;margin:18px 0 8px;padding-bottom:7px;border-bottom:1px solid #393939}
-.match-page-content .match-refresh{margin-top:14px}
-@media(max-width:480px){.match-page-team{font-size:11px}.match-page-team img{width:34px;height:34px}.match-page-goals{font-size:24px}}
-
-/* ACOMPANHAMENTO DA PARTIDA E CAMPO ILUSTRATIVO */
-.pitch-wrap{margin:12px 0 16px;background:#101010;border:1px solid #3d633e;border-radius:10px;padding:10px}
-.pitch-title{color:#e8bd45;font-weight:bold;margin:0 0 8px;font-size:13px}
-.pitch-field{position:relative;width:100%;aspect-ratio:1.72/1;background:repeating-linear-gradient(90deg,#176b36 0,#176b36 12.5%,#1b753c 12.5%,#1b753c 25%);border:2px solid #e8f3e9;border-radius:5px;overflow:hidden}
-.pitch-field svg{position:absolute;inset:0;width:100%;height:100%}
-.pitch-trail{fill:none;stroke:#ffe16b;stroke-width:1.2;stroke-dasharray:2 1;opacity:.9;vector-effect:non-scaling-stroke}
-.pitch-point{fill:#fff;stroke:#111;stroke-width:.6;vector-effect:non-scaling-stroke}
-.pitch-ball{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 28%,#d9d9d9 55%,#777 100%);border:2px solid #111;box-shadow:0 0 0 3px #f5d34d88;transform:translate(-50%,-50%);z-index:2;animation:pitchBallRoll 3.2s ease-in-out infinite alternate;will-change:transform}
-.pitch-ball:after{content:"";position:absolute;width:19px;height:5px;left:-9px;top:13px;border-radius:50%;background:#0006;filter:blur(2px)}
-@keyframes pitchBallRoll{0%{transform:translate(-50%,-50%) translate(-9px,5px) rotate(0deg)}25%{transform:translate(-50%,-50%) translate(12px,-8px) rotate(100deg)}50%{transform:translate(-50%,-50%) translate(2px,10px) rotate(210deg)}75%{transform:translate(-50%,-50%) translate(-13px,-5px) rotate(300deg)}100%{transform:translate(-50%,-50%) translate(8px,3px) rotate(420deg)}}
-@media(prefers-reduced-motion:reduce){.pitch-ball{animation:none}}
-.pitch-legend{display:flex;justify-content:space-between;gap:8px;color:#bbb;font-size:10px;margin-top:7px}
-.pitch-disclaimer{color:#e8bd45;font-size:10px;line-height:1.45;margin-top:8px}
-.match-refresh{display:inline-block;margin:0 0 10px;padding:8px 10px;background:#292929;color:#e8bd45;border:1px solid #555;border-radius:6px;font-weight:bold;cursor:pointer}
-@media(max-width:480px){.football-team{font-size:11px;gap:5px}.football-team img{width:21px;height:21px}.football-score{font-size:18px}}
-
+.balance{font-weight:bold;color:var(--gold2);font-size:18px}
+.pill{display:inline-block;border:1px solid #555;border-radius:30px;padding:5px 9px;font-size:11px;color:#ddd}
+.status{font-size:13px;margin-top:8px;color:#bbb}
+.error{color:#ff7777}
+.success{color:#5ce2a0}
+.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}
+.tab{white-space:nowrap;background:#202020;color:#ddd;border:1px solid #393939}
+.tab.active{background:#bd922f;color:#100d06}
+.match{background:#191919;border:1px solid #343434;border-radius:10px;padding:12px;margin-bottom:9px}
+.match-main{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.team{font-weight:bold;flex:1}
+.score{font-size:20px;font-weight:bold;color:var(--gold2);white-space:nowrap}
+.live{color:#ff6262;font-size:11px;font-weight:bold}
+.stat-line{display:flex;justify-content:space-between;gap:8px;margin:8px 0;font-size:13px}
+.bar{height:7px;background:#333;border-radius:8px;overflow:hidden;margin-top:5px}
+.bar span{display:block;height:100%;background:var(--gold)}
+.pitch{position:relative;width:100%;max-width:420px;margin:12px auto;background:linear-gradient(90deg,#126b39,#188447);border:2px solid #eee;border-radius:5px;aspect-ratio:1.45;overflow:hidden}
+.pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #ffffffaa}
+.pitch:after{content:"";position:absolute;width:23%;height:35%;border:1px solid #ffffffaa;left:38.5%;top:32.5%}
+.center-circle{position:absolute;width:22%;aspect-ratio:1;border:1px solid #ffffffaa;border-radius:50%;left:39%;top:34%}
+.ball{position:absolute;width:10px;height:10px;background:#fff;border-radius:50%;left:50%;top:50%;box-shadow:0 0 8px #fff}
+.details{margin-top:10px}
+.details summary{cursor:pointer;color:var(--gold);font-weight:bold}
+footer{text-align:center;padding:25px 12px;color:#777;font-size:12px;border-top:1px solid #292929}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.bingo-card{background:#101010;border:1px solid #5b4923;border-radius:10px;padding:9px}
+.bingo-card.selected{border:2px solid var(--gold2);box-shadow:0 0 10px #d8ad4533}
+.bingo-card h4{text-align:center;color:var(--gold);font-size:13px;margin-bottom:8px}
+.bingo-table{width:100%;border-collapse:separate;border-spacing:3px;text-align:center}
+.bingo-table th{color:var(--gold2);font-size:12px}
+.bingo-table td{background:#242424;border-radius:4px;padding:7px 2px;font-size:12px;cursor:pointer}
+.bingo-table td.marked{background:#bd922f;color:#111;font-weight:bold}
+.bingo-table td.free{background:#333;color:var(--gold2);font-size:10px}
+.numbers{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
+.number-ball{background:#242424;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;color:#bbb}
+.number-ball.drawn{background:var(--gold);color:#111;font-weight:bold}
+#drawCurrent{font-size:42px;color:var(--gold2);font-weight:900;text-align:center;padding:12px}
+.auth-box{max-width:440px;margin:25px auto}
+.auth-box button{width:100%;margin-top:5px}
+.notice{padding:10px;border:1px solid #594a25;background:#241e10;border-radius:8px;color:#e7ce8c;font-size:12px;margin:10px 0}
+@media(max-width:520px){.logo{font-size:20px}header{padding:12px}.header-right button{padding:8px;font-size:11px}main{padding:12px}.match-main{font-size:13px}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">GANHA<span>POSTA</span></div>
- <div class="header-right">
-  <span id="user-info" class="hidden"></span>
-  <button id="profile-button" class="login-btn hidden">👤 PERFIL</button>
-  <button id="balance-button" class="login-btn hidden">💰 SALDO</button>
-  <button id="login-button" class="login-btn">ENTRAR</button>
-  <button id="logout-button" class="login-btn hidden">SAIR</button>
- </div>
+  <div class="logo">GANHA<span>POSTA</span></div>
+  <div class="header-right">
+    <span id="headerBalance" class="balance hidden">0 GP</span>
+    <button id="loginHeaderBtn" class="gold-btn small-btn" onclick="showAuth()">ENTRAR</button>
+    <button id="logoutBtn" class="dark-btn small-btn hidden" onclick="logout()">SAIR</button>
+  </div>
 </header>
 
-<nav class="menu">
- <a href="#inicio">Início</a>
- <a href="#jogos">Jogos</a>
- <a href="#campeonatos">Campeonatos</a>
- <a href="#palpites">Palpites</a>
- <a href="#gp-bingo">🎱 Bingo</a>
- <a href="#sobre">Sobre</a>
-</nav>
+<main>
+  <section id="authSection" class="hidden">
+    <div class="panel auth-box">
+      <h2 id="authTitle">Entrar na conta</h2>
+      <p class="muted">Acesse sua conta GANHAPOSTA.</p>
+      <div id="registerFields" class="hidden">
+        <label>Nome completo</label>
+        <input id="authName" type="text" placeholder="Seu nome">
+        <label>CPF</label>
+        <input id="authCPF" type="text" inputmode="numeric" placeholder="000.000.000-00">
+      </div>
+      <label>E-mail</label>
+      <input id="authEmail" type="email" placeholder="seuemail@email.com">
+      <label>Senha</label>
+      <input id="authPassword" type="password" placeholder="Sua senha">
+      <button class="gold-btn" id="authSubmit" onclick="submitAuth()">ENTRAR</button>
+      <p class="status" id="authMessage"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="dark-btn small-btn" onclick="toggleAuthMode()">Criar conta</button>
+        <button class="dark-btn small-btn" onclick="hideAuth()">Voltar</button>
+      </div>
+    </div>
+  </section>
 
-<main class="container">
+  <section id="homeSection">
+    <div class="panel">
+      <div class="row">
+        <div>
+          <h2>Futebol ao vivo</h2>
+          <p class="muted">Acompanhe partidas, placares e estatísticas.</p>
+        </div>
+        <span class="pill">RESULTADOS</span>
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="setMatchFilter('live',this)">AO VIVO</button>
+        <button class="tab" onclick="setMatchFilter('today',this)">HOJE</button>
+        <button class="tab" onclick="setMatchFilter('finished',this)">FINALIZADOS</button>
+      </div>
+      <div id="matchesList"><p class="muted">Carregando partidas...</p></div>
+      <p class="status" id="footballStatus"></p>
+      <button class="dark-btn small-btn" onclick="loadMatches()">ATUALIZAR PARTIDAS</button>
+    </div>
+  </section>
 
-<section class="hero" id="inicio">
- <h1>O FUTEBOL ACONTECE AQUI!</h1>
- <p>Acompanhe os grandes campeonatos, confira partidas e prepare seus palpites em uma plataforma feita para quem vive o futebol.</p>
- <a href="#jogos" class="action">⚽ VER JOGOS</a>
-</section>
+  <section id="matchDetailSection" class="hidden">
+    <div class="panel">
+      <div class="row">
+        <h2>Detalhes da partida</h2>
+        <button class="dark-btn small-btn" onclick="closeMatchDetail()">VOLTAR</button>
+      </div>
+      <div id="matchDetail"></div>
+    </div>
+  </section>
 
-<section id="jogos">
- <h2 class="section-title">⚽ JOGOS E RESULTADOS AO VIVO</h2>
- <div class="filters" id="football-filters">
-  <button class="active" data-filter="live" onclick="filtrar('live',this)">🔴 AO VIVO</button>
-  <button data-filter="today" onclick="filtrar('today',this)">HOJE</button>
-  <button data-filter="all" onclick="filtrar('all',this)">TODOS</button>
-  <button data-filter="brasileirao" onclick="filtrar('brasileirao',this)">Brasileirão</button>
-  <button data-filter="premier" onclick="filtrar('premier',this)">Premier League</button>
-  <button data-filter="espanhol" onclick="filtrar('espanhol',this)">La Liga</button>
-  <button data-filter="champions" onclick="filtrar('champions',this)">Champions</button>
- </div>
- <div class="football-actions"><button class="action" id="football-refresh" onclick="refreshFootball()">↻ ATUALIZAR JOGOS</button><span id="football-updated">Carregando partidas...</span></div>
- <div id="lista-jogos"><div class="football-empty">Buscando partidas...</div></div>
- <p class="football-note">Os dados são atualizados quando você abre a área ou toca em Atualizar. Estatísticas e eventos são carregados somente quando você abre os detalhes, para economizar consultas da API.</p>
-</section>
+  <section id="bingoSection">
+    <div class="row">
+      <div>
+        <h2>Bingo GANHAPOSTA</h2>
+        <p class="muted">Participe das salas e jogue com moedas virtuais.</p>
+      </div>
+      <span class="pill">GP VIRTUAL</span>
+    </div>
+    <div class="notice">As moedas GP são exclusivamente virtuais e demonstrativas. Não possuem valor em dinheiro, não permitem depósitos ou saques e não representam prêmio em dinheiro.</div>
+    <div class="panel">
+      <div class="row">
+        <div>
+          <h3>Minha carteira</h3>
+          <p class="muted">Saldo de moedas virtuais</p>
+        </div>
+        <div class="balance" id="walletBalance">Faça login</div>
+      </div>
+      <p class="status" id="walletStatus"></p>
+    </div>
 
-<section id="football-match-page" class="hidden">
- <button type="button" class="match-page-back" onclick="closeMatchPage()">← VOLTAR AOS JOGOS</button>
- <div id="match-page-heading" class="match-page-heading"></div>
- <div class="match-page-content"><div id="match-page-details" class="football-detail-box">Carregando acompanhamento...</div></div>
-</section>
+    <div class="grid">
+      <div class="panel">
+        <span class="pill">GRÁTIS</span>
+        <h3 style="margin-top:10px">Sala Gratuita</h3>
+        <p class="muted">Entre sem gastar moedas virtuais.</p>
+        <button class="gold-btn" style="width:100%;margin-top:12px" onclick="joinBingoRoom('free')">ENTRAR NA SALA</button>
+      </div>
+      <div class="panel">
+        <span class="pill">100 GP</span>
+        <h3 style="margin-top:10px">Sala Especial</h3>
+        <p class="muted">Entrada demonstrativa de 100 GP virtuais.</p>
+        <button class="gold-btn" style="width:100%;margin-top:12px" onclick="joinBingoRoom('special')">ENTRAR NA SALA</button>
+      </div>
+    </div>
 
-<section id="campeonatos">
- <h2 class="section-title">🏆 CAMPEONATOS</h2>
- <div class="card"><h3>🇧🇷 Brasileirão</h3><p>Acompanhe a principal competição brasileira.</p></div>
- <div class="card"><h3>🏴 Premier League</h3><p>O campeonato inglês em destaque.</p></div>
- <div class="card"><h3>🇪🇸 La Liga</h3><p>Confira a competição espanhola.</p></div>
- <div class="card"><h3>🏆 Champions League</h3><p>A maior competição de clubes da Europa.</p></div>
-</section>
+    <div id="bingoRoomPanel" class="panel hidden">
+      <div class="row">
+        <div>
+          <h3 id="currentRoomName">Sala de Bingo</h3>
+          <p class="muted" id="currentRoundLabel">Rodada</p>
+        </div>
+        <button class="dark-btn small-btn" onclick="leaveBingoRoom()">SAIR DA SALA</button>
+      </div>
+      <div class="notice">A cartela custa 100 GP virtuais. A entrada da Sala Especial custa mais 100 GP. Na Sala Gratuita, você paga somente pela cartela, caso queira comprar.</div>
+      <div class="row">
+        <button class="gold-btn" id="buyCardBtn" onclick="buyBingoCard()" disabled>COMPRAR CARTELA — 100 GP</button>
+        <button class="dark-btn" onclick="loadPurchasedCards()">MINHAS CARTELAS</button>
+      </div>
+      <p class="status" id="bingoStatus"></p>
+      <div id="purchasedCards" class="card-grid"></div>
+      <div id="cardPreview" class="hidden">
+        <h3 style="margin-top:15px">Prévia da cartela</h3>
+        <div id="previewCard"></div>
+      </div>
+      <div class="panel" style="margin-top:15px">
+        <h3>Sorteio compartilhado</h3>
+        <p class="muted">O sorteio é compartilhado entre os participantes da mesma rodada.</p>
+        <div id="drawCurrent">--</div>
+        <div class="row">
+          <span class="muted" id="drawCount">0 de 75 números</span>
+          <span class="pill" id="drawState">AGUARDANDO</span>
+        </div>
+        <button class="green-btn" id="startDrawBtn" style="width:100%;margin-top:12px" onclick="startDrawEngine()">INICIAR SORTEIO</button>
+        <div id="drawNumbers" class="numbers"></div>
+      </div>
+      <div id="activeCardsArea">
+        <h3>Minhas cartelas na rodada</h3>
+        <div id="activeCards" class="card-grid"></div>
+      </div>
+    </div>
+  </section>
 
-<section id="palpites">
- <h2 class="section-title">🎯 ÁREA DE PALPITES</h2>
- <div class="card"><h3>Seus palpites começam aqui!</h3><p>Área preparada para receber palpites e análises.</p></div>
-</section>
-
-<section id="gp-bingo">
- <h2>🎱 BINGO GANHAPOSTA</h2>
- <p class="bingo-subtitle">Compre cartelas demonstrativas usando suas moedas virtuais GP.</p>
- <div class="bingo-wallet" id="bingo-wallet">Saldo: entre na sua conta</div>
- <div class="bingo-status" id="bingo-status">Entre na sua conta para utilizar o bingo.</div>
- <div class="bingo-current"><span>ÚLTIMO NÚMERO</span><strong id="bingo-atual">--</strong></div>
- <div class="bingo-board" id="bingo-board">
-  <div class="bingo-head">B</div><div class="bingo-head">I</div><div class="bingo-head">N</div><div class="bingo-head">G</div><div class="bingo-head">O</div>
- </div>
- <div class="bingo-buttons">
-  <button class="bingo-btn" id="bingo-buy">COMPRAR CARTELA — 100 GP</button>
-  <button class="bingo-btn secondary" id="bingo-start" disabled>INICIAR SORTEIO</button>
-  <button class="bingo-btn secondary" id="bingo-new">NOVA CARTELA</button>
-  <button class="bingo-btn secondary" id="bingo-reset">REINICIAR</button>
- </div>
- <div class="bingo-result" id="bingo-result"></div>
- <h3 style="color:#e8bd45;margin-top:20px">MINHAS CARTELAS</h3>
- <div id="my-cards"><p class="bingo-help">Entre na sua conta para ver suas cartelas.</p></div>
- <h3 style="color:#e8bd45;margin-top:20px">NÚMEROS SORTEADOS</h3>
- <div class="bingo-history" id="bingo-history"><span>Nenhum número sorteado</span></div>
- <p class="bingo-help">Demonstração gratuita, com moedas virtuais sem valor real. Não há apostas, depósitos, saques ou prêmios em dinheiro.</p>
-</section>
-
-<section id="sobre">
- <h2 class="section-title">SOBRE O GANHAPOSTA</h2>
- <div class="card"><h3>Uma nova experiência esportiva</h3><p>Uma plataforma para acompanhar futebol, estatísticas e atividades demonstrativas.</p></div>
-</section>
+  <section>
+    <div class="panel">
+      <h2>Sobre o GANHAPOSTA</h2>
+      <p class="muted">Acompanhe informações de futebol e participe de jogos demonstrativos de bingo com moedas virtuais GP.</p>
+    </div>
+  </section>
 </main>
 
-<footer>GANHAPOSTA © 2026<br>Todos os direitos reservados.</footer>
+<footer>GANHAPOSTA — Futebol e Bingo demonstrativo<br>Moedas GP sem valor monetário.</footer>
 
-<!-- MODAL DE LOGIN -->
-<div class="modal" id="auth-modal">
- <div class="login-box">
-  <button class="close-modal" id="close-modal" type="button">×</button>
-  <h2 id="form-title">ENTRAR NO GANHAPOSTA</h2>
-  <form id="auth-form">
-   <input type="text" id="cpf" class="hidden" placeholder="Seu CPF (somente números)" inputmode="numeric" autocomplete="off" maxlength="14">
-   <input type="email" id="email" placeholder="Seu e-mail" autocomplete="email" required>
-   <input type="password" id="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
-   <button type="submit" id="submit-button">ENTRAR</button>
-  </form>
-  <button class="secondary" id="signup-button" type="button">CRIAR CONTA</button>
-  <p><a id="forgot-password">Esqueci minha senha</a></p>
-  <p id="auth-message"></p>
- </div>
-</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
+const SUPABASE_KEY = "SUA_CHAVE_PUBLICAVEL_DO_SUPABASE";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-<!-- MODAL DE PERFIL -->
-<div class="modal" id="profile-modal">
- <div class="login-box">
-  <button class="close-modal" type="button" onclick="closeBox('profile-modal')">×</button>
-  <h2>👤 MEU PERFIL</h2>
-  <div class="info-line"><strong>E-mail cadastrado</strong><span id="profile-email">Carregando...</span></div>
-  <div class="info-line"><strong>CPF cadastrado</strong><span id="profile-cpf">Carregando...</span></div>
-  <p>Estes dados são exibidos somente na sua sessão autenticada.</p>
- </div>
-</div>
+let currentUser = null;
+let authMode = "login";
+let matchFilter = "live";
+let currentRoom = null;
+let currentRoundId = null;
+let selectedCards = [];
+let purchasedCardRows = [];
+let drawTimer = null;
+let syncTimer = null;
+let drawBusy = false;
+let lastDrawnNumbers = [];
+let currentDrawNumber = null;
 
-<!-- MODAL DE SALDO -->
-<div class="modal" id="balance-modal">
- <div class="login-box">
-  <button class="close-modal" type="button" onclick="closeBox('balance-modal')">×</button>
-  <h2>💰 MINHA CARTEIRA</h2>
-  <div class="info-line"><strong>Saldo disponível</strong><span id="modal-balance">Carregando...</span></div>
-  <h3 style="color:#e8bd45;margin:18px 0 10px">HISTÓRICO</h3>
-  <div id="transaction-history"><p>Carregando movimentações...</p></div>
-  <p>GP são moedas virtuais de demonstração, sem valor financeiro.</p>
- </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-// Instalação PWA: registra o service worker quando hospedado em HTTPS.
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA indisponível:', err));
+function $(id){return document.getElementById(id)}
+function showMessage(id,message,type=""){const el=$(id);if(el){el.textContent=message;el.className="status "+type}}
+function showAuth(){ $("authSection").classList.remove("hidden");$("homeSection").classList.add("hidden");$("bingoSection").classList.add("hidden");}
+function hideAuth(){ $("authSection").classList.add("hidden");$("homeSection").classList.remove("hidden");$("bingoSection").classList.remove("hidden");}
+function toggleAuthMode(){
+  authMode=authMode==="login"?"register":"login";
+  $("authTitle").textContent=authMode==="login"?"Entrar na conta":"Criar conta";
+  $("authSubmit").textContent=authMode==="login"?"ENTRAR":"CADASTRAR";
+  $("registerFields").classList.toggle("hidden",authMode==="login");
+}
+async function submitAuth(){
+  const email=$("authEmail").value.trim();
+  const password=$("authPassword").value;
+  if(!email||!password){showMessage("authMessage","Informe e-mail e senha.","error");return}
+  $("authSubmit").disabled=true;
+  showMessage("authMessage","Aguarde...");
+  try{
+    if(authMode==="register"){
+      const name=$("authName").value.trim();
+      const cpf=$("authCPF").value.replace(/\D/g,"");
+      if(!name||cpf.length!==11){showMessage("authMessage","Informe nome e CPF válido.","error");return}
+      const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,cpf}}});
+      if(error)throw error;
+      if(data.user){
+        try{
+          await supabaseClient.functions.invoke("cadastrar-cpf",{body:{cpf,nome:name}});
+        }catch(e){console.warn("Cadastro complementar:",e)}
+      }
+      showMessage("authMessage","Cadastro enviado. Confira seu e-mail se a confirmação estiver ativada.","success");
+    }else{
+      const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      showMessage("authMessage","Login realizado!","success");
+      hideAuth();
+    }
+  }catch(e){showMessage("authMessage",e.message||"Não foi possível concluir.","error")}
+  finally{$("authSubmit").disabled=false}
+}
+async function logout(){
+  stopDrawEngine();
+  stopSyncTimer();
+  await supabaseClient.auth.signOut();
+  currentUser=null;
+  currentRoom=null;
+  currentRoundId=null;
+  selectedCards=[];
+  updateAuthUI();
+  leaveBingoRoomUI();
+}
+function updateAuthUI(){
+  const logged=!!currentUser;
+  $("loginHeaderBtn").classList.toggle("hidden",logged);
+  $("logoutBtn").classList.toggle("hidden",!logged);
+  $("headerBalance").classList.toggle("hidden",!logged);
+  $("walletBalance").textContent=logged?"Carregando...":"Faça login";
+  if(logged){loadWallet();loadBingoRooms()}
+}
+async function loadWallet(){
+  if(!currentUser)return;
+  const {data,error}=await supabaseClient.from("gp_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
+  if(error){showMessage("walletStatus","Não foi possível consultar a carteira.","error");return}
+  const balance=data?.balance??0;
+  $("walletBalance").textContent=balance+" GP";
+  $("headerBalance").textContent=balance+" GP";
+}
+async function loadBingoRooms(){
+  if(!currentUser)return;
+  const {data,error}=await supabaseClient.from("gp_bingo_rooms").select("id,name,room_type,entry_fee,is_active").eq("is_active",true);
+  if(error){console.warn(error);return}
+  console.log("Salas disponíveis:",data);
+}
+async function getRoomByType(type){
+  const {data,error}=await supabaseClient.from("gp_bingo_rooms").select("*").eq("room_type",type).eq("is_active",true).limit(1).maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error("Sala não encontrada ou inativa.");
+  return data;
+}
+async function joinBingoRoom(type){
+  if(!currentUser){showAuth();showMessage("authMessage","Entre na sua conta para participar.");return}
+  try{
+    showMessage("bingoStatus","Entrando na sala...");
+    const room=await getRoomByType(type);
+    const {data,error}=await supabaseClient.rpc("gp_join_bingo_room",{p_room_id:room.id});
+    if(error)throw error;
+    if(data?.error)throw new Error(data.error);
+    currentRoom=room;
+    currentRoundId=data.round_id;
+    selectedCards=[];
+    lastDrawnNumbers=[];
+    currentDrawNumber=null;
+    $("bingoRoomPanel").classList.remove("hidden");
+    $("currentRoomName").textContent=room.name;
+    $("currentRoundLabel").textContent="Rodada: "+String(currentRoundId).slice(0,8);
+    $("buyCardBtn").disabled=false;
+    $("drawState").textContent="AGUARDANDO";
+    $("drawCurrent").textContent="--";
+    showMessage("bingoStatus",data.charged?"Entrada confirmada. Foram debitados "+data.amount+" GP.":"Você já participa desta rodada.", "success");
+    await loadWallet();
+    await loadPurchasedCards();
+    await syncDrawState();
+    startSyncTimer();
+  }catch(e){showMessage("bingoStatus",e.message||"Erro ao entrar na sala.","error")}
+}
+function leaveBingoRoomUI(){
+  $("bingoRoomPanel").classList.add("hidden");
+  $("purchasedCards").innerHTML="";
+  $("activeCards").innerHTML="";
+  $("previewCard").innerHTML="";
+  $("cardPreview").classList.add("hidden");
+  $("drawNumbers").innerHTML="";
+  $("drawCurrent").textContent="--";
+  $("drawCount").textContent="0 de 75 números";
+  $("drawState").textContent="AGUARDANDO";
+  $("buyCardBtn").disabled=true;
+}
+function leaveBingoRoom(){
+  stopDrawEngine();
+  stopSyncTimer();
+  currentRoom=null;
+  currentRoundId=null;
+  selectedCards=[];
+  purchasedCardRows=[];
+  lastDrawnNumbers=[];
+  currentDrawNumber=null;
+  leaveBingoRoomUI();
+  showMessage("bingoStatus","Você saiu da sala.");
+}
+async function buyBingoCard(){
+  if(!currentUser||!currentRoundId){showMessage("bingoStatus","Entre em uma sala primeiro.","error");return}
+  $("buyCardBtn").disabled=true;
+  try{
+    const {data,error}=await supabaseClient.rpc("gp_buy_bingo_card");
+    if(error)throw error;
+    if(data?.error)throw new Error(data.error);
+    showMessage("bingoStatus","Cartela comprada com sucesso!","success");
+    await loadWallet();
+    await loadPurchasedCards();
+  }catch(e){showMessage("bingoStatus",e.message||"Não foi possível comprar a cartela.","error")}
+  finally{$("buyCardBtn").disabled=!currentRoundId}
+}
+async function loadPurchasedCards(){
+  if(!currentUser)return;
+  const {data,error}=await supabaseClient.from("gp_bingo_cards").select("id,card_number,price,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+  if(error){showMessage("bingoStatus","Erro ao carregar cartelas: "+error.message,"error");return}
+  purchasedCardRows=data||[];
+  renderPurchasedCards();
+}
+function renderPurchasedCards(){
+  const container=$("purchasedCards");
+  container.innerHTML="";
+  if(!purchasedCardRows.length){container.innerHTML='<p class="muted">Você ainda não possui cartelas.</p>';return}
+  purchasedCardRows.forEach((row)=>{
+    const card=document.createElement("div");
+    card.className="bingo-card";
+    card.innerHTML='<h4>Cartela #'+row.id+'</h4><p class="muted">100 GP</p>';
+    const btn=document.createElement("button");
+    btn.className="dark-btn small-btn";
+    btn.textContent=selectedCards.some(c=>String(c.id)===String(row.id))?"SELECIONADA":"USAR CARTELA";
+    btn.onclick=()=>selectPurchasedCard(row);
+    card.appendChild(btn);
+    container.appendChild(card);
   });
 }
-
+function normalizeCard(raw){
+  let values=raw;
+  if(typeof values==="string"){try{values=JSON.parse(values)}catch(e){values=[]}}
+  if(values&&typeof values==="object"&&!Array.isArray(values)){
+    values=values.numbers||values.card||values.values||values;
+  }
+  if(!Array.isArray(values))return [];
+  if(values.length===5&&values.every(Array.isArray))return values;
+  if(values.length===25){
+    const matrix=[];
+    for(let r=0;r<5;r++)matrix.push(values.slice(r*5,r*5+5));
+    return matrix;
+  }
+  return [];
+}
+function selectPurchasedCard(row){
+  const matrix=normalizeCard(row.card_number);
+  if(!matrix.length){showMessage("bingoStatus","Formato da cartela não reconhecido.","error");return}
+  const exists=selectedCards.some(c=>String(c.id)===String(row.id));
+  if(exists)selectedCards=selectedCards.filter(c=>String(c.id)!==String(row.id));
+  else selectedCards.push({id:row.id,matrix,marked:[]});
+  renderPurchasedCards();
+  renderActiveCards();
+}
+function renderCardHTML(card,index){
+  const letters=["B","I","N","G","O"];
+  let html='<div class="bingo-card"><h4>Cartela #'+card.id+'</h4><table class="bingo-table"><thead><tr>';
+  letters.forEach(l=>html+="<th>"+l+"</th>");
+  html+="</tr></thead><tbody>";
+  card.matrix.forEach((row,r)=>{
+    html+="<tr>";
+    row.forEach((value,c)=>{
+      const free=r===2&&c===2;
+      const marked=free||card.marked.includes(String(value));
+      html+='<td class="'+(free?"free ":"")+(marked?"marked":"")+'" onclick="toggleCardMark('+index+','+JSON.stringify(String(value))+')">'+(free?"LIVRE":value)+'</td>';
+    });
+    html+="</tr>";
+  });
+  html+="</tbody></table></div>";
+  return html;
+}
+function renderActiveCards(){
+  const container=$("activeCards");
+  container.innerHTML="";
+  if(!selectedCards.length){container.innerHTML='<p class="muted">Selecione uma cartela comprada para acompanhar.</p>';return}
+  selectedCards.forEach((card,index)=>container.insertAdjacentHTML("beforeend",renderCardHTML(card,index)));
+}
+function toggleCardMark(index,value){
+  const card=selectedCards[index];
+  if(!card)return;
+  const key=String(value);
+  if(card.marked.includes(key))card.marked=card.marked.filter(v=>v!==key);
+  else card.marked.push(key);
+  renderActiveCards();
+  checkBingo(card);
+}
+function checkBingo(card){
+  const m=card.matrix;
+  const marked=new Set(card.marked.map(String));
+  const isMarked=(r,c)=>r===2&&c===2||marked.has(String(m[r][c]));
+  let won=false;
+  for(let r=0;r<5;r++)if([0,1,2,3,4].every(c=>isMarked(r,c)))won=true;
+  for(let c=0;c<5;c++)if([0,1,2,3,4].every(r=>isMarked(r,c)))won=true;
+  if([0,1,2,3,4].every(i=>isMarked(i,i)))won=true;
+  if([0,1,2,3,4].every(i=>isMarked(i,4-i)))won=true;
+  if(won)showMessage("bingoStatus","BINGO! Você completou uma linha, coluna ou diagonal!","success");
+}
+function renderPreview(matrix){
+  const card={id:"prévia",matrix,marked:[]};
+  $("previewCard").innerHTML=renderCardHTML(card,0);
+  $("cardPreview").classList.remove("hidden");
+}
+function renderDrawNumbers(){
+  const container=$("drawNumbers");
+  container.innerHTML="";
+  for(let n=1;n<=75;n++){
+    const el=document.createElement("div");
+    el.className="number-ball"+(lastDrawnNumbers.includes(n)?" drawn":"");
+    el.textContent=n;
+    container.appendChild(el);
+  }
+  $("drawCount").textContent=lastDrawnNumbers.length+" de 75 números";
+  $("drawCurrent").textContent=currentDrawNumber??"--";
+}
+async function syncDrawState(){
+  if(!currentRoundId)return;
+  const {data,error}=await supabaseClient.from("gp_bingo_draws").select("number,draw_order").eq("round_id",currentRoundId).order("draw_order",{ascending:true});
+  if(error){console.warn("Erro ao sincronizar sorteio",error);return}
+  lastDrawnNumbers=(data||[]).map(x=>Number(x.number));
+  currentDrawNumber=lastDrawnNumbers.length?lastDrawnNumbers[lastDrawnNumbers.length-1]:null;
+  renderDrawNumbers();
+  const {data:round,error:roundError}=await supabaseClient.from("gp_bingo_rounds").select("status").eq("id",currentRoundId).maybeSingle();
+  if(!roundError&&round){
+    $("drawState").textContent=round.status==="finished"?"FINALIZADO":round.status==="active"?"EM ANDAMENTO":"AGUARDANDO";
+    if(round.status==="finished")stopDrawEngine();
+  }
+}
+function startSyncTimer(){
+  stopSyncTimer();
+  syncTimer=setInterval(syncDrawState,2000);
+}
+function stopSyncTimer(){
+  if(syncTimer){clearInterval(syncTimer);syncTimer=null}
+}
+async function drawTick(){
+  if(!currentRoundId||drawBusy)return;
+  drawBusy=true;
+  try{
+    const {data,error}=await supabaseClient.rpc("gp_bingo_draw_next",{p_round_id:currentRoundId});
+    if(error)throw error;
+    if(data?.error)throw new Error(data.error);
+    await syncDrawState();
+    if(data?.status==="finished"||data?.finished){stopDrawEngine()}
+  }catch(e){
+    showMessage("bingoStatus",e.message||"Não foi possível realizar o sorteio.","error");
+    stopDrawEngine();
+  }finally{drawBusy=false}
+}
+function startDrawEngine(){
+  if(!currentUser||!currentRoundId){showMessage("bingoStatus","Entre em uma sala primeiro.","error");return}
+  if(drawTimer)return;
+  $("drawState").textContent="EM ANDAMENTO";
+  showMessage("bingoStatus","Motor de sorteio iniciado. Os números são compartilhados com os participantes.","success");
+  drawTick();
+  drawTimer=setInterval(drawTick,3000);
+}
+function stopDrawEngine(){
+  if(drawTimer){clearInterval(drawTimer);drawTimer=null}
+}
+async function loadMatches(){
+  const list=$("matchesList");
+  list.innerHTML='<p class="muted">Buscando partidas...</p>';
+  try{
+    const {data,error}=await supabaseClient.functions.invoke("football-data",{body:{filter:matchFilter}});
+    if(error)throw error;
+    const matches=Array.isArray(data)?data:(data?.matches||data?.response||[]);
+    renderMatches(matches);
+    showMessage("footballStatus","Atualizado agora.","success");
+  }catch(e){
+    list.innerHTML='<p class="muted">Não foi possível carregar as partidas no momento.</p>';
+    showMessage("footballStatus",e.message||"Falha ao consultar futebol.","error");
+  }
+}
+function setMatchFilter(filter,button){
+  matchFilter=filter;
+  document.querySelectorAll(".tabs .tab").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  loadMatches();
+}
+function getTeamName(team){return team?.name||team||"Time"}
+function getMatchScore(match){
+  const goals=match.goals||match.score||{};
+  const home=goals.home??match.homeScore??"-";
+  const away=goals.away??match.awayScore??"-";
+  return home+" - "+away;
+}
+function getMatchStatus(match){
+  const s=match.fixture?.status||match.status||{};
+  return s.short||s.long||match.status||"";
+}
+function renderMatches(matches){
+  const list=$("matchesList");
+  if(!matches||!matches.length){list.innerHTML='<p class="muted">Nenhuma partida encontrada nesta categoria.</p>';return}
+  list.innerHTML="";
+  matches.forEach((match,index)=>{
+    const teams=match.teams||{};
+    const home=getTeamName(teams.home||match.homeTeam);
+    const away=getTeamName(teams.away||match.awayTeam);
+    const status=getMatchStatus(match);
+    const isLive=["1H","2H","HT","ET","LIVE","P","BT"].includes(String(status).toUpperCase())||match.live===true;
+    const score=getMatchScore(match);
+    const div=document.createElement("div");
+    div.className="match";
+    div.innerHTML='<div class="match-main"><div class="team">'+escapeHTML(home)+'</div><div class="score">'+escapeHTML(score)+'</div><div class="team" style="text-align:right">'+escapeHTML(away)+'</div></div><div class="row" style="margin-top:8px"><span class="'+(isLive?"live":"muted")+'">'+(isLive?"● AO VIVO":escapeHTML(status||"PARTIDA"))+'</span><button class="dark-btn small-btn">VER ESTATÍSTICAS</button></div>';
+    div.querySelector("button").onclick=()=>openMatchDetail(match);
+    list.appendChild(div);
+  });
+}
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function openMatchDetail(match){
+  $("matchDetailSection").classList.remove("hidden");
+  $("matchDetail").innerHTML='<p class="muted">Carregando estatísticas...</p>';
+  $("matchDetailSection").scrollIntoView({behavior:"smooth"});
+  const fixture=match.fixture||{};
+  const teams=match.teams||{};
+  const home=getTeamName(teams.home||match.homeTeam);
+  const away=getTeamName(teams.away||match.awayTeam);
+  const score=getMatchScore(match);
+  const stats=match.statistics||match.stats||[];
+  let html='<h3 style="text-align:center">'+escapeHTML(home)+' <span style="color:var(--gold2)">'+escapeHTML(score)+'</span> '+escapeHTML(away)+'</h3>';
+  html+='<p class="muted" style="text-align:center">'+escapeHTML(getMatchStatus(match))+'</p>';
+  html+='<div class="pitch"><div class="center-circle"></div><div class="ball"></div></div>';
+  html+='<h3>Estatísticas</h3>';
+  if(Array.isArray(stats)&&stats.length){
+    stats.forEach(group=>{
+      const values=group.statistics||group;
+      if(Array.isArray(values)){
+        values.forEach(s=>{
+          const a=parseFloat(String(s.value?.[0]??s.home??0).replace("%",""))||0;
+          const b=parseFloat(String(s.value?.[1]??s.away??0).replace("%",""))||0;
+          const total=a+b||1;
+          html+='<div class="stat-line"><span>'+escapeHTML(s.type||s.name||"Estatística")+'</span><strong>'+escapeHTML(s.value?.[0]??s.home??"-")+' | '+escapeHTML(s.value?.[1]??s.away??"-")+'</strong></div><div class="bar"><span style="width:'+Math.min(100,a/total*100)+'%"></span></div>';
+        });
+      }
+    });
+  }else{
+    html+='<p class="muted">As estatísticas detalhadas não foram fornecidas para esta partida.</p>';
+  }
+  const events=match.events||[];
+  if(events.length){
+    html+='<h3 style="margin-top:15px">Eventos</h3>';
+    events.forEach(ev=>html+='<p class="stat-line">'+escapeHTML(ev.time?.elapsed||ev.time||"")+"' — "+escapeHTML(ev.type||ev.detail||"Evento")+" — "+escapeHTML(ev.player?.name||ev.player||"")+'</p>');
+  }
+  $("matchDetail").innerHTML=html;
+}
+function closeMatchDetail(){$("matchDetailSection").classList.add("hidden")}
+async function initApp(){
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  currentUser=session?.user||null;
+  updateAuthUI();
+  if(currentUser)hideAuth();
+  loadMatches();
+}
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  currentUser=session?.user||null;
+  updateAuthUI();
+  if(currentUser)hideAuth();
+});
+initApp();
 </script>
 <script>
-const SUPABASE_URL="https://dollhcannmgyjvidkjen.supabase.co";
-const SUPABASE_KEY="sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
-const FUNCTION_URL=SUPABASE_URL+"/functions/v1/cadastrar-cpf";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentUser=null;
-let walletBalance=0;
-let previewCard=null;
-let purchasedCards=[];
-let activeCardId=null;
-
-// O filtro dos jogos reais é controlado pela integração de futebol abaixo.
-function filtrar(filtro,botao){
- document.querySelectorAll('#football-filters button').forEach(b=>b.classList.remove('active'));
- if(botao)botao.classList.add('active');
- window.footballFilter=filtro;
- if(window.renderFootball)window.renderFootball();
-}
-
-function closeBox(id){document.getElementById(id).classList.remove("open")}
-function openBox(id){document.getElementById(id).classList.add("open")}
-
-const authModal=document.getElementById("auth-modal");
-const message=document.getElementById("auth-message");
-const form=document.getElementById("auth-form");
-const title=document.getElementById("form-title");
-const submit=document.getElementById("submit-button");
-const signup=document.getElementById("signup-button");
-const passwordInput=document.getElementById("password");
-const cpfInput=document.getElementById("cpf");
-const emailInput=document.getElementById("email");
-const forgot=document.getElementById("forgot-password");
-let mode="login";
-
-function openAuth(){authModal.classList.add("open");message.textContent=""}
-function closeAuth(){authModal.classList.remove("open")}
-document.getElementById("login-button").onclick=openAuth;
-document.getElementById("close-modal").onclick=closeAuth;
-authModal.addEventListener("click",e=>{if(e.target===authModal)closeAuth()});
-
-document.querySelectorAll(".modal").forEach(m=>{
- m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")});
-});
-
-function setMode(newMode){
- mode=newMode;
- message.textContent="";
- const isSignup=mode==="signup";
- title.textContent=isSignup?"CRIAR CONTA":"ENTRAR NO GANHAPOSTA";
- submit.textContent=isSignup?"CADASTRAR":"ENTRAR";
- cpfInput.classList.toggle("hidden",!isSignup);
- cpfInput.required=isSignup;
- passwordInput.required=true;
- passwordInput.minLength=isSignup?8:6;
- passwordInput.autocomplete=isSignup?"new-password":"current-password";
- signup.textContent=isSignup?"VOLTAR AO LOGIN":"CRIAR CONTA";
- forgot.style.display=isSignup?"none":"inline";
-}
-signup.onclick=()=>setMode(mode==="signup"?"login":"signup");
-
-cpfInput.addEventListener("input",()=>{
- let value=cpfInput.value.replace(/\D/g,"").slice(0,11);
- if(value.length>9)value=value.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,"$1.$2.$3-$4");
- else if(value.length>6)value=value.replace(/(\d{3})(\d{3})(\d{1,3})/,"$1.$2.$3");
- else if(value.length>3)value=value.replace(/(\d{3})(\d{1,3})/,"$1.$2");
- cpfInput.value=value;
-});
-
-form.addEventListener("submit",async e=>{
- e.preventDefault();
- message.textContent="Aguarde...";
- submit.disabled=true;
- const email=emailInput.value.trim();
- const password=passwordInput.value;
- try{
-  if(mode==="signup"){
-   const cpf=cpfInput.value.replace(/\D/g,"");
-   if(cpf.length!==11)throw new Error("Digite os 11 números do CPF.");
-   if(password.length<8)throw new Error("A senha precisa ter pelo menos 8 caracteres.");
-   const response=await fetch(FUNCTION_URL,{
-    method:"POST",
-    headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
-    body:JSON.stringify({cpf,email,password})
-   });
-   let result;
-   try{result=await response.json()}catch{throw new Error("Não foi possível interpretar a resposta do servidor.")}
-   if(!response.ok)throw new Error(result.error||"Não foi possível realizar o cadastro.");
-   message.textContent="Cadastro iniciado! Confira seu e-mail para confirmar sua conta.";
-   form.reset();
-  }else{
-   const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   closeAuth();
-  }
- }catch(error){
-  message.textContent=error.message||"Ocorreu um erro. Tente novamente.";
- }finally{submit.disabled=false}
-});
-
-forgot.onclick=async()=>{
- const email=emailInput.value.trim();
- if(!email){message.textContent="Digite seu e-mail primeiro.";return}
- message.textContent="Enviando...";
- const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
- message.textContent=error?error.message:"Confira seu e-mail para redefinir sua senha.";
-};
-
-function updateHeader(user){
- currentUser=user||null;
- const logged=!!user;
- document.getElementById("login-button").classList.toggle("hidden",logged);
- document.getElementById("logout-button").classList.toggle("hidden",!logged);
- document.getElementById("profile-button").classList.toggle("hidden",!logged);
- document.getElementById("balance-button").classList.toggle("hidden",!logged);
- document.getElementById("user-info").classList.toggle("hidden",!logged);
- document.getElementById("user-info").textContent=logged?user.email:"";
- document.getElementById("bingo-buy").disabled=!logged;
- document.getElementById("bingo-start").disabled=!logged||!activeCardId;
- document.getElementById("bingo-wallet").textContent=logged?"Saldo: carregando...":"Saldo: entre na sua conta";
- if(logged){
-  loadAccount();
-  loadProfile();
-  loadPurchasedCards();
- }else{
-  walletBalance=0;
-  purchasedCards=[];
-  activeCardId=null;
-  document.getElementById("my-cards").innerHTML="<p class='bingo-help'>Entre na sua conta para ver suas cartelas.</p>";
-  document.getElementById("bingo-status").textContent="Entre na sua conta para utilizar o bingo.";
-  document.getElementById("bingo-wallet").textContent="Saldo: entre na sua conta";
- }
-}
-
-async function loadProfile(){
- if(!currentUser)return;
- document.getElementById("profile-email").textContent=currentUser.email||"Não informado";
- document.getElementById("profile-cpf").textContent="Consultando...";
- const {data,error}=await supabaseClient.from("cadastros_cpf").select("cpf").eq("id",currentUser.id).maybeSingle();
- if(error){
-  document.getElementById("profile-cpf").textContent="Não foi possível carregar o CPF.";
-  console.error("Erro ao consultar CPF:",error);
- }else{
-  const cpf=data?.cpf||"Não informado";
-  document.getElementById("profile-cpf").textContent=cpf==="Não informado"?cpf:formatCPF(cpf);
- }
-}
-
-function formatCPF(value){
- const n=String(value).replace(/\D/g,"");
- if(n.length!==11)return value;
- return n.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,"$1.$2.$3-$4");
-}
-
-async function loadAccount(){
- if(!currentUser)return;
- const {data,error}=await supabaseClient.from("gp_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
- if(error){
-  console.error(error);
-  document.getElementById("bingo-wallet").textContent="Não foi possível carregar o saldo.";
-  return;
- }
- // Contas criadas antes da carteira recebem 1.000 GP na primeira compra, pela função segura do banco.
- walletBalance=data?Number(data.balance):1000;
- updateBalanceDisplays();
-}
-
-function updateBalanceDisplays(){
- const value=walletBalance.toLocaleString("pt-BR")+" GP";
- document.getElementById("bingo-wallet").textContent="Saldo disponível: "+value;
- document.getElementById("modal-balance").textContent=value;
-}
-
-async function loadTransactions(){
- const box=document.getElementById("transaction-history");
- if(!currentUser)return;
- box.innerHTML="<p>Carregando movimentações...</p>";
- const {data,error}=await supabaseClient.from("gp_transactions").select("type,amount,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
- if(error){
-  box.innerHTML="<p>Não foi possível carregar o histórico.</p>";
-  console.error(error);
-  return;
- }
- if(!data||data.length===0){
-  box.innerHTML="<p>Nenhuma movimentação encontrada.</p>";
-  return;
- }
- box.innerHTML="";
- data.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="transaction";
-  const amount=Number(item.amount);
-  const date=new Date(item.created_at).toLocaleString("pt-BR");
-  const amountText=(amount>0?"+":"")+amount+" GP";
-  div.innerHTML="";
-  const desc=document.createElement("div");
-  desc.textContent=item.description||"Movimentação";
-  const val=document.createElement("strong");
-  val.className=amount>=0?"positive":"negative";
-  val.textContent=amountText;
-  const small=document.createElement("small");
-  small.textContent=date;
-  div.append(desc,val,small);
-  box.appendChild(div);
- });
-}
-
-document.getElementById("profile-button").onclick=()=>{
- if(!currentUser)return;
- loadProfile();
- openBox("profile-modal");
-};
-document.getElementById("balance-button").onclick=async()=>{
- if(!currentUser)return;
- await loadAccount();
- await loadTransactions();
- openBox("balance-modal");
-};
-
-supabaseClient.auth.onAuthStateChange((event,session)=>{
- updateHeader(session?.user||null);
-});
-supabaseClient.auth.getSession().then(({data,error})=>{
- if(error){message.textContent=error.message;return}
- updateHeader(data.session?.user||null);
-});
-
-document.getElementById("logout-button").onclick=async()=>{
- const {error}=await supabaseClient.auth.signOut();
- if(error)message.textContent=error.message;
- else{
-  stopTimer();
-  updateHeader(null);
- }
-};
-
-/* BINGO E CARTELAS */
-(function(){
- const board=document.getElementById("bingo-board");
- const status=document.getElementById("bingo-status");
- const current=document.getElementById("bingo-atual");
- const history=document.getElementById("bingo-history");
- const result=document.getElementById("bingo-result");
- const startButton=document.getElementById("bingo-start");
- const buyButton=document.getElementById("bingo-buy");
- let drawn=[];
- let marked=new Set(["LIVRE"]);
- let timer=null;
- let finished=false;
- let card=[];
- let isPurchased=false;
-
- const ranges=[[1,15],[16,30],[31,45],[46,60],[61,75]];
-
- function randomColumn(min,max,count){
-  const numbers=[];
-  while(numbers.length<count){
-   const n=Math.floor(Math.random()*(max-min+1))+min;
-   if(!numbers.includes(n))numbers.push(n);
-  }
-  return numbers.sort((a,b)=>a-b);
- }
-
- function generateCard(){
-  const newCard=Array.from({length:5},()=>Array(5).fill(null));
-  for(let col=0;col<5;col++){
-   const nums=randomColumn(ranges[col][0],ranges[col][1],5);
-   for(let row=0;row<5;row++)newCard[row][col]=nums[row];
-  }
-  newCard[2][2]="LIVRE";
-  return newCard;
- }
-
- function preparePreview(){
-  stopTimer();
-  card=generateCard();
-  drawn=[];
-  marked=new Set(["LIVRE"]);
-  finished=false;
-  isPurchased=false;
-  activeCardId=null;
-  current.textContent="--";
-  result.textContent="";
-  status.textContent="Prévia da cartela. Compre por 100 GP para jogar.";
-  startButton.disabled=true;
-  startButton.textContent="INICIAR SORTEIO";
-  renderCard();
-  renderHistory();
- }
-
- function renderCard(){
-  board.innerHTML="";
-  ["B","I","N","G","O"].forEach(letter=>{
-   const head=document.createElement("div");
-   head.className="bingo-head";
-   head.textContent=letter;
-   board.appendChild(head);
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./service-worker.js").catch(err=>console.log("Service Worker:",err));
   });
-  for(let row=0;row<5;row++){
-   for(let col=0;col<5;col++){
-    const value=card[row][col];
-    const cell=document.createElement("div");
-    cell.className="bingo-cell";
-    cell.textContent=value;
-    if(value==="LIVRE"){
-     cell.classList.add("free","marked");
-    }else{
-     if(drawn.includes(value))cell.classList.add("drawn");
-     if(marked.has(value))cell.classList.add("marked");
-     cell.addEventListener("click",()=>toggleMark(value,cell));
-    }
-    board.appendChild(cell);
-   }
-  }
- }
-
- function toggleMark(number,cell){
-  if(!isPurchased||finished||!drawn.includes(number))return;
-  if(marked.has(number)){
-   marked.delete(number);
-   cell.classList.remove("marked");
-  }else{
-   marked.add(number);
-   cell.classList.add("marked");
-  }
-  checkBingo();
- }
-
- function checkBingo(){
-  const lines=[];
-  for(let r=0;r<5;r++)lines.push(card[r]);
-  for(let c=0;c<5;c++)lines.push(card.map(row=>row[c]));
-  lines.push(card.map((row,i)=>row[i]));
-  lines.push(card.map((row,i)=>row[4-i]));
-  if(lines.some(line=>line.every(n=>marked.has(n)))){
-   finished=true;
-   stopTimer();
-   status.textContent="🎉 BINGO! Você completou uma linha!";
-   result.textContent="Parabéns! Bingo demonstrativo concluído.";
-   startButton.textContent="SORTEIO ENCERRADO";
-   startButton.disabled=true;
-  }
- }
-
- function renderHistory(){
-  history.innerHTML="";
-  if(drawn.length===0){
-   const empty=document.createElement("span");
-   empty.textContent="Nenhum número sorteado";
-   history.appendChild(empty);
-   return;
-  }
-  drawn.forEach(n=>{
-   const item=document.createElement("span");
-   item.textContent=n;
-   history.appendChild(item);
-  });
- }
-
- function drawNumber(){
-  if(finished)return;
-  const available=[];
-  for(let n=1;n<=75;n++)if(!drawn.includes(n))available.push(n);
-  if(available.length===0){
-   stopTimer();
-   status.textContent="Todos os números foram sorteados.";
-   startButton.disabled=true;
-   return;
-  }
-  const number=available[Math.floor(Math.random()*available.length)];
-  drawn.push(number);
-  current.textContent=number;
-  status.textContent="Número sorteado: "+number+". Marque na cartela se ele aparecer.";
-  renderCard();
-  renderHistory();
-  if(drawn.length===75){
-   stopTimer();
-   status.textContent="Todos os 75 números foram sorteados.";
-   startButton.disabled=true;
-  }
- }
-
- function stopTimer(){
-  if(timer!==null){clearInterval(timer);timer=null}
- }
-
- startButton.addEventListener("click",()=>{
-  if(!currentUser){status.textContent="Entre na sua conta primeiro.";return}
-  if(!isPurchased){status.textContent="Compre uma cartela antes de iniciar.";return}
-  if(timer!==null||finished||drawn.length===75)return;
-  startButton.textContent="SORTEIO EM ANDAMENTO";
-  status.textContent="Sorteio em andamento...";
-  drawNumber();
-  if(!finished&&drawn.length<75)timer=setInterval(drawNumber,3000);
- });
-
- buyButton.addEventListener("click",async()=>{
-  if(!currentUser){status.textContent="Entre na sua conta para comprar uma cartela.";return}
-  if(!card.length)card=generateCard();
-  buyButton.disabled=true;
-  status.textContent="Processando compra...";
-  try{
-   const {data,error}=await supabaseClient.rpc("gp_buy_bingo_card",{p_numbers:card});
-   if(error)throw error;
-   if(!data||data.success!==true)throw new Error("Não foi possível confirmar a compra.");
-   walletBalance=Number(data.balance);
-   updateBalanceDisplays();
-   isPurchased=true;
-   activeCardId=data.card_id||null;
-   drawn=[];
-   marked=new Set(["LIVRE"]);
-   finished=false;
-   current.textContent="--";
-   result.textContent="";
-   startButton.disabled=false;
-   startButton.textContent="INICIAR SORTEIO";
-   status.textContent="Cartela comprada! Você já pode iniciar o sorteio.";
-   renderCard();
-   renderHistory();
-   await loadPurchasedCards();
-   await loadTransactions();
-  }catch(error){
-   status.textContent=error.message||"Erro ao comprar cartela.";
-   console.error("Erro na compra:",error);
-  }finally{
-   buyButton.disabled=false;
-  }
- });
-
- document.getElementById("bingo-new").addEventListener("click",()=>{
-  if(!currentUser){status.textContent="Entre na sua conta primeiro.";return}
-  preparePreview();
- });
-
- document.getElementById("bingo-reset").addEventListener("click",()=>{
-  if(!isPurchased){preparePreview();return}
-  stopTimer();
-  drawn=[];
-  marked=new Set(["LIVRE"]);
-  finished=false;
-  current.textContent="--";
-  result.textContent="";
-  startButton.disabled=false;
-  startButton.textContent="INICIAR SORTEIO";
-  status.textContent="Sorteio reiniciado nesta demonstração.";
-  renderCard();
-  renderHistory();
- });
-
- window.loadPurchasedCards=async function(){
-  const box=document.getElementById("my-cards");
-  if(!currentUser){box.innerHTML="<p>Entre na sua conta.</p>";return}
-  box.innerHTML="<p>Carregando cartelas...</p>";
-  const {data,error}=await supabaseClient.from("gp_bingo_cards").select("id,card_numbers,price,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
-  if(error){
-   box.innerHTML="<p>Não foi possível carregar suas cartelas.</p>";
-   console.error(error);
-   return;
-  }
-  purchasedCards=data||[];
-  if(purchasedCards.length===0){
-   box.innerHTML="<p class='bingo-help'>Você ainda não comprou cartelas.</p>";
-   return;
-  }
-  box.innerHTML="";
-  purchasedCards.forEach((item,index)=>{
-   const div=document.createElement("div");
-   div.className="purchased-card";
-   const info=document.createElement("span");
-   info.textContent="Cartela #"+item.id+" — "+item.price+" GP";
-   const button=document.createElement("button");
-   button.textContent="JOGAR";
-   button.onclick=()=>loadPurchasedCard(item);
-   div.append(info,button);
-   box.appendChild(div);
-  });
- };
-
- function loadPurchasedCard(item){
-  stopTimer();
-  card=item.card_numbers;
-  activeCardId=item.id;
-  isPurchased=true;
-  drawn=[];
-  marked=new Set(["LIVRE"]);
-  finished=false;
-  current.textContent="--";
-  result.textContent="";
-  startButton.disabled=false;
-  startButton.textContent="INICIAR SORTEIO";
-  status.textContent="Cartela #"+item.id+" selecionada. Inicie o sorteio.";
-  renderCard();
-  renderHistory();
-  document.getElementById("gp-bingo").scrollIntoView({behavior:"smooth"});
- }
-
- window.stopTimer=stopTimer;
- preparePreview();
-})();
-
-async function loadPurchasedCards(){
- if(window.loadPurchasedCards)await window.loadPurchasedCards();
 }
-
-
-/* INTEGRACAO API-FOOTBALL VIA SUPABASE EDGE FUNCTION */
-const FOOTBALL_FUNCTION_URL=SUPABASE_URL+"/functions/v1/football-data";
-const FOOTBALL_LEAGUES={
- 71:{name:"🇧🇷 Campeonato Brasileiro — Série A",filter:"brasileirao"},
- 39:{name:"🏴 Premier League",filter:"premier"},
- 140:{name:"🇪🇸 La Liga",filter:"espanhol"},
- 2:{name:"🏆 UEFA Champions League",filter:"champions"}
-};
-let footballMatches=[];
-let footballFilter="live";
-let footballLoading=false;
-const footballDetailsCache={};
-
-async function footballRequest(params){
- const url=new URL(FOOTBALL_FUNCTION_URL);
- Object.entries(params).forEach(([key,value])=>url.searchParams.set(key,value));
- const response=await fetch(url.toString(),{method:"GET",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
- let data;
- try{data=await response.json()}catch{throw new Error("Resposta inválida do serviço de futebol.")}
- if(!response.ok||data.success===false)throw new Error(data.error||"Não foi possível buscar os jogos.");
- return data.results||[];
-}
-function localDateString(){
- const d=new Date();
- const y=d.getFullYear();
- const m=String(d.getMonth()+1).padStart(2,"0");
- const day=String(d.getDate()).padStart(2,"0");
- return y+"-"+m+"-"+day;
-}
-function safeText(value){return String(value??"")}
-function matchLeagueId(match){return Number(match.league?.id||0)}
-function matchStatus(match){return match.fixture?.status?.short||"NS"}
-function matchIsLive(match){return ["1H","2H","HT","ET","P","LIVE","BT","INT"].includes(matchStatus(match))}
-function matchTime(match){
- const status=match.fixture?.status;
- if(status?.elapsed!==null&&status?.elapsed!==undefined)return status.elapsed+"′";
- const date=match.fixture?.date;
- return date?new Date(date).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"Horário a confirmar";
-}
-function matchStatusLabel(match){
- const s=match.fixture?.status||{};
- if(matchIsLive(match))return "🔴 AO VIVO · "+matchTime(match);
- if(s.short==="FT"||s.short==="AET"||s.short==="PEN")return "ENCERRADO";
- if(s.short==="PST")return "ADIADO";
- if(s.short==="CANC")return "CANCELADO";
- return "INÍCIO · "+matchTime(match);
-}
-function filterMatches(){
- let list=footballMatches.slice();
- if(footballFilter==="live")list=list.filter(matchIsLive);
- else if(footballFilter==="today")list=list.filter(m=>(m.fixture?.date||"").slice(0,10)===localDateString());
- else if(footballFilter!=="all"){
-  const id=Object.keys(FOOTBALL_LEAGUES).find(k=>FOOTBALL_LEAGUES[k].filter===footballFilter);
-  list=list.filter(m=>matchLeagueId(m)===Number(id));
- }
- return list;
-}
-function renderFootball(){
- const box=document.getElementById("lista-jogos");
- if(!box)return;
- const matches=filterMatches();
- box.innerHTML="";
- if(!matches.length){
-  const empty=document.createElement("div");empty.className="football-empty";
-  empty.textContent=footballFilter==="live"?"Nenhuma partida ao vivo encontrada neste momento. Toque em HOJE para ver a programação.":"Nenhuma partida encontrada para este filtro/data.";
-  box.appendChild(empty);return;
- }
- const groups=new Map();
- matches.forEach(m=>{const id=matchLeagueId(m);if(!groups.has(id))groups.set(id,[]);groups.get(id).push(m)});
- groups.forEach((items,id)=>{
-  const league=items[0].league||{};
-  const group=document.createElement("div");group.className="football-league";
-  const heading=document.createElement("div");heading.className="football-league-title";
-  heading.textContent=FOOTBALL_LEAGUES[id]?.name||((league.country?league.country+" · ":"")+safeText(league.name||"Campeonato"));
-  group.appendChild(heading);
-  items.forEach(m=>{
-   const fixture=m.fixture||{},teams=m.teams||{},goals=m.goals||{};
-   const row=document.createElement("div");row.className="football-match";
-   const top=document.createElement("div");top.className="football-match-top";
-   const round=document.createElement("span");round.textContent=safeText(league.round||league.country||"");
-   const status=document.createElement("span");status.textContent=matchStatusLabel(m);
-   top.append(round,status);
-   const teamsRow=document.createElement("div");teamsRow.className="football-teams";
-   const home=document.createElement("div");home.className="football-team";
-   if(teams.home?.logo){const img=document.createElement("img");img.src=teams.home.logo;img.alt="";img.loading="lazy";home.appendChild(img)}
-   const homeName=document.createElement("span");homeName.textContent=safeText(teams.home?.name||"Mandante");home.appendChild(homeName);
-   const score=document.createElement("div");score.className="football-score";
-   const started=matchIsLive(m)||["FT","AET","PEN"].includes(matchStatus(m));
-   score.textContent=started?(safeText(goals.home??0)+" - "+safeText(goals.away??0)):"VS";
-   if(!started)score.classList.add("soon");
-   const away=document.createElement("div");away.className="football-team";
-   const awayName=document.createElement("span");awayName.textContent=safeText(teams.away?.name||"Visitante");away.appendChild(awayName);
-   if(teams.away?.logo){const img=document.createElement("img");img.src=teams.away.logo;img.alt="";img.loading="lazy";away.appendChild(img)}
-   teamsRow.append(home,score,away);
-   const detailsButton=document.createElement("button");detailsButton.className="football-details";detailsButton.textContent="⚽ VER ACOMPANHAMENTO COMPLETO";
-   detailsButton.addEventListener("click",()=>openMatchPage(m));
-   row.append(top,teamsRow,detailsButton);group.appendChild(row);
-  });
-  box.appendChild(group);
- });
-}
-window.renderFootball=renderFootball;
-async function loadFootball(mode){
- if(footballLoading)return;
- footballLoading=true;
- const refresh=document.getElementById("football-refresh");
- const updated=document.getElementById("football-updated");
- if(refresh)refresh.disabled=true;
- if(updated)updated.textContent="Consultando partidas...";
- try{
-  const params=mode==="today"?{action:"today",date:localDateString()}:{action:"live"};
-  footballMatches=await footballRequest(params);
-  if(updated)updated.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · "+footballMatches.length+" partida(s)";
-  renderFootball();
- }catch(error){
-  if(updated)updated.textContent="Falha ao atualizar";
-  const box=document.getElementById("lista-jogos");
-  box.innerHTML="";
-  const err=document.createElement("div");err.className="football-empty";err.textContent="Não foi possível carregar os jogos: "+(error.message||"erro desconhecido")+". Tente novamente.";box.appendChild(err);
- }finally{
-  footballLoading=false;
-  if(refresh)refresh.disabled=false;
- }
-}
-function refreshFootball(){loadFootball(footballFilter==="today"?"today":"live")}
-function escapeFootballHtml(value){
- return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-}
-function buildPitchMarkup(events,match){
- const homeId=match?.teams?.home?.id;
- const awayId=match?.teams?.away?.id;
- const ordered=(events||[]).slice().sort((a,b)=>Number(a.time?.elapsed||0)-Number(b.time?.elapsed||0));
- const points=[];
- ordered.forEach((ev,index)=>{
-  const isHome=ev.team?.id===homeId;
-  const isAway=ev.team?.id===awayId;
-  if(!isHome&&!isAway)return;
-  const type=String(ev.type||"").toLowerCase();
-  const detail=String(ev.detail||"").toLowerCase();
-  let progress=(index+1)/(ordered.length+1);
-  let x=isHome?24+progress*57:76-progress*57;
-  if(type.includes("goal")||detail.includes("goal"))x=isHome?88:12;
-  else if(detail.includes("corner"))x=isHome?91:9;
-  else if(type.includes("card")||type.includes("foul"))x=isHome?48:52;
-  const y=18+((index*29+13)%65);
-  points.push({x,y,minute:Number(ev.time?.elapsed||0),label:(ev.type||"Evento")+" - "+(ev.detail||"")});
- });
- if(!points.length)points.push({x:50,y:50,minute:0,label:"Sem eventos registrados"});
- const last=points[points.length-1];
- const trail=points.map((pt,i)=>(i===0?"M":"L")+pt.x+","+pt.y).join(" ");
- const dots=points.map(pt=>`<circle class="pitch-point" cx="${pt.x}" cy="${pt.y}" r="1.2"><title>${pt.minute}' - ${escapeFootballHtml(pt.label)}</title></circle>`).join("");
- return `<div class="pitch-wrap"><div class="pitch-title">🟢 CAMPO DE ACOMPANHAMENTO</div><div class="pitch-field"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-label="Campo de futebol com trajeto ilustrativo dos eventos"><g fill="none" stroke="#e8f3e9" stroke-width=".65"><rect x="1" y="1" width="98" height="58"/><line x1="50" y1="1" x2="50" y2="59"/><circle cx="50" cy="30" r="9"/><circle cx="50" cy="30" r=".7" fill="#e8f3e9"/><rect x="1" y="17" width="13" height="26"/><rect x="86" y="17" width="13" height="26"/><rect x="1" y="23" width="5" height="14"/><rect x="94" y="23" width="5" height="14"/></g><path class="pitch-trail" d="${trail}"/>${dots}</svg><div class="pitch-ball" style="left:${last.x}%;top:${last.y}%" title="Último evento registrado"></div></div><div class="pitch-legend"><span>${escapeFootballHtml(match?.teams?.home?.name||"Mandante")}</span><span>Bola / último evento</span><span>${escapeFootballHtml(match?.teams?.away?.name||"Visitante")}</span></div><p class="pitch-disclaimer">A bola tem animação visual ilustrativa para dar movimento ao campo. Ela não representa a posição real da bola: a API-Football não fornece coordenadas em tempo real. O trajeto pontilhado indica eventos registrados.</p></div>`;
-}
-function openMatchPage(match){
- const page=document.getElementById("football-match-page");
- const heading=document.getElementById("match-page-heading");
- const details=document.getElementById("match-page-details");
- if(!page||!heading||!details)return;
- const league=match.league||{};const home=match.teams?.home||{};const away=match.teams?.away||{};
- const started=matchIsLive(match)||["FT","AET","PEN"].includes(matchStatus(match));
- const score=started?(escapeFootballHtml(match.goals?.home??0)+" - "+escapeFootballHtml(match.goals?.away??0)):"VS";
- heading.innerHTML='<div class="match-page-league">'+escapeFootballHtml(league.name||"Partida")+' · '+escapeFootballHtml(league.round||league.country||"")+'</div>'+
-  '<div class="match-page-score"><div class="match-page-team">'+(home.logo?'<img src="'+escapeFootballHtml(home.logo)+'" alt="">':'')+escapeFootballHtml(home.name||"Mandante")+'</div><div class="match-page-goals">'+score+'</div><div class="match-page-team">'+(away.logo?'<img src="'+escapeFootballHtml(away.logo)+'" alt="">':'')+escapeFootballHtml(away.name||"Visitante")+'</div></div>'+
-  '<div class="match-page-status">'+escapeFootballHtml(matchStatusLabel(match))+'</div>';
- details.innerHTML='<div class="muted">Buscando campo, estatísticas e eventos da partida...</div>';
- page.classList.remove("hidden");document.body.classList.add("match-page-open");
- const loadButton={disabled:false,textContent:"⚽ ACOMPANHAMENTO COMPLETO"};
- loadFootballDetails(match.fixture?.id,details,loadButton,match,false);
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function closeMatchPage(){
- const page=document.getElementById("football-match-page");
- if(page)page.classList.add("hidden");
- document.body.classList.remove("match-page-open");
- const games=document.getElementById("jogos");if(games)games.scrollIntoView({behavior:"smooth",block:"start"});
-}
-async function loadFootballDetails(fixtureId,box,button,match,force){
- if(!fixtureId)return;
- if(footballDetailsCache[fixtureId]&&!force){
-  box.innerHTML=footballDetailsCache[fixtureId];box.classList.remove("hidden");
-  const cachedRefresh=box.querySelector(".match-refresh");
-  if(cachedRefresh)cachedRefresh.addEventListener("click",()=>{delete footballDetailsCache[fixtureId];loadFootballDetails(fixtureId,box,button,match,true)});
-  return;
- }
- button.disabled=true;button.textContent="CARREGANDO ACOMPANHAMENTO...";box.classList.remove("hidden");box.textContent="Buscando estatísticas e eventos...";
- try{
-  const [stats,events]=await Promise.all([
-   footballRequest({action:"statistics",id:fixtureId}),
-   footballRequest({action:"events",id:fixtureId})
-  ]);
-  let html=buildPitchMarkup(events,match);
-  html+='<button type="button" class="match-refresh" id="match-refresh-'+Number(fixtureId)+'">↻ ATUALIZAR DADOS DA PARTIDA</button>';
-  html+="<h4>ESTATÍSTICAS</h4>";
-  if(!stats.length)html+='<div class="muted">Estatísticas ainda não disponíveis.</div>';
-  stats.forEach(team=>{
-   html+="<strong>"+escapeFootballHtml(team.team?.name||"Equipe")+"</strong>";
-   (team.statistics||[]).forEach(item=>{html+="<div>"+escapeFootballHtml(item.type)+": "+escapeFootballHtml(item.value??"-")+"</div>"});
-  });
-  html+="<h4>EVENTOS DA PARTIDA</h4>";
-  if(!events.length)html+='<div class="muted">Nenhum evento disponível até agora.</div>';
-  events.forEach(ev=>{html+="<div>"+escapeFootballHtml(ev.time?.elapsed??"")+"′ · "+escapeFootballHtml(ev.team?.name||"")+" · "+escapeFootballHtml(ev.type||"")+" — "+escapeFootballHtml(ev.detail||"")+(ev.player?.name?" ("+escapeFootballHtml(ev.player.name)+")":"")+"</div>"});
-  footballDetailsCache[fixtureId]=html;box.innerHTML=html;
-  const refreshButton=box.querySelector(".match-refresh");
-  if(refreshButton)refreshButton.addEventListener("click",()=>{delete footballDetailsCache[fixtureId];loadFootballDetails(fixtureId,box,button,match,true)});
- }catch(error){box.textContent="Não foi possível carregar os detalhes: "+(error.message||"erro desconhecido")}
- finally{button.disabled=false;button.textContent="⚽ ACOMPANHAR PARTIDA"}
-}
-// Consulta inicial: uma chamada. Não há atualização automática para preservar a cota diária da API.
-document.addEventListener("DOMContentLoaded",()=>loadFootball("live"));
-
 </script>
 </body>
 </html>
