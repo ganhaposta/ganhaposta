@@ -118,6 +118,23 @@ footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;
 .football-detail-box h4{color:#e8bd45;margin:8px 0 4px}
 .football-detail-box .muted{color:#888}
 
+/* PAGINA EXCLUSIVA DE ACOMPANHAMENTO */
+body.match-page-open main>section:not(#football-match-page){display:none!important}
+#football-match-page{padding-top:8px}
+.match-page-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:10px 14px;border:1px solid #555;border-radius:8px;background:#222;color:#e8bd45;font-weight:bold;cursor:pointer}
+.match-page-heading{background:#171717;border:1px solid #383838;border-radius:12px;padding:16px;margin-bottom:14px}
+.match-page-league{color:#e8bd45;font-size:12px;margin-bottom:10px}
+.match-page-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
+.match-page-team{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
+.match-page-team img{display:block;width:42px;height:42px;object-fit:contain;margin:0 auto 7px}
+.match-page-goals{font-size:28px;font-weight:900;color:#fff;white-space:nowrap}
+.match-page-status{text-align:center;color:#e8bd45;font-size:12px;margin-top:12px}
+.match-page-content{background:#171717;border:1px solid #333;border-radius:12px;padding:12px}
+.match-page-content .football-detail-box{margin:0;padding:0;background:transparent}
+.match-page-content h4{font-size:14px;margin:18px 0 8px;padding-bottom:7px;border-bottom:1px solid #393939}
+.match-page-content .match-refresh{margin-top:14px}
+@media(max-width:480px){.match-page-team{font-size:11px}.match-page-team img{width:34px;height:34px}.match-page-goals{font-size:24px}}
+
 /* ACOMPANHAMENTO DA PARTIDA E CAMPO ILUSTRATIVO */
 .pitch-wrap{margin:12px 0 16px;background:#101010;border:1px solid #3d633e;border-radius:10px;padding:10px}
 .pitch-title{color:#e8bd45;font-weight:bold;margin:0 0 8px;font-size:13px}
@@ -125,7 +142,10 @@ footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;
 .pitch-field svg{position:absolute;inset:0;width:100%;height:100%}
 .pitch-trail{fill:none;stroke:#ffe16b;stroke-width:1.2;stroke-dasharray:2 1;opacity:.9;vector-effect:non-scaling-stroke}
 .pitch-point{fill:#fff;stroke:#111;stroke-width:.6;vector-effect:non-scaling-stroke}
-.pitch-ball{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #111;box-shadow:0 0 0 3px #f5d34d88;transform:translate(-50%,-50%);z-index:2;transition:left .5s ease,top .5s ease}
+.pitch-ball{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 28%,#d9d9d9 55%,#777 100%);border:2px solid #111;box-shadow:0 0 0 3px #f5d34d88;transform:translate(-50%,-50%);z-index:2;animation:pitchBallRoll 3.2s ease-in-out infinite alternate;will-change:transform}
+.pitch-ball:after{content:"";position:absolute;width:19px;height:5px;left:-9px;top:13px;border-radius:50%;background:#0006;filter:blur(2px)}
+@keyframes pitchBallRoll{0%{transform:translate(-50%,-50%) translate(-9px,5px) rotate(0deg)}25%{transform:translate(-50%,-50%) translate(12px,-8px) rotate(100deg)}50%{transform:translate(-50%,-50%) translate(2px,10px) rotate(210deg)}75%{transform:translate(-50%,-50%) translate(-13px,-5px) rotate(300deg)}100%{transform:translate(-50%,-50%) translate(8px,3px) rotate(420deg)}}
+@media(prefers-reduced-motion:reduce){.pitch-ball{animation:none}}
 .pitch-legend{display:flex;justify-content:space-between;gap:8px;color:#bbb;font-size:10px;margin-top:7px}
 .pitch-disclaimer{color:#e8bd45;font-size:10px;line-height:1.45;margin-top:8px}
 .match-refresh{display:inline-block;margin:0 0 10px;padding:8px 10px;background:#292929;color:#e8bd45;border:1px solid #555;border-radius:6px;font-weight:bold;cursor:pointer}
@@ -177,6 +197,12 @@ footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;
  <div class="football-actions"><button class="action" id="football-refresh" onclick="refreshFootball()">↻ ATUALIZAR JOGOS</button><span id="football-updated">Carregando partidas...</span></div>
  <div id="lista-jogos"><div class="football-empty">Buscando partidas...</div></div>
  <p class="football-note">Os dados são atualizados quando você abre a área ou toca em Atualizar. Estatísticas e eventos são carregados somente quando você abre os detalhes, para economizar consultas da API.</p>
+</section>
+
+<section id="football-match-page" class="hidden">
+ <button type="button" class="match-page-back" onclick="closeMatchPage()">← VOLTAR AOS JOGOS</button>
+ <div id="match-page-heading" class="match-page-heading"></div>
+ <div class="match-page-content"><div id="match-page-details" class="football-detail-box">Carregando acompanhamento...</div></div>
 </section>
 
 <section id="campeonatos">
@@ -863,10 +889,9 @@ function renderFootball(){
    const awayName=document.createElement("span");awayName.textContent=safeText(teams.away?.name||"Visitante");away.appendChild(awayName);
    if(teams.away?.logo){const img=document.createElement("img");img.src=teams.away.logo;img.alt="";img.loading="lazy";away.appendChild(img)}
    teamsRow.append(home,score,away);
-   const detailsButton=document.createElement("button");detailsButton.className="football-details";detailsButton.textContent="⚽ ACOMPANHAR PARTIDA";
-   const details=document.createElement("div");details.className="football-detail-box hidden";details.textContent="Toque para carregar os detalhes.";
-   detailsButton.addEventListener("click",()=>{if(details.classList.contains("hidden")){loadFootballDetails(fixture.id,details,detailsButton,m,false);details.classList.remove("hidden")}else{details.classList.add("hidden")}});
-   row.append(top,teamsRow,detailsButton,details);group.appendChild(row);
+   const detailsButton=document.createElement("button");detailsButton.className="football-details";detailsButton.textContent="⚽ VER ACOMPANHAMENTO COMPLETO";
+   detailsButton.addEventListener("click",()=>openMatchPage(m));
+   row.append(top,teamsRow,detailsButton);group.appendChild(row);
   });
   box.appendChild(group);
  });
@@ -921,7 +946,30 @@ function buildPitchMarkup(events,match){
  const last=points[points.length-1];
  const trail=points.map((pt,i)=>(i===0?"M":"L")+pt.x+","+pt.y).join(" ");
  const dots=points.map(pt=>`<circle class="pitch-point" cx="${pt.x}" cy="${pt.y}" r="1.2"><title>${pt.minute}' - ${escapeFootballHtml(pt.label)}</title></circle>`).join("");
- return `<div class="pitch-wrap"><div class="pitch-title">🟢 CAMPO DE ACOMPANHAMENTO</div><div class="pitch-field"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-label="Campo de futebol com trajeto ilustrativo dos eventos"><g fill="none" stroke="#e8f3e9" stroke-width=".65"><rect x="1" y="1" width="98" height="58"/><line x1="50" y1="1" x2="50" y2="59"/><circle cx="50" cy="30" r="9"/><circle cx="50" cy="30" r=".7" fill="#e8f3e9"/><rect x="1" y="17" width="13" height="26"/><rect x="86" y="17" width="13" height="26"/><rect x="1" y="23" width="5" height="14"/><rect x="94" y="23" width="5" height="14"/></g><path class="pitch-trail" d="${trail}"/>${dots}</svg><div class="pitch-ball" style="left:${last.x}%;top:${last.y}%" title="Último evento registrado"></div></div><div class="pitch-legend"><span>${escapeFootballHtml(match?.teams?.home?.name||"Mandante")}</span><span>Bola / último evento</span><span>${escapeFootballHtml(match?.teams?.away?.name||"Visitante")}</span></div><p class="pitch-disclaimer">Representação ilustrativa do trajeto dos eventos registrados. A API-Football não fornece coordenadas reais da bola; portanto, este campo não é rastreamento posicional em tempo real.</p></div>`;
+ return `<div class="pitch-wrap"><div class="pitch-title">🟢 CAMPO DE ACOMPANHAMENTO</div><div class="pitch-field"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-label="Campo de futebol com trajeto ilustrativo dos eventos"><g fill="none" stroke="#e8f3e9" stroke-width=".65"><rect x="1" y="1" width="98" height="58"/><line x1="50" y1="1" x2="50" y2="59"/><circle cx="50" cy="30" r="9"/><circle cx="50" cy="30" r=".7" fill="#e8f3e9"/><rect x="1" y="17" width="13" height="26"/><rect x="86" y="17" width="13" height="26"/><rect x="1" y="23" width="5" height="14"/><rect x="94" y="23" width="5" height="14"/></g><path class="pitch-trail" d="${trail}"/>${dots}</svg><div class="pitch-ball" style="left:${last.x}%;top:${last.y}%" title="Último evento registrado"></div></div><div class="pitch-legend"><span>${escapeFootballHtml(match?.teams?.home?.name||"Mandante")}</span><span>Bola / último evento</span><span>${escapeFootballHtml(match?.teams?.away?.name||"Visitante")}</span></div><p class="pitch-disclaimer">A bola tem animação visual ilustrativa para dar movimento ao campo. Ela não representa a posição real da bola: a API-Football não fornece coordenadas em tempo real. O trajeto pontilhado indica eventos registrados.</p></div>`;
+}
+function openMatchPage(match){
+ const page=document.getElementById("football-match-page");
+ const heading=document.getElementById("match-page-heading");
+ const details=document.getElementById("match-page-details");
+ if(!page||!heading||!details)return;
+ const league=match.league||{};const home=match.teams?.home||{};const away=match.teams?.away||{};
+ const started=matchIsLive(match)||["FT","AET","PEN"].includes(matchStatus(match));
+ const score=started?(escapeFootballHtml(match.goals?.home??0)+" - "+escapeFootballHtml(match.goals?.away??0)):"VS";
+ heading.innerHTML='<div class="match-page-league">'+escapeFootballHtml(league.name||"Partida")+' · '+escapeFootballHtml(league.round||league.country||"")+'</div>'+
+  '<div class="match-page-score"><div class="match-page-team">'+(home.logo?'<img src="'+escapeFootballHtml(home.logo)+'" alt="">':'')+escapeFootballHtml(home.name||"Mandante")+'</div><div class="match-page-goals">'+score+'</div><div class="match-page-team">'+(away.logo?'<img src="'+escapeFootballHtml(away.logo)+'" alt="">':'')+escapeFootballHtml(away.name||"Visitante")+'</div></div>'+
+  '<div class="match-page-status">'+escapeFootballHtml(matchStatusLabel(match))+'</div>';
+ details.innerHTML='<div class="muted">Buscando campo, estatísticas e eventos da partida...</div>';
+ page.classList.remove("hidden");document.body.classList.add("match-page-open");
+ const loadButton={disabled:false,textContent:"⚽ ACOMPANHAMENTO COMPLETO"};
+ loadFootballDetails(match.fixture?.id,details,loadButton,match,false);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function closeMatchPage(){
+ const page=document.getElementById("football-match-page");
+ if(page)page.classList.add("hidden");
+ document.body.classList.remove("match-page-open");
+ const games=document.getElementById("jogos");if(games)games.scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function loadFootballDetails(fixtureId,box,button,match,force){
  if(!fixtureId)return;
@@ -938,7 +986,7 @@ async function loadFootballDetails(fixtureId,box,button,match,force){
    footballRequest({action:"events",id:fixtureId})
   ]);
   let html=buildPitchMarkup(events,match);
-  html+='<button type="button" class="match-refresh" id="match-refresh-'+Number(fixtureId)+'">↻ ATUALIZAR ESTATÍSTICAS E EVENTOS</button>';
+  html+='<button type="button" class="match-refresh" id="match-refresh-'+Number(fixtureId)+'">↻ ATUALIZAR DADOS DA PARTIDA</button>';
   html+="<h4>ESTATÍSTICAS</h4>";
   if(!stats.length)html+='<div class="muted">Estatísticas ainda não disponíveis.</div>';
   stats.forEach(team=>{
