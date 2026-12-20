@@ -513,5 +513,94 @@ document.getElementById("logout-button").onclick=async()=>{
 };
 </script>
 
+<section id="bingo" style="background:#111;color:white;border:2px solid #d6a928;border-radius:15px;padding:22px;margin:25px 0;text-align:center;">
+  <h2 style="color:#d6a928;font-size:28px;">🎱 BINGO GANHAPOSTA</h2>
+  <p>Divirta-se com nosso bingo demonstrativo!</p>
+
+  <div id="bingo-status" style="margin:15px;font-weight:bold;color:#d6a928;">
+    Clique em iniciar para começar.
+  </div>
+
+  <div id="bingo-numeros" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:350px;margin:20px auto;"></div>
+
+  <div style="font-size:18px;margin:15px;">
+    Número sorteado: <strong id="bingo-atual" style="color:#d6a928;">--</strong>
+  </div>
+
+  <button id="bingo-iniciar" onclick="iniciarBingo()" style="background:#d6a928;color:#000;border:0;padding:13px 22px;border-radius:8px;font-weight:bold;">
+    INICIAR BINGO
+  </button>
+
+  <button onclick="reiniciarBingo()" style="background:#333;color:white;border:1px solid #d6a928;padding:13px 22px;border-radius:8px;margin:8px;">
+    REINICIAR
+  </button>
+
+  <p style="font-size:12px;color:#aaa;margin-top:15px;">Bingo demonstrativo, sem apostas ou prêmios em dinheiro.</p>
+</section>
+
+<script>
+let bingoSorteados = [];
+let bingoIntervalo = null;
+
+function montarCartelaBingo() {
+  const area = document.getElementById("bingo-numeros");
+  area.innerHTML = "";
+
+  for (let n = 1; n <= 75; n++) {
+    const celula = document.createElement("div");
+    celula.id = "bingo-numero-" + n;
+    celula.textContent = n;
+    celula.style.cssText = "background:#292929;padding:12px 3px;border-radius:7px;font-weight:bold;border:1px solid #555;";
+    area.appendChild(celula);
+  }
+}
+
+function iniciarBingo() {
+  if (bingoIntervalo) return;
+
+  if (bingoSorteados.length === 75) {
+    document.getElementById("bingo-status").textContent = "Todos os números foram sorteados! Reinicie para jogar novamente.";
+    return;
+  }
+
+  document.getElementById("bingo-status").textContent = "Sorteio em andamento!";
+  document.getElementById("bingo-iniciar").textContent = "SORTEANDO...";
+
+  bingoIntervalo = setInterval(() => {
+    const disponiveis = Array.from({length:75}, (_,i) => i + 1)
+      .filter(n => !bingoSorteados.includes(n));
+
+    const numero = disponiveis[Math.floor(Math.random() * disponiveis.length)];
+    bingoSorteados.push(numero);
+
+    document.getElementById("bingo-atual").textContent = numero;
+
+    const celula = document.getElementById("bingo-numero-" + numero);
+    celula.style.background = "#d6a928";
+    celula.style.color = "#000";
+    celula.style.borderColor = "#d6a928";
+
+    if (bingoSorteados.length === 75) {
+      clearInterval(bingoIntervalo);
+      bingoIntervalo = null;
+      document.getElementById("bingo-status").textContent = "Sorteio concluído!";
+      document.getElementById("bingo-iniciar").textContent = "INICIAR BINGO";
+    }
+  }, 1800);
+}
+
+function reiniciarBingo() {
+  clearInterval(bingoIntervalo);
+  bingoIntervalo = null;
+  bingoSorteados = [];
+  document.getElementById("bingo-atual").textContent = "--";
+  document.getElementById("bingo-status").textContent = "Clique em iniciar para começar.";
+  document.getElementById("bingo-iniciar").textContent = "INICIAR BINGO";
+  montarCartelaBingo();
+}
+
+montarCartelaBingo();
+</script>
+
 </body>
 </html>
