@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -537,95 +538,226 @@ function startDrawEngine(){
 function stopDrawEngine(){
   if(drawTimer){clearInterval(drawTimer);drawTimer=null}
 }
+
+/* FUTEBOL: consulta a Edge Function usando GET e action */
+async function requestFootball(action,fixtureId){
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  const token=session?.access_token||SUPABASE_KEY;
+  let url=SUPABASE_URL+"/functions/v1/football-data?action="+encodeURIComponent(action);
+  if(fixtureId)url+="&fixture="+encodeURIComponent(fixtureId);
+
+  const response=await fetch(url,{
+    method:"GET",
+    headers:{
+      "apikey":SUPABASE_KEY,
+      "Authorization":"Bearer "+token,
+      "Content-Type":"application/json"
+    }
+  });
+
+  const result=await response.json().catch(()=>null);
+
+  if(!response.ok){
+    const message=result?.error||result?.message||result?.msg||"Erro HTTP "+response.status;
+    throw new Error(message);
+  }
+
+  if(!result)throw new Error("A função de futebol retornou uma resposta vazia.");
+  if(result.success===false)throw new Error(result.message||result.error||"Falha na API de futebol.");
+
+  return result;
+}
+
+function isFinishedMatch(match){
+  const status=String(match?.fixture?.status?.short||match?.status?.short||match?.status||"").toUpperCase();
+  return ["FT","AET","PEN"].includes(status);
+}
+
+function isLiveMatch(match){
+  const status=String(match?.fixture?.status?.short||match?.status?.short||match?.status||"").toUpperCase();
+  return ["1H","2H","HT","ET","LIVE","P","BT","INT"].includes(status);
+}
+
 async function loadMatches(){
   const list=$("matchesList");
   list.innerHTML='<p class="muted">Buscando partidas...</p>';
+  showMessage("footballStatus","Consultando partidas...");
+
   try{
-    const {data,error}=await supabaseClient.functions.invoke("football-data",{body:{filter:matchFilter}});
-    if(error)throw error;
-    const matches=Array.isArray(data)?data:(data?.matches||data?.response||[]);
+    const action=matchFilter==="finished"?"today":matchFilter;
+    const data=await requestFootball(action);
+
+    let matches=Array.isArray(data)?data:
+      (data?.results||data?.matches||data?.response||[]);
+
+    if(!Array.isArray(matches)){
+      throw new Error("Formato de resposta da função de futebol não reconhecido.");
+    }
+
+    if(matchFilter==="live"){
+      matches=matches.filter(isLiveMatch);
+    }else if(matchFilter==="finished"){
+      matches=matches.filter(isFinishedMatch);
+    }
+
     renderMatches(matches);
-    showMessage("footballStatus","Atualizado agora.","success");
+
+    const total=matches.length;
+    showMessage("footballStatus",
+      total===0?"Consulta concluída. Nenhuma partida encontrada nesta categoria.":"Atualizado agora. "+total+" partida(s) encontrada(s).",
+      "success"
+    );
+
   }catch(e){
-    list.innerHTML='<p class="muted">Não foi possível carregar as partidas no momento.</p>';
+    console.error("Erro ao carregar futebol:",e);
+    list.innerHTML='<p class="muted">Não foi possível carregar as partidas. Verifique a conexão da função football-data.</p>';
     showMessage("footballStatus",e.message||"Falha ao consultar futebol.","error");
   }
 }
+
 function setMatchFilter(filter,button){
   matchFilter=filter;
   document.querySelectorAll(".tabs .tab").forEach(b=>b.classList.remove("active"));
   button.classList.add("active");
   loadMatches();
 }
+
 function getTeamName(team){return team?.name||team||"Time"}
+
 function getMatchScore(match){
   const goals=match.goals||match.score||{};
   const home=goals.home??match.homeScore??"-";
   const away=goals.away??match.awayScore??"-";
   return home+" - "+away;
 }
+
 function getMatchStatus(match){
   const s=match.fixture?.status||match.status||{};
   return s.short||s.long||match.status||"";
 }
+
 function renderMatches(matches){
   const list=$("matchesList");
-  if(!matches||!matches.length){list.innerHTML='<p class="muted">Nenhuma partida encontrada nesta categoria.</p>';return}
+
+  if(!matches||!matches.length){
+    list.innerHTML='<p class="muted">Nenhuma partida encontrada nesta categoria.</p>';
+    return;
+  }
+
   list.innerHTML="";
-  matches.forEach((match,index)=>{
+
+  matches.forEach(match=>{
     const teams=match.teams||{};
     const home=getTeamName(teams.home||match.homeTeam);
     const away=getTeamName(teams.away||match.awayTeam);
     const status=getMatchStatus(match);
-    const isLive=["1H","2H","HT","ET","LIVE","P","BT"].includes(String(status).toUpperCase())||match.live===true;
+    const live=isLiveMatch(match);
     const score=getMatchScore(match);
+
     const div=document.createElement("div");
     div.className="match";
-    div.innerHTML='<div class="match-main"><div class="team">'+escapeHTML(home)+'</div><div class="score">'+escapeHTML(score)+'</div><div class="team" style="text-align:right">'+escapeHTML(away)+'</div></div><div class="row" style="margin-top:8px"><span class="'+(isLive?"live":"muted")+'">'+(isLive?"● AO VIVO":escapeHTML(status||"PARTIDA"))+'</span><button class="dark-btn small-btn">VER ESTATÍSTICAS</button></div>';
+
+    div.innerHTML=
+      '<div class="match-main">'+
+        '<div class="team">'+escapeHTML(home)+'</div>'+
+        '<div class="score">'+escapeHTML(score)+'</div>'+
+        '<div class="team" style="text-align:right">'+escapeHTML(away)+'</div>'+
+      '</div>'+
+      '<div class="row" style="margin-top:8px">'+
+        '<span class="'+(live?"live":"muted")+'">'+(live?"● AO VIVO":escapeHTML(status||"PARTIDA"))+'</span>'+
+        '<button class="dark-btn small-btn">VER ESTATÍSTICAS</button>'+
+      '</div>';
+
     div.querySelector("button").onclick=()=>openMatchDetail(match);
     list.appendChild(div);
   });
 }
+
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
-function openMatchDetail(match){
+
+async function openMatchDetail(match){
   $("matchDetailSection").classList.remove("hidden");
-  $("matchDetail").innerHTML='<p class="muted">Carregando estatísticas...</p>';
+  $("matchDetail").innerHTML='<p class="muted">Carregando detalhes da partida...</p>';
   $("matchDetailSection").scrollIntoView({behavior:"smooth"});
+
   const fixture=match.fixture||{};
   const teams=match.teams||{};
   const home=getTeamName(teams.home||match.homeTeam);
   const away=getTeamName(teams.away||match.awayTeam);
   const score=getMatchScore(match);
-  const stats=match.statistics||match.stats||[];
+  const fixtureId=fixture.id||match.fixture_id||match.id;
+
   let html='<h3 style="text-align:center">'+escapeHTML(home)+' <span style="color:var(--gold2)">'+escapeHTML(score)+'</span> '+escapeHTML(away)+'</h3>';
   html+='<p class="muted" style="text-align:center">'+escapeHTML(getMatchStatus(match))+'</p>';
   html+='<div class="pitch"><div class="center-circle"></div><div class="ball"></div></div>';
+
+  let stats=match.statistics||match.stats||[];
+  let events=match.events||[];
+
+  if(fixtureId&&(!stats.length||!events.length)){
+    try{
+      const [statsResult,eventsResult]=await Promise.allSettled([
+        requestFootball("statistics",fixtureId),
+        requestFootball("events",fixtureId)
+      ]);
+
+      if(statsResult.status==="fulfilled"){
+        const result=statsResult.value;
+        stats=result.results||result.response||result.statistics||stats;
+      }
+      if(eventsResult.status==="fulfilled"){
+        const result=eventsResult.value;
+        events=result.results||result.response||result.events||events;
+      }
+    }catch(e){
+      console.warn("Não foi possível completar os detalhes:",e);
+    }
+  }
+
   html+='<h3>Estatísticas</h3>';
+
   if(Array.isArray(stats)&&stats.length){
     stats.forEach(group=>{
       const values=group.statistics||group;
+
       if(Array.isArray(values)){
         values.forEach(s=>{
-          const a=parseFloat(String(s.value?.[0]??s.home??0).replace("%",""))||0;
-          const b=parseFloat(String(s.value?.[1]??s.away??0).replace("%",""))||0;
+          const value=s.value;
+          const a=parseFloat(String(Array.isArray(value)?value[0]:s.home??0).replace("%",""))||0;
+          const b=parseFloat(String(Array.isArray(value)?value[1]:s.away??0).replace("%",""))||0;
           const total=a+b||1;
-          html+='<div class="stat-line"><span>'+escapeHTML(s.type||s.name||"Estatística")+'</span><strong>'+escapeHTML(s.value?.[0]??s.home??"-")+' | '+escapeHTML(s.value?.[1]??s.away??"-")+'</strong></div><div class="bar"><span style="width:'+Math.min(100,a/total*100)+'%"></span></div>';
+
+          html+='<div class="stat-line"><span>'+escapeHTML(s.type||s.name||"Estatística")+'</span><strong>'+escapeHTML(Array.isArray(value)?value[0]:s.home??"-")+' | '+escapeHTML(Array.isArray(value)?value[1]:s.away??"-")+'</strong></div>';
+          html+='<div class="bar"><span style="width:'+Math.min(100,a/total*100)+'%"></span></div>';
         });
       }
     });
   }else{
     html+='<p class="muted">As estatísticas detalhadas não foram fornecidas para esta partida.</p>';
   }
-  const events=match.events||[];
-  if(events.length){
+
+  if(Array.isArray(events)&&events.length){
     html+='<h3 style="margin-top:15px">Eventos</h3>';
-    events.forEach(ev=>html+='<p class="stat-line">'+escapeHTML(ev.time?.elapsed||ev.time||"")+"' — "+escapeHTML(ev.type||ev.detail||"Evento")+" — "+escapeHTML(ev.player?.name||ev.player||"")+'</p>');
+    events.forEach(ev=>{
+      html+='<p class="stat-line">'+
+        escapeHTML(ev.time?.elapsed||ev.time||"")+
+        "' — "+escapeHTML(ev.type||ev.detail||"Evento")+
+        " — "+escapeHTML(ev.player?.name||ev.player||"")+
+      '</p>';
+    });
+  }else{
+    html+='<h3 style="margin-top:15px">Eventos</h3><p class="muted">Nenhum evento disponível no momento.</p>';
   }
+
   $("matchDetail").innerHTML=html;
 }
-function closeMatchDetail(){$("matchDetailSection").classList.add("hidden")}
+
+function closeMatchDetail(){
+  $("matchDetailSection").classList.add("hidden");
+}
+
 async function initApp(){
   const {data:{session}}=await supabaseClient.auth.getSession();
   currentUser=session?.user||null;
@@ -633,13 +765,16 @@ async function initApp(){
   if(currentUser)hideAuth();
   loadMatches();
 }
+
 supabaseClient.auth.onAuthStateChange((_event,session)=>{
   currentUser=session?.user||null;
   updateAuthUI();
   if(currentUser)hideAuth();
 });
+
 initApp();
 </script>
+
 <script>
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
