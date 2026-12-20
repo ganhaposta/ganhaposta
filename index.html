@@ -11,68 +11,25 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:#090909;color:white;font-family:Arial,sans-serif}
-
-header{
- background:#111;padding:18px 15px;
- border-bottom:2px solid #d6a928;
- display:flex;justify-content:space-between;
- align-items:center;gap:10px
-}
+header{background:#111;padding:18px 15px;border-bottom:2px solid #d6a928;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{color:#e8bd45;font-size:25px;font-weight:900}
 .logo span{color:white}
 .header-right{display:flex;align-items:center;gap:12px}
-.login-btn,.action{
- background:#d5aa35;color:#111;padding:11px 16px;
- border:0;border-radius:7px;font-weight:bold;
- cursor:pointer;text-decoration:none
-}
+.login-btn,.action{background:#d5aa35;color:#111;padding:11px 16px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none}
 .login-btn:hover,.action:hover{background:#f0c84d}
-
-.menu{
- background:#181818;padding:13px;display:flex;
- gap:18px;overflow-x:auto;border-bottom:1px solid #333
-}
+.menu{background:#181818;padding:13px;display:flex;gap:18px;overflow-x:auto;border-bottom:1px solid #333}
 .menu a{color:#ddd;text-decoration:none;white-space:nowrap;font-size:13px}
 .menu a:hover{color:#e8bd45}
-
 .container{max-width:1000px;margin:auto;padding:18px 13px}
-
-.hero{
- min-height:450px;display:flex;flex-direction:column;
- justify-content:center;align-items:flex-start;
- position:relative;overflow:hidden;
- background:
- linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.60),rgba(0,0,0,.20)),
- linear-gradient(0deg,rgba(0,0,0,.65),transparent),
- url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=90");
- background-size:cover;background-position:center;
- border:2px solid #d6a928;border-radius:15px;
- padding:40px 28px;margin-bottom:25px;
- box-shadow:0 10px 35px #000
-}
-.hero h1{
- color:#edc34e;font-size:clamp(27px,5vw,43px);
- max-width:600px;margin-bottom:14px;text-shadow:0 2px 8px #000
-}
-.hero p{
- color:#fff;line-height:1.6;font-size:16px;
- max-width:530px;text-shadow:0 2px 5px #000
-}
+.hero{min-height:450px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.60),rgba(0,0,0,.20)),linear-gradient(0deg,rgba(0,0,0,.65),transparent),url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=90");background-size:cover;background-position:center;border:2px solid #d6a928;border-radius:15px;padding:40px 28px;margin-bottom:25px;box-shadow:0 10px 35px #000}
+.hero h1{color:#edc34e;font-size:clamp(27px,5vw,43px);max-width:600px;margin-bottom:14px;text-shadow:0 2px 8px #000}
+.hero p{color:#fff;line-height:1.6;font-size:16px;max-width:530px;text-shadow:0 2px 5px #000}
 .hero .action{margin-top:22px;padding:14px 22px;box-shadow:0 4px 15px #0008}
-
 .section-title{color:#e8bd45;font-size:19px;margin:25px 0 14px}
-
 .filters{display:flex;gap:9px;overflow-x:auto;margin-bottom:15px}
-.filters button{
- background:#202020;color:white;border:1px solid #444;
- padding:10px 14px;border-radius:7px;white-space:nowrap;cursor:pointer
-}
+.filters button{background:#202020;color:white;border:1px solid #444;padding:10px 14px;border-radius:7px;white-space:nowrap;cursor:pointer}
 .filters button.active{background:#d4a72c;color:#111;font-weight:bold}
-
-.competition,.card{
- background:#171717;border:1px solid #333;
- border-radius:10px;margin-bottom:13px;overflow:hidden
-}
+.competition,.card{background:#171717;border:1px solid #333;border-radius:10px;margin-bottom:13px;overflow:hidden}
 .competition-title{background:#222;padding:13px;color:#e8bd45;font-weight:bold}
 .match{padding:15px 12px;border-top:1px solid #333}
 .match-top{display:flex;justify-content:space-between;color:#999;font-size:11px;margin-bottom:12px}
@@ -81,108 +38,53 @@ header{
 .team:last-child{text-align:right}
 .vs{color:#e8bd45;font-size:12px}
 .status{color:#aaa;font-size:11px;margin-top:12px}
-
 .card{padding:17px}
 .card h3{color:#e8bd45;margin-bottom:9px}
 .card p{color:#bbb;font-size:13px;line-height:1.6}
-
-footer{
- text-align:center;color:#777;padding:25px 12px;
- border-top:1px solid #333;margin-top:30px;font-size:12px
-}
+footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;margin-top:30px;font-size:12px}
 .hidden{display:none!important}
-
-.modal{
- display:none;position:fixed;inset:0;background:#000d;
- z-index:1000;justify-content:center;align-items:center;padding:15px;
- overflow-y:auto
-}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:1000;justify-content:center;align-items:center;padding:15px;overflow-y:auto}
 .modal.open{display:flex}
-.login-box{
- background:#171717;border:1px solid #d6a928;
- border-radius:13px;padding:25px;width:100%;
- max-width:390px;position:relative;margin:auto
-}
+.login-box{background:#171717;border:1px solid #d6a928;border-radius:13px;padding:25px;width:100%;max-width:390px;position:relative;margin:auto}
 .login-box h2{color:#e8bd45;text-align:center;margin-bottom:20px}
-.login-box input{
- width:100%;padding:13px;margin-bottom:12px;
- background:#090909;color:white;border:1px solid #555;
- border-radius:7px;font-size:15px
-}
-.login-box button{
- width:100%;padding:13px;border:0;border-radius:7px;
- background:#d5aa35;color:#111;font-weight:bold;
- cursor:pointer;margin-bottom:10px
-}
+.login-box input{width:100%;padding:13px;margin-bottom:12px;background:#090909;color:white;border:1px solid #555;border-radius:7px;font-size:15px}
+.login-box button{width:100%;padding:13px;border:0;border-radius:7px;background:#d5aa35;color:#111;font-weight:bold;cursor:pointer;margin-bottom:10px}
 .login-box button:disabled{opacity:.6;cursor:wait}
 .login-box .secondary{background:#292929;color:white;border:1px solid #555}
 .login-box p{text-align:center;color:#bbb;font-size:13px;margin-top:10px}
 .login-box a{color:#e8bd45;cursor:pointer}
-.close-modal{
- position:absolute;right:14px;top:10px;color:white;
- background:none!important;width:auto!important;
- padding:5px!important;font-size:22px
-}
-#auth-message{
- font-size:13px;color:#e8bd45;line-height:1.5;
- overflow-wrap:anywhere
-}
+.close-modal{position:absolute;right:14px;top:10px;color:white;background:none!important;width:auto!important;padding:5px!important;font-size:22px}
+#auth-message{font-size:13px;color:#e8bd45;line-height:1.5;overflow-wrap:anywhere}
 #user-info{color:#e8bd45;font-size:12px}
 
 /* BINGO */
-#gp-bingo{
- background:#111;border:2px solid #d6a928;
- border-radius:15px;padding:20px;margin:28px 0;
- text-align:center;color:white
-}
+#gp-bingo{background:#111;border:2px solid #d6a928;border-radius:15px;padding:20px;margin:28px 0;text-align:center;color:white}
 #gp-bingo h2{color:#e8bd45;font-size:27px;margin-bottom:8px}
-#gp-bingo .bingo-subtitle{color:#aaa;font-size:13px;line-height:1.5}
-.bingo-status{
- background:#202020;border:1px solid #444;border-radius:8px;
- padding:13px;margin:18px auto;color:#e8bd45;
- font-weight:bold;max-width:500px
-}
-.bingo-board{
- display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
- gap:7px;max-width:470px;margin:15px auto
-}
-.bingo-head{
- background:#d6a928;color:#111;font-weight:900;
- padding:10px 3px;border-radius:6px;font-size:19px
-}
-.bingo-cell{
- min-width:0;aspect-ratio:1;background:#252525;
- border:1px solid #555;border-radius:7px;
- display:flex;align-items:center;justify-content:center;
- font-weight:bold;font-size:clamp(13px,3.5vw,19px);
- cursor:pointer;user-select:none
-}
+.bingo-subtitle{color:#aaa;font-size:13px;line-height:1.5}
+.wallet-box{background:#202020;border:1px solid #d6a928;border-radius:10px;padding:15px;margin:18px auto;max-width:500px}
+.wallet-box strong{display:block;color:#e8bd45;font-size:27px;margin:7px 0}
+.wallet-box p{font-size:12px;color:#aaa}
+.bingo-status{background:#202020;border:1px solid #444;border-radius:8px;padding:13px;margin:18px auto;color:#e8bd45;font-weight:bold;max-width:500px}
+.bingo-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:470px;margin:15px auto}
+.bingo-head{background:#d6a928;color:#111;font-weight:900;padding:10px 3px;border-radius:6px;font-size:19px}
+.bingo-cell{min-width:0;aspect-ratio:1;background:#252525;border:1px solid #555;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:clamp(13px,3.5vw,19px);cursor:pointer;user-select:none}
 .bingo-cell.drawn{border:2px solid #d6a928;color:#e8bd45}
 .bingo-cell.marked{background:#d6a928;color:#111;border-color:#f5d56b}
 .bingo-cell.free{background:#333;color:#e8bd45;font-size:12px;cursor:default}
 .bingo-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0}
-.bingo-btn{
- border:0;border-radius:7px;padding:13px 18px;
- font-weight:bold;cursor:pointer;background:#d6a928;color:#111
-}
+.bingo-btn{border:0;border-radius:7px;padding:13px 18px;font-weight:bold;cursor:pointer;background:#d6a928;color:#111}
 .bingo-btn.secondary{background:#292929;color:white;border:1px solid #d6a928}
 .bingo-btn:disabled{opacity:.5;cursor:not-allowed}
-.bingo-current{
- margin:15px auto;background:#202020;border:1px solid #d6a928;
- border-radius:12px;padding:14px;max-width:180px
-}
+.bingo-current{margin:15px auto;background:#202020;border:1px solid #d6a928;border-radius:12px;padding:14px;max-width:180px}
 .bingo-current strong{display:block;font-size:38px;color:#e8bd45;margin-top:5px}
-.bingo-history{
- display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
- max-width:500px;margin:12px auto
-}
-.bingo-history span{
- background:#292929;border:1px solid #555;
- border-radius:5px;padding:7px 9px;font-size:12px
-}
+.bingo-history{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:500px;margin:12px auto}
+.bingo-history span{background:#292929;border:1px solid #555;border-radius:5px;padding:7px 9px;font-size:12px}
 .bingo-help{color:#aaa;font-size:12px;line-height:1.6;margin-top:15px}
 .bingo-result{color:#e8bd45;font-weight:bold;margin:12px 0}
-
+.owned-card{background:#202020;border:1px solid #555;border-radius:8px;padding:12px;margin:8px auto;max-width:500px;text-align:left}
+.owned-card button{float:right;background:#d6a928;border:0;border-radius:5px;padding:7px 10px;font-weight:bold;cursor:pointer}
+.owned-card small{color:#aaa}
+.bingo-message{color:#e8bd45;font-size:13px;margin:10px 0;line-height:1.5}
 @media(max-width:600px){
  .hero{min-height:350px;padding:25px 18px;background-position:center}
  .hero p{font-size:14px}
@@ -198,7 +100,6 @@ footer{
 </head>
 
 <body>
-
 <header>
  <div class="logo">GANHA<span>POSTA</span></div>
  <div class="header-right">
@@ -218,14 +119,9 @@ footer{
 </nav>
 
 <main class="container">
-
 <section class="hero" id="inicio">
  <h1>O FUTEBOL ACONTECE AQUI!</h1>
- <p>
-  Acompanhe os grandes campeonatos, confira partidas
-  e prepare seus palpites em uma plataforma feita
-  para quem vive o futebol.
- </p>
+ <p>Acompanhe os grandes campeonatos, confira partidas e prepare seus palpites em uma plataforma feita para quem vive o futebol.</p>
  <a href="#jogos" class="action">⚽ VER JOGOS</a>
 </section>
 
@@ -238,58 +134,22 @@ footer{
   <button onclick="filtrar('espanhol',this)">La Liga</button>
   <button onclick="filtrar('champions',this)">Champions</button>
  </div>
-
  <div id="lista-jogos">
   <div class="competition jogo" data-liga="brasileirao">
    <div class="competition-title">🇧🇷 Campeonato Brasileiro</div>
-   <div class="match">
-    <div class="match-top"><span>Brasileirão Série A</span><span>Integração de jogos</span></div>
-    <div class="teams">
-     <div class="team">Aguardando partidas</div>
-     <div class="vs">VS</div>
-     <div class="team">Aguardando partidas</div>
-    </div>
-    <div class="status">Partidas serão carregadas pela API.</div>
-   </div>
+   <div class="match"><div class="match-top"><span>Brasileirão Série A</span><span>Integração de jogos</span></div><div class="teams"><div class="team">Aguardando partidas</div><div class="vs">VS</div><div class="team">Aguardando partidas</div></div><div class="status">Partidas serão carregadas pela API.</div></div>
   </div>
-
   <div class="competition jogo" data-liga="premier">
    <div class="competition-title">🏴 Premier League</div>
-   <div class="match">
-    <div class="match-top"><span>Inglaterra</span><span>Integração de jogos</span></div>
-    <div class="teams">
-     <div class="team">Aguardando partidas</div>
-     <div class="vs">VS</div>
-     <div class="team">Aguardando partidas</div>
-    </div>
-    <div class="status">Partidas serão carregadas pela API.</div>
-   </div>
+   <div class="match"><div class="match-top"><span>Inglaterra</span><span>Integração de jogos</span></div><div class="teams"><div class="team">Aguardando partidas</div><div class="vs">VS</div><div class="team">Aguardando partidas</div></div><div class="status">Partidas serão carregadas pela API.</div></div>
   </div>
-
   <div class="competition jogo" data-liga="espanhol">
    <div class="competition-title">🇪🇸 La Liga</div>
-   <div class="match">
-    <div class="match-top"><span>Espanha</span><span>Integração de jogos</span></div>
-    <div class="teams">
-     <div class="team">Aguardando partidas</div>
-     <div class="vs">VS</div>
-     <div class="team">Aguardando partidas</div>
-    </div>
-    <div class="status">Partidas serão carregadas pela API.</div>
-   </div>
+   <div class="match"><div class="match-top"><span>Espanha</span><span>Integração de jogos</span></div><div class="teams"><div class="team">Aguardando partidas</div><div class="vs">VS</div><div class="team">Aguardando partidas</div></div><div class="status">Partidas serão carregadas pela API.</div></div>
   </div>
-
   <div class="competition jogo" data-liga="champions">
    <div class="competition-title">🏆 UEFA Champions League</div>
-   <div class="match">
-    <div class="match-top"><span>Europa</span><span>Integração de jogos</span></div>
-    <div class="teams">
-     <div class="team">Aguardando partidas</div>
-     <div class="vs">VS</div>
-     <div class="team">Aguardando partidas</div>
-    </div>
-    <div class="status">Partidas serão carregadas pela API.</div>
-   </div>
+   <div class="match"><div class="match-top"><span>Europa</span><span>Integração de jogos</span></div><div class="teams"><div class="team">Aguardando partidas</div><div class="vs">VS</div><div class="team">Aguardando partidas</div></div><div class="status">Partidas serão carregadas pela API.</div></div>
   </div>
  </div>
 </section>
@@ -304,22 +164,22 @@ footer{
 
 <section id="palpites">
  <h2 class="section-title">🎯 ÁREA DE PALPITES</h2>
- <div class="card">
-  <h3>Seus palpites começam aqui!</h3>
-  <p>Área preparada para receber palpites e análises.</p>
- </div>
+ <div class="card"><h3>Seus palpites começam aqui!</h3><p>Área preparada para receber palpites e análises.</p></div>
 </section>
 
-<!-- BINGO GANHAPOSTA -->
 <section id="gp-bingo">
  <h2>🎱 BINGO GANHAPOSTA</h2>
- <p class="bingo-subtitle">
-  Crie sua cartela, acompanhe o sorteio e marque os números chamados.
- </p>
+ <p class="bingo-subtitle">Compre cartelas usando suas moedas virtuais e participe de uma demonstração de bingo.</p>
 
- <div class="bingo-status" id="bingo-status">
-  Clique em INICIAR SORTEIO para começar.
+ <div class="wallet-box">
+  <p>SUA CARTEIRA VIRTUAL</p>
+  <strong id="gp-balance">Entre na sua conta</strong>
+  <p>Cartela: 100 GP · Moedas sem valor em dinheiro.</p>
  </div>
+
+ <div class="bingo-message" id="bingo-account-message">Entre na sua conta para consultar suas moedas e cartelas.</div>
+
+ <div class="bingo-status" id="bingo-status">Gere uma cartela e compre por 100 GP para jogar.</div>
 
  <div class="bingo-current">
   <span>ÚLTIMO NÚMERO</span>
@@ -327,42 +187,36 @@ footer{
  </div>
 
  <div class="bingo-board" id="bingo-board">
-  <div class="bingo-head">B</div>
-  <div class="bingo-head">I</div>
-  <div class="bingo-head">N</div>
-  <div class="bingo-head">G</div>
-  <div class="bingo-head">O</div>
+  <div class="bingo-head">B</div><div class="bingo-head">I</div><div class="bingo-head">N</div><div class="bingo-head">G</div><div class="bingo-head">O</div>
  </div>
 
  <div class="bingo-buttons">
-  <button class="bingo-btn" id="bingo-start">INICIAR SORTEIO</button>
-  <button class="bingo-btn secondary" id="bingo-new">NOVA CARTELA</button>
-  <button class="bingo-btn secondary" id="bingo-reset">REINICIAR</button>
+  <button class="bingo-btn" id="bingo-buy">COMPRAR CARTELA · 100 GP</button>
+  <button class="bingo-btn secondary" id="bingo-new">GERAR CARTELA</button>
+  <button class="bingo-btn secondary" id="bingo-start" disabled>INICIAR SORTEIO</button>
+  <button class="bingo-btn secondary" id="bingo-reset">REINICIAR JOGO</button>
  </div>
 
  <div class="bingo-result" id="bingo-result"></div>
 
+ <h3 style="color:#e8bd45;margin-top:20px">MINHAS CARTELAS COMPRADAS</h3>
+ <div id="my-cards"><p class="bingo-help">Entre na sua conta para visualizar suas cartelas.</p></div>
+
  <h3 style="color:#e8bd45;margin-top:20px">NÚMEROS SORTEADOS</h3>
- <div class="bingo-history" id="bingo-history">
-  <span>Nenhum número sorteado</span>
- </div>
+ <div class="bingo-history" id="bingo-history"><span>Nenhum número sorteado</span></div>
 
  <p class="bingo-help">
-  Para marcar, toque em um número da cartela depois que ele for sorteado.
-  O espaço central é LIVRE. O sistema verifica linhas, colunas e diagonais.
+  Marque na cartela os números que forem sorteados. O espaço central é LIVRE.
+  O sistema verifica linhas, colunas e diagonais.
   <br><br>
-  Demonstração gratuita, sem apostas, depósitos ou prêmios em dinheiro.
+  Demonstração gratuita com moedas virtuais, sem apostas, depósitos ou prêmios em dinheiro.
  </p>
 </section>
 
 <section id="sobre">
  <h2 class="section-title">SOBRE O GANHAPOSTA</h2>
- <div class="card">
-  <h3>Uma nova experiência esportiva</h3>
-  <p>Uma plataforma para acompanhar futebol, estatísticas e palpites esportivos.</p>
- </div>
+ <div class="card"><h3>Uma nova experiência esportiva</h3><p>Uma plataforma para acompanhar futebol, estatísticas e palpites esportivos.</p></div>
 </section>
-
 </main>
 
 <footer>GANHAPOSTA © 2026<br>Todos os direitos reservados.</footer>
@@ -371,21 +225,12 @@ footer{
  <div class="login-box">
   <button class="close-modal" id="close-modal" type="button">×</button>
   <h2 id="form-title">ENTRAR NO GANHAPOSTA</h2>
-
   <form id="auth-form">
-   <input type="text" id="cpf" class="hidden"
-    placeholder="Seu CPF (somente números)"
-    inputmode="numeric" autocomplete="off" maxlength="14">
-
-   <input type="email" id="email" placeholder="Seu e-mail"
-    autocomplete="email" required>
-
-   <input type="password" id="password" placeholder="Sua senha"
-    autocomplete="current-password" required minlength="6">
-
+   <input type="text" id="cpf" class="hidden" placeholder="Seu CPF (somente números)" inputmode="numeric" autocomplete="off" maxlength="14">
+   <input type="email" id="email" placeholder="Seu e-mail" autocomplete="email" required>
+   <input type="password" id="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
    <button type="submit" id="submit-button">ENTRAR</button>
   </form>
-
   <button class="secondary" id="signup-button" type="button">CRIAR CONTA</button>
   <p><a id="forgot-password">Esqueci minha senha</a></p>
   <p id="auth-message"></p>
@@ -393,27 +238,22 @@ footer{
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
+const SUPABASE_URL="https://dollhcannmgyjvidkjen.supabase.co";
+const SUPABASE_KEY="sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
+const FUNCTION_URL="https://dollhcannmgyjvidkjen.supabase.co/functions/v1/cadastrar-cpf";
 
-const FUNCTION_URL =
- "https://dollhcannmgyjvidkjen.supabase.co/functions/v1/cadastrar-cpf";
-
-const supabaseClient = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 function filtrar(liga,botao){
  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
  botao.classList.add('active');
  document.querySelectorAll('.jogo').forEach(jogo=>{
-  jogo.classList.toggle('hidden',liga!=='todos' && jogo.dataset.liga!==liga);
+  jogo.classList.toggle('hidden',liga!=='todos'&&jogo.dataset.liga!==liga);
  });
 }
 
+/* LOGIN E CADASTRO */
 const modal=document.getElementById("auth-modal");
 const message=document.getElementById("auth-message");
 const form=document.getElementById("auth-form");
@@ -424,21 +264,13 @@ const passwordInput=document.getElementById("password");
 const cpfInput=document.getElementById("cpf");
 const emailInput=document.getElementById("email");
 const forgot=document.getElementById("forgot-password");
-
 let mode="login";
 
-function openModal(){
- modal.classList.add("open");
- message.textContent="";
-}
+function openModal(){modal.classList.add("open");message.textContent=""}
 function closeModal(){modal.classList.remove("open")}
-
 document.getElementById("login-button").onclick=openModal;
 document.getElementById("close-modal").onclick=closeModal;
-
-modal.addEventListener("click",e=>{
- if(e.target===modal) closeModal();
-});
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 
 function setMode(newMode){
  mode=newMode;
@@ -454,18 +286,13 @@ function setMode(newMode){
  signup.textContent=isSignup?"VOLTAR AO LOGIN":"CRIAR CONTA";
  forgot.style.display=isSignup?"none":"inline";
 }
-
 signup.onclick=()=>setMode(mode==="signup"?"login":"signup");
 
 cpfInput.addEventListener("input",()=>{
  let value=cpfInput.value.replace(/\D/g,"").slice(0,11);
- if(value.length>9){
-  value=value.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,"$1.$2.$3-$4");
- }else if(value.length>6){
-  value=value.replace(/(\d{3})(\d{3})(\d{1,3})/,"$1.$2.$3");
- }else if(value.length>3){
-  value=value.replace(/(\d{3})(\d{1,3})/,"$1.$2");
- }
+ if(value.length>9)value=value.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,"$1.$2.$3-$4");
+ else if(value.length>6)value=value.replace(/(\d{3})(\d{3})(\d{1,3})/,"$1.$2.$3");
+ else if(value.length>3)value=value.replace(/(\d{3})(\d{1,3})/,"$1.$2");
  cpfInput.value=value;
 });
 
@@ -475,38 +302,31 @@ form.addEventListener("submit",async e=>{
  submit.disabled=true;
  const email=emailInput.value.trim();
  const password=passwordInput.value;
-
  try{
   if(mode==="signup"){
    const cpf=cpfInput.value.replace(/\D/g,"");
-   if(cpf.length!==11) throw new Error("Digite os 11 números do CPF.");
-   if(password.length<8) throw new Error("A senha precisa ter pelo menos 8 caracteres.");
-
+   if(cpf.length!==11)throw new Error("Digite os 11 números do CPF.");
+   if(password.length<8)throw new Error("A senha precisa ter pelo menos 8 caracteres.");
    const response=await fetch(FUNCTION_URL,{
     method:"POST",
     headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
-    body:JSON.stringify({cpf:cpf,email:email,password:password})
+    body:JSON.stringify({cpf,email,password})
    });
-
    let result;
    try{result=await response.json()}
    catch{throw new Error("Não foi possível interpretar a resposta do servidor.")}
-
-   if(!response.ok) throw new Error(result.error || "Não foi possível realizar o cadastro.");
-
+   if(!response.ok)throw new Error(result.error||"Não foi possível realizar o cadastro.");
    message.textContent="Cadastro iniciado! Confira seu e-mail para confirmar sua conta.";
    form.reset();
   }else{
    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-   if(error) throw error;
+   if(error)throw error;
    message.textContent="Login realizado!";
    closeModal();
   }
  }catch(error){
-  message.textContent=error.message || "Ocorreu um erro. Tente novamente.";
- }finally{
-  submit.disabled=false;
- }
+  message.textContent=error.message||"Ocorreu um erro. Tente novamente.";
+ }finally{submit.disabled=false}
 });
 
 forgot.onclick=async()=>{
@@ -519,210 +339,357 @@ forgot.onclick=async()=>{
  message.textContent=error?error.message:"Confira seu e-mail para redefinir sua senha.";
 };
 
+/* CARTEIRA E CARTELAS */
+let currentUser=null;
+let walletBalance=null;
+let purchasedCards=[];
+let activeCard=null;
+
+const balanceElement=document.getElementById("gp-balance");
+const accountMessage=document.getElementById("bingo-account-message");
+const myCardsElement=document.getElementById("my-cards");
+const buyButton=document.getElementById("bingo-buy");
+const startButton=document.getElementById("bingo-start");
+
 function updateUser(user){
+ currentUser=user;
  document.getElementById("login-button").classList.toggle("hidden",!!user);
  document.getElementById("logout-button").classList.toggle("hidden",!user);
  document.getElementById("user-info").classList.toggle("hidden",!user);
  document.getElementById("user-info").textContent=user?user.email:"";
+ if(!user){
+  walletBalance=null;
+  purchasedCards=[];
+  activeCard=null;
+  balanceElement.textContent="Entre na sua conta";
+  accountMessage.textContent="Entre na sua conta para consultar suas moedas e cartelas.";
+  myCardsElement.innerHTML='<p class="bingo-help">Entre na sua conta para visualizar suas cartelas.</p>';
+  startButton.disabled=true;
+  buyButton.disabled=false;
+  createPreview();
+ }else{
+  loadBingoAccount(user);
+ }
 }
 
-supabaseClient.auth.onAuthStateChange((event,session)=>{
- updateUser(session?.user || null);
-});
+async function loadBingoAccount(user){
+ accountMessage.textContent="Carregando sua carteira...";
+ try{
+  const {data:wallet,error:walletError}=await supabaseClient
+   .from("gp_wallets")
+   .select("balance")
+   .eq("user_id",user.id)
+   .maybeSingle();
 
-supabaseClient.auth.getSession().then(({data,error})=>{
- if(error){message.textContent=error.message;return}
- updateUser(data.session?.user || null);
-});
+  if(walletError)throw walletError;
 
-document.getElementById("logout-button").onclick=async()=>{
- const {error}=await supabaseClient.auth.signOut();
- if(error){message.textContent=error.message}
- else{updateUser(null)}
-};
+  walletBalance=wallet?wallet.balance:1000;
+  balanceElement.textContent=Number(walletBalance).toLocaleString("pt-BR")+" GP";
 
-/* SISTEMA DE BINGO DEMONSTRATIVO */
-(function(){
- const board=document.getElementById("bingo-board");
- const status=document.getElementById("bingo-status");
- const current=document.getElementById("bingo-atual");
- const history=document.getElementById("bingo-history");
- const result=document.getElementById("bingo-result");
- const startButton=document.getElementById("bingo-start");
+  const {data:cards,error:cardsError}=await supabaseClient
+   .from("gp_bingo_cards")
+   .select("id,card_numbers,price,created_at")
+   .eq("user_id",user.id)
+   .order("created_at",{ascending:false});
 
- let drawn=[];
- let marked=new Set(["LIVRE"]);
- let timer=null;
- let finished=false;
- let card=[];
-
- const ranges=[
-  [1,15],[16,30],[31,45],[46,60],[61,75]
- ];
-
- function randomColumn(min,max,count){
-  const numbers=[];
-  while(numbers.length<count){
-   const n=Math.floor(Math.random()*(max-min+1))+min;
-   if(!numbers.includes(n)) numbers.push(n);
-  }
-  return numbers.sort((a,b)=>a-b);
+  if(cardsError)throw cardsError;
+  purchasedCards=cards||[];
+  renderPurchasedCards();
+  accountMessage.textContent="Carteira carregada. Suas moedas são virtuais.";
+ }catch(error){
+  accountMessage.textContent="Erro ao carregar carteira: "+error.message;
  }
+}
 
- function createCard(){
+function renderPurchasedCards(){
+ myCardsElement.innerHTML="";
+ if(!purchasedCards.length){
+  myCardsElement.innerHTML='<p class="bingo-help">Você ainda não comprou cartelas.</p>';
+  return;
+ }
+ purchasedCards.forEach((item,index)=>{
+  const div=document.createElement("div");
+  div.className="owned-card";
+  const info=document.createElement("span");
+  info.textContent="Cartela #"+item.id+" · "+item.price+" GP";
+  const small=document.createElement("small");
+  small.textContent="Comprada em "+new Date(item.created_at).toLocaleDateString("pt-BR");
+  const button=document.createElement("button");
+  button.textContent="JOGAR";
+  button.onclick=()=>usePurchasedCard(item);
+  div.appendChild(info);
+  div.appendChild(button);
+  div.appendChild(document.createElement("br"));
+  div.appendChild(small);
+  myCardsElement.appendChild(div);
+ });
+}
+
+async function buyCurrentCard(){
+ if(!currentUser){
+  accountMessage.textContent="Entre na sua conta para comprar uma cartela.";
+  openModal();
+  return;
+ }
+ if(!previewCard){
+  accountMessage.textContent="Gere uma cartela primeiro.";
+  return;
+ }
+ buyButton.disabled=true;
+ accountMessage.textContent="Processando compra...";
+ try{
+  const {data,error}=await supabaseClient.rpc("gp_buy_bingo_card",{
+   p_numbers:previewCard
+  });
+  if(error)throw error;
+  if(data&&data.success===false)throw new Error("Não foi possível comprar a cartela.");
+  await loadBingoAccount(currentUser);
+  const saved=purchasedCards[0];
+  if(saved)usePurchasedCard(saved);
+  accountMessage.textContent="Cartela comprada com sucesso! 100 GP foram utilizados.";
+ }catch(error){
+  accountMessage.textContent=error.message||"Erro ao comprar cartela.";
+ }finally{
+  buyButton.disabled=false;
+ }
+}
+
+buyButton.addEventListener("click",buyCurrentCard);
+
+/* JOGO DE BINGO */
+const board=document.getElementById("bingo-board");
+const status=document.getElementById("bingo-status");
+const current=document.getElementById("bingo-atual");
+const history=document.getElementById("bingo-history");
+const result=document.getElementById("bingo-result");
+
+let drawn=[];
+let marked=new Set(["LIVRE"]);
+let timer=null;
+let finished=false;
+let previewCard=null;
+let playing=false;
+
+const ranges=[[1,15],[16,30],[31,45],[46,60],[61,75]];
+
+function randomColumn(min,max,count){
+ const numbers=[];
+ while(numbers.length<count){
+  const n=Math.floor(Math.random()*(max-min+1))+min;
+  if(!numbers.includes(n))numbers.push(n);
+ }
+ return numbers.sort((a,b)=>a-b);
+}
+
+function generateCard(){
+ const card=Array.from({length:5},()=>Array(5).fill(null));
+ for(let col=0;col<5;col++){
+  const nums=randomColumn(ranges[col][0],ranges[col][1],5);
+  for(let row=0;row<5;row++)card[row][col]=nums[row];
+ }
+ card[2][2]="LIVRE";
+ return card;
+}
+
+function createPreview(){
+ stopTimer();
+ previewCard=generateCard();
+ activeCard=null;
+ playing=false;
+ drawn=[];
+ marked=new Set(["LIVRE"]);
+ finished=false;
+ current.textContent="--";
+ result.textContent="";
+ status.textContent="Cartela de demonstração pronta. Compre por 100 GP para jogar.";
+ startButton.disabled=true;
+ renderCard(previewCard);
+ renderHistory();
+}
+
+function usePurchasedCard(item){
+ stopTimer();
+ try{
+  activeCard=typeof item.card_numbers==="string"?JSON.parse(item.card_numbers):item.card_numbers;
+  if(!Array.isArray(activeCard)||activeCard.length!==5)throw new Error("Cartela inválida.");
+  previewCard=null;
+  playing=true;
+  drawn=[];
+  marked=new Set(["LIVRE"]);
+  finished=false;
+  current.textContent="--";
+  result.textContent="";
+  status.textContent="Cartela comprada selecionada. Clique em INICIAR SORTEIO.";
+  startButton.disabled=false;
+  renderCard(activeCard);
+  renderHistory();
+  accountMessage.textContent="Você está jogando com a cartela #"+item.id+".";
+ }catch(error){
+  accountMessage.textContent="Não foi possível abrir esta cartela.";
+ }
+}
+
+function renderCard(cardToShow){
+ board.innerHTML="";
+ ["B","I","N","G","O"].forEach(letter=>{
+  const head=document.createElement("div");
+  head.className="bingo-head";
+  head.textContent=letter;
+  board.appendChild(head);
+ });
+ if(!cardToShow)return;
+ for(let row=0;row<5;row++){
+  for(let col=0;col<5;col++){
+   const value=cardToShow[row][col];
+   const cell=document.createElement("div");
+   cell.className="bingo-cell";
+   cell.textContent=value;
+   if(value==="LIVRE"){
+    cell.classList.add("free","marked");
+   }else{
+    if(drawn.includes(value))cell.classList.add("drawn");
+    if(marked.has(value))cell.classList.add("marked");
+    cell.addEventListener("click",()=>toggleMark(value,cell));
+   }
+   board.appendChild(cell);
+  }
+ }
+}
+
+function toggleMark(number,cell){
+ if(!playing||finished||!drawn.includes(number))return;
+ if(marked.has(number)){
+  marked.delete(number);
+  cell.classList.remove("marked");
+ }else{
+  marked.add(number);
+  cell.classList.add("marked");
+ }
+ checkBingo();
+}
+
+function checkBingo(){
+ if(!activeCard)return;
+ const lines=[];
+ for(let r=0;r<5;r++)lines.push(activeCard[r]);
+ for(let c=0;c<5;c++)lines.push(activeCard.map(row=>row[c]));
+ lines.push(activeCard.map((row,i)=>row[i]));
+ lines.push(activeCard.map((row,i)=>row[4-i]));
+ const won=lines.some(line=>line.every(n=>marked.has(n)));
+ if(won){
+  finished=true;
+  stopTimer();
+  status.textContent="🎉 BINGO! Você completou uma linha!";
+  result.textContent="Parabéns! Bingo demonstrativo concluído.";
+  startButton.textContent="SORTEIO ENCERRADO";
+  startButton.disabled=true;
+ }
+}
+
+function renderHistory(){
+ history.innerHTML="";
+ if(drawn.length===0){
+  const empty=document.createElement("span");
+  empty.textContent="Nenhum número sorteado";
+  history.appendChild(empty);
+  return;
+ }
+ drawn.forEach(n=>{
+  const item=document.createElement("span");
+  item.textContent=n;
+  history.appendChild(item);
+ });
+}
+
+function drawNumber(){
+ if(finished)return;
+ const available=[];
+ for(let n=1;n<=75;n++)if(!drawn.includes(n))available.push(n);
+ if(!available.length){
+  stopTimer();
+  status.textContent="Todos os números foram sorteados.";
+  startButton.disabled=true;
+  return;
+ }
+ const number=available[Math.floor(Math.random()*available.length)];
+ drawn.push(number);
+ current.textContent=number;
+ status.textContent="Número sorteado: "+number+". Marque na cartela se ele aparecer.";
+ renderCard(activeCard);
+ renderHistory();
+ if(drawn.length===75){
+  stopTimer();
+  status.textContent="Todos os 75 números foram sorteados.";
+  startButton.disabled=true;
+ }
+}
+
+function stopTimer(){
+ if(timer!==null){
+  clearInterval(timer);
+  timer=null;
+ }
+}
+
+startButton.addEventListener("click",()=>{
+ if(!currentUser){
+  openModal();
+  return;
+ }
+ if(!activeCard){
+  status.textContent="Primeiro compre uma cartela e selecione-a em MINHAS CARTELAS.";
+  return;
+ }
+ if(timer!==null||finished||drawn.length===75)return;
+ startButton.textContent="SORTEIO EM ANDAMENTO";
+ status.textContent="Sorteio em andamento...";
+ drawNumber();
+ if(!finished&&drawn.length<75)timer=setInterval(drawNumber,3000);
+});
+
+document.getElementById("bingo-new").addEventListener("click",()=>{
+ createPreview();
+ status.textContent="Nova cartela gerada. Compre por 100 GP para jogar.";
+});
+
+document.getElementById("bingo-reset").addEventListener("click",()=>{
+ if(activeCard){
   stopTimer();
   drawn=[];
   marked=new Set(["LIVRE"]);
   finished=false;
-  card=Array.from({length:5},()=>Array(5).fill(null));
-
-  for(let col=0;col<5;col++){
-   const nums=randomColumn(ranges[col][0],ranges[col][1],5);
-   for(let row=0;row<5;row++){
-    card[row][col]=nums[row];
-   }
-  }
-
-  card[2][2]="LIVRE";
   current.textContent="--";
   result.textContent="";
-  status.textContent="Cartela pronta! Clique em INICIAR SORTEIO.";
   startButton.disabled=false;
   startButton.textContent="INICIAR SORTEIO";
-  renderCard();
+  status.textContent="Jogo reiniciado. Clique em INICIAR SORTEIO.";
+  renderCard(activeCard);
   renderHistory();
+ }else{
+  createPreview();
  }
+});
 
- function renderCard(){
-  board.innerHTML="";
-  ["B","I","N","G","O"].forEach(letter=>{
-   const head=document.createElement("div");
-   head.className="bingo-head";
-   head.textContent=letter;
-   board.appendChild(head);
-  });
+/* SESSÃO DO USUÁRIO */
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ updateUser(session?.user||null);
+});
 
-  for(let row=0;row<5;row++){
-   for(let col=0;col<5;col++){
-    const value=card[row][col];
-    const cell=document.createElement("div");
-    cell.className="bingo-cell";
-    cell.textContent=value;
-    if(value==="LIVRE"){
-     cell.classList.add("free","marked");
-    }else{
-     if(drawn.includes(value)) cell.classList.add("drawn");
-     if(marked.has(value)) cell.classList.add("marked");
-     cell.addEventListener("click",()=>toggleMark(value,cell));
-    }
-    board.appendChild(cell);
-   }
-  }
+supabaseClient.auth.getSession().then(({data,error})=>{
+ if(error){
+  message.textContent=error.message;
+  return;
  }
+ updateUser(data.session?.user||null);
+});
 
- function toggleMark(number,cell){
-  if(finished || !drawn.includes(number)) return;
-  if(marked.has(number)){
-   marked.delete(number);
-   cell.classList.remove("marked");
-  }else{
-   marked.add(number);
-   cell.classList.add("marked");
-  }
-  checkBingo();
- }
+document.getElementById("logout-button").onclick=async()=>{
+ const {error}=await supabaseClient.auth.signOut();
+ if(error)message.textContent=error.message;
+ else updateUser(null);
+};
 
- function checkBingo(){
-  const lines=[];
-  for(let r=0;r<5;r++){
-   lines.push(card[r]);
-  }
-  for(let c=0;c<5;c++){
-   lines.push(card.map(row=>row[c]));
-  }
-  lines.push(card.map((row,i)=>row[i]));
-  lines.push(card.map((row,i)=>row[4-i]));
-
-  const won=lines.some(line=>
-   line.every(n=>marked.has(n))
-  );
-
-  if(won){
-   finished=true;
-   stopTimer();
-   status.textContent="🎉 BINGO! Você completou uma linha!";
-   result.textContent="Parabéns! Bingo demonstrativo concluído.";
-   startButton.textContent="SORTEIO ENCERRADO";
-   startButton.disabled=true;
-  }
- }
-
- function renderHistory(){
-  history.innerHTML="";
-  if(drawn.length===0){
-   const empty=document.createElement("span");
-   empty.textContent="Nenhum número sorteado";
-   history.appendChild(empty);
-   return;
-  }
-  drawn.forEach(n=>{
-   const item=document.createElement("span");
-   item.textContent=n;
-   history.appendChild(item);
-  });
- }
-
- function drawNumber(){
-  if(finished) return;
-  const available=[];
-  for(let n=1;n<=75;n++){
-   if(!drawn.includes(n)) available.push(n);
-  }
-
-  if(available.length===0){
-   stopTimer();
-   status.textContent="Todos os números foram sorteados.";
-   startButton.disabled=true;
-   return;
-  }
-
-  const number=available[Math.floor(Math.random()*available.length)];
-  drawn.push(number);
-  current.textContent=number;
-  status.textContent="Número sorteado: "+number+". Marque na sua cartela se ele aparecer.";
-  renderCard();
-  renderHistory();
-
-  if(drawn.length===75){
-   stopTimer();
-   status.textContent="Todos os 75 números foram sorteados.";
-   startButton.disabled=true;
-  }
- }
-
- function stopTimer(){
-  if(timer!==null){
-   clearInterval(timer);
-   timer=null;
-  }
- }
-
- startButton.addEventListener("click",()=>{
-  if(timer!==null || finished || drawn.length===75) return;
-  startButton.textContent="SORTEIO EM ANDAMENTO";
-  status.textContent="Sorteio em andamento...";
-  drawNumber();
-  if(!finished && drawn.length<75){
-   timer=setInterval(drawNumber,3000);
-  }
- });
-
- document.getElementById("bingo-new").addEventListener("click",createCard);
- document.getElementById("bingo-reset").addEventListener("click",createCard);
-
- createCard();
-})();
+createPreview();
 </script>
-
 </body>
 </html>
