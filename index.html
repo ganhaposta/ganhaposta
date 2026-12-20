@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GANHAPOSTA">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+
 <title>GANHAPOSTA | Futebol e Bingo</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -289,7 +295,15 @@ body.match-page-open main>section:not(#football-match-page){display:none!importa
  </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+// Instalação PWA: registra o service worker quando hospedado em HTTPS.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA indisponível:', err));
+  });
+}
+
+</script>
 <script>
 const SUPABASE_URL="https://dollhcannmgyjvidkjen.supabase.co";
 const SUPABASE_KEY="sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
