@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>GANHAPOSTA | Futebol e Palpites</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#090909;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111;
+ padding:20px 15px;
+ border-bottom:2px solid #d6a928;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ color:#e8bd45;
+ font-size:25px;
+ font-weight:900;
+}
+.logo span{color:white}
+.menu{
+ background:#181818;
+ padding:13px;
+ display:flex;
+ gap:18px;
+ overflow-x:auto;
+ border-bottom:1px solid #333;
+}
+.menu a{
+ color:#ddd;
+ text-decoration:none;
+ white-space:nowrap;
+ font-size:13px;
+}
+.menu a:hover{color:#e8bd45}
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:18px 13px;
+}
+.hero{
+ background:linear-gradient(135deg,#29200c,#111 65%);
+ border:1px solid #8e7025;
+ border-radius:12px;
+ padding:25px 18px;
+ margin-bottom:22px;
+}
+.hero h1{
+ color:#edc34e;
+ font-size:27px;
+ margin-bottom:10px;
+}
+.hero p{color:#ddd;line-height:1.5}
+.section-title{
+ color:#e8bd45;
+ font-size:19px;
+ margin:22px 0 13px;
+}
+.filters{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ margin-bottom:15px;
+}
+.filters button{
+ background:#202020;
+ color:#fff;
+ border:1px solid #444;
+ padding:10px 14px;
+ border-radius:7px;
+ white-space:nowrap;
+}
+.filters button.active{
+ background:#d4a72c;
+ color:#111;
+ font-weight:bold;
+}
+.competition{
+ background:#171717;
+ border:1px solid #333;
+ border-radius:10px;
+ margin-bottom:13px;
+ overflow:hidden;
+}
+.competition-title{
+ background:#222;
+ padding:12px;
+ color:#e8bd45;
+ font-weight:bold;
+}
+.match{
+ padding:15px 12px;
+ border-top:1px solid #333;
+}
+.match-top{
+ display:flex;
+ justify-content:space-between;
+ color:#999;
+ font-size:11px;
+ margin-bottom:12px;
+}
+.teams{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+.team{
+ font-size:13px;
+ font-weight:bold;
+ width:38%;
+}
+.team:last-child{text-align:right}
+.vs{
+ color:#e8bd45;
+ font-size:12px;
+}
+.status{
+ color:#aaa;
+ font-size:11px;
+ margin-top:12px;
+}
+.card{
+ background:#171717;
+ border:1px solid #333;
+ border-radius:10px;
+ padding:17px;
+ margin-bottom:13px;
+}
+.card h3{color:#e8bd45;margin-bottom:9px}
+.card p{color:#bbb;font-size:13px;line-height:1.5}
+.action{
+ display:inline-block;
+ background:#d5aa35;
+ color:#111;
+ padding:12px 18px;
+ border:0;
+ border-radius:7px;
+ font-weight:bold;
+ margin-top:15px;
+ text-decoration:none;
+}
+footer{
+ text-align:center;
+ color:#777;
+ padding:25px 12px;
+ border-top:1px solid #333;
+ margin-top:30px;
+ font-size:12px;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">GANHA<span>POSTA</span></div>
+ <div style="color:#e8bd45;font-size:12px">⚽ ESPORTES</div>
+</header>
+
+<nav class="menu">
+ <a href="#inicio">Início</a>
+ <a href="#jogos">Jogos</a>
+ <a href="#campeonatos">Campeonatos</a>
+ <a href="#palpites">Palpites</a>
+ <a href="#sobre">Sobre</a>
+</nav>
+
+<main class="container">
+
+<section class="hero" id="inicio">
+ <h1>SEU FUTEBOL COMEÇA AQUI!</h1>
+ <p>Acompanhe campeonatos, confira partidas e prepare seus palpites em uma única plataforma.</p>
+ <a href="#jogos" class="action">VER JOGOS</a>
+</section>
+
+<section id="jogos">
+ <h2 class="section-title">⚽ JOGOS</h2>
+
+ <div class="filters">
+  <button class="active" onclick="filtrar('todos',this)">Todos</button>
+  <button onclick="filtrar('brasileirao',this)">Brasileirão</button>
+  <button onclick="filtrar('premier',this)">Premier League</button>
+  <button onclick="filtrar('espanhol',this)">La Liga</button>
+  <button onclick="filtrar('champions',this)">Champions</button>
+ </div>
+
+ <div id="lista-jogos">
+  <div class="competition jogo" data-liga="brasileirao">
+   <div class="competition-title">🇧🇷 Campeonato Brasileiro</div>
+   <div class="match">
+    <div class="match-top"><span>Brasileirão Série A</span><span>Jogos reais em integração</span></div>
+    <div class="teams">
+     <div class="team">Aguardando partidas</div>
+     <div class="vs">VS</div>
+     <div class="team">Aguardando partidas</div>
+    </div>
+    <div class="status">Os jogos serão carregados pela conexão com a API.</div>
+   </div>
+  </div>
+
+  <div class="competition jogo" data-liga="premier">
+   <div class="competition-title">🏴 Premier League</div>
+   <div class="match">
+    <div class="match-top"><span>Inglaterra</span><span>Jogos reais em integração</span></div>
+    <div class="teams">
+     <div class="team">Aguardando partidas</div>
+     <div class="vs">VS</div>
+     <div class="team">Aguardando partidas</div>
+    </div>
+    <div class="status">Os jogos serão carregados pela conexão com a API.</div>
+   </div>
+  </div>
+
+  <div class="competition jogo" data-liga="espanhol">
+   <div class="competition-title">🇪🇸 La Liga</div>
+   <div class="match">
+    <div class="match-top"><span>Espanha</span><span>Jogos reais em integração</span></div>
+    <div class="teams">
+     <div class="team">Aguardando partidas</div>
+     <div class="vs">VS</div>
+     <div class="team">Aguardando partidas</div>
+    </div>
+    <div class="status">Os jogos serão carregados pela conexão com a API.</div>
+   </div>
+  </div>
+
+  <div class="competition jogo" data-liga="champions">
+   <div class="competition-title">🏆 UEFA Champions League</div>
+   <div class="match">
+    <div class="match-top"><span>Europa</span><span>Jogos reais em integração</span></div>
+    <div class="teams">
+     <div class="team">Aguardando partidas</div>
+     <div class="vs">VS</div>
+     <div class="team">Aguardando partidas</div>
+    </div>
+    <div class="status">Os jogos serão carregados pela conexão com a API.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="campeonatos">
+ <h2 class="section-title">🏆 CAMPEONATOS</h2>
+ <div class="card">
+  <h3>🇧🇷 Brasileirão</h3>
+  <p>Acompanhe a principal competição do futebol brasileiro.</p>
+ </div>
+ <div class="card">
+  <h3>🏴 Premier League</h3>
+  <p>O campeonato inglês em destaque.</p>
+ </div>
+ <div class="card">
+  <h3>🇪🇸 La Liga</h3>
+  <p>Confira a competição espanhola.</p>
+ </div>
+ <div class="card">
+  <h3>🏆 Champions League</h3>
+  <p>A maior competição de clubes da Europa.</p>
+ </div>
+</section>
+
+<section id="palpites">
+ <h2 class="section-title">🎯 ÁREA DE PALPITES</h2>
+ <div class="card">
+  <h3>Seus palpites começam aqui!</h3>
+  <p>Esta área será preparada para receber palpites, análises e ferramentas da plataforma.</p>
+ </div>
+</section>
+
+<section id="sobre">
+ <h2 class="section-title">SOBRE O GANHAPOSTA</h2>
+ <div class="card">
+  <h3>Uma nova experiência esportiva</h3>
+  <p>Uma plataforma para acompanhar futebol, estatísticas e palpites esportivos.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ GANHAPOSTA © 2026<br>
+ Todos os direitos reservados.
+</footer>
+
+<script>
+function filtrar(liga,botao){
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ botao.classList.add('active');
+
+ document.querySelectorAll('.jogo').forEach(jogo=>{
+  if(liga==='todos'||jogo.dataset.liga===liga){
+   jogo.classList.remove('hidden');
+  }else{
+   jogo.classList.add('hidden');
+  }
+ });
+}
+</script>
+
+</body>
+</html>
