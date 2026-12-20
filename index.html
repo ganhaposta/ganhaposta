@@ -117,6 +117,18 @@ footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;
 .football-detail-box{margin-top:10px;padding:12px;background:#101010;border-radius:7px;color:#ccc;font-size:12px;line-height:1.7}
 .football-detail-box h4{color:#e8bd45;margin:8px 0 4px}
 .football-detail-box .muted{color:#888}
+
+/* ACOMPANHAMENTO DA PARTIDA E CAMPO ILUSTRATIVO */
+.pitch-wrap{margin:12px 0 16px;background:#101010;border:1px solid #3d633e;border-radius:10px;padding:10px}
+.pitch-title{color:#e8bd45;font-weight:bold;margin:0 0 8px;font-size:13px}
+.pitch-field{position:relative;width:100%;aspect-ratio:1.72/1;background:repeating-linear-gradient(90deg,#176b36 0,#176b36 12.5%,#1b753c 12.5%,#1b753c 25%);border:2px solid #e8f3e9;border-radius:5px;overflow:hidden}
+.pitch-field svg{position:absolute;inset:0;width:100%;height:100%}
+.pitch-trail{fill:none;stroke:#ffe16b;stroke-width:1.2;stroke-dasharray:2 1;opacity:.9;vector-effect:non-scaling-stroke}
+.pitch-point{fill:#fff;stroke:#111;stroke-width:.6;vector-effect:non-scaling-stroke}
+.pitch-ball{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #111;box-shadow:0 0 0 3px #f5d34d88;transform:translate(-50%,-50%);z-index:2;transition:left .5s ease,top .5s ease}
+.pitch-legend{display:flex;justify-content:space-between;gap:8px;color:#bbb;font-size:10px;margin-top:7px}
+.pitch-disclaimer{color:#e8bd45;font-size:10px;line-height:1.45;margin-top:8px}
+.match-refresh{display:inline-block;margin:0 0 10px;padding:8px 10px;background:#292929;color:#e8bd45;border:1px solid #555;border-radius:6px;font-weight:bold;cursor:pointer}
 @media(max-width:480px){.football-team{font-size:11px;gap:5px}.football-team img{width:21px;height:21px}.football-score{font-size:18px}}
 
 </style>
@@ -851,9 +863,9 @@ function renderFootball(){
    const awayName=document.createElement("span");awayName.textContent=safeText(teams.away?.name||"Visitante");away.appendChild(awayName);
    if(teams.away?.logo){const img=document.createElement("img");img.src=teams.away.logo;img.alt="";img.loading="lazy";away.appendChild(img)}
    teamsRow.append(home,score,away);
-   const detailsButton=document.createElement("button");detailsButton.className="football-details";detailsButton.textContent="📊 VER ESTATÍSTICAS E EVENTOS";
+   const detailsButton=document.createElement("button");detailsButton.className="football-details";detailsButton.textContent="⚽ ACOMPANHAR PARTIDA";
    const details=document.createElement("div");details.className="football-detail-box hidden";details.textContent="Toque para carregar os detalhes.";
-   detailsButton.addEventListener("click",()=>loadFootballDetails(fixture.id,details,detailsButton));
+   detailsButton.addEventListener("click",()=>{if(details.classList.contains("hidden")){loadFootballDetails(fixture.id,details,detailsButton,m,false);details.classList.remove("hidden")}else{details.classList.add("hidden")}});
    row.append(top,teamsRow,detailsButton,details);group.appendChild(row);
   });
   box.appendChild(group);
@@ -883,28 +895,64 @@ async function loadFootball(mode){
  }
 }
 function refreshFootball(){loadFootball(footballFilter==="today"?"today":"live")}
-async function loadFootballDetails(fixtureId,box,button){
+function escapeFootballHtml(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function buildPitchMarkup(events,match){
+ const homeId=match?.teams?.home?.id;
+ const awayId=match?.teams?.away?.id;
+ const ordered=(events||[]).slice().sort((a,b)=>Number(a.time?.elapsed||0)-Number(b.time?.elapsed||0));
+ const points=[];
+ ordered.forEach((ev,index)=>{
+  const isHome=ev.team?.id===homeId;
+  const isAway=ev.team?.id===awayId;
+  if(!isHome&&!isAway)return;
+  const type=String(ev.type||"").toLowerCase();
+  const detail=String(ev.detail||"").toLowerCase();
+  let progress=(index+1)/(ordered.length+1);
+  let x=isHome?24+progress*57:76-progress*57;
+  if(type.includes("goal")||detail.includes("goal"))x=isHome?88:12;
+  else if(detail.includes("corner"))x=isHome?91:9;
+  else if(type.includes("card")||type.includes("foul"))x=isHome?48:52;
+  const y=18+((index*29+13)%65);
+  points.push({x,y,minute:Number(ev.time?.elapsed||0),label:(ev.type||"Evento")+" - "+(ev.detail||"")});
+ });
+ if(!points.length)points.push({x:50,y:50,minute:0,label:"Sem eventos registrados"});
+ const last=points[points.length-1];
+ const trail=points.map((pt,i)=>(i===0?"M":"L")+pt.x+","+pt.y).join(" ");
+ const dots=points.map(pt=>`<circle class="pitch-point" cx="${pt.x}" cy="${pt.y}" r="1.2"><title>${pt.minute}' - ${escapeFootballHtml(pt.label)}</title></circle>`).join("");
+ return `<div class="pitch-wrap"><div class="pitch-title">🟢 CAMPO DE ACOMPANHAMENTO</div><div class="pitch-field"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-label="Campo de futebol com trajeto ilustrativo dos eventos"><g fill="none" stroke="#e8f3e9" stroke-width=".65"><rect x="1" y="1" width="98" height="58"/><line x1="50" y1="1" x2="50" y2="59"/><circle cx="50" cy="30" r="9"/><circle cx="50" cy="30" r=".7" fill="#e8f3e9"/><rect x="1" y="17" width="13" height="26"/><rect x="86" y="17" width="13" height="26"/><rect x="1" y="23" width="5" height="14"/><rect x="94" y="23" width="5" height="14"/></g><path class="pitch-trail" d="${trail}"/>${dots}</svg><div class="pitch-ball" style="left:${last.x}%;top:${last.y}%" title="Último evento registrado"></div></div><div class="pitch-legend"><span>${escapeFootballHtml(match?.teams?.home?.name||"Mandante")}</span><span>Bola / último evento</span><span>${escapeFootballHtml(match?.teams?.away?.name||"Visitante")}</span></div><p class="pitch-disclaimer">Representação ilustrativa do trajeto dos eventos registrados. A API-Football não fornece coordenadas reais da bola; portanto, este campo não é rastreamento posicional em tempo real.</p></div>`;
+}
+async function loadFootballDetails(fixtureId,box,button,match,force){
  if(!fixtureId)return;
- if(footballDetailsCache[fixtureId]){box.innerHTML=footballDetailsCache[fixtureId];box.classList.remove("hidden");return}
- button.disabled=true;button.textContent="CARREGANDO DETALHES...";box.classList.remove("hidden");box.textContent="Buscando estatísticas e eventos...";
+ if(footballDetailsCache[fixtureId]&&!force){
+  box.innerHTML=footballDetailsCache[fixtureId];box.classList.remove("hidden");
+  const cachedRefresh=box.querySelector(".match-refresh");
+  if(cachedRefresh)cachedRefresh.addEventListener("click",()=>{delete footballDetailsCache[fixtureId];loadFootballDetails(fixtureId,box,button,match,true)});
+  return;
+ }
+ button.disabled=true;button.textContent="CARREGANDO ACOMPANHAMENTO...";box.classList.remove("hidden");box.textContent="Buscando estatísticas e eventos...";
  try{
   const [stats,events]=await Promise.all([
    footballRequest({action:"statistics",id:fixtureId}),
    footballRequest({action:"events",id:fixtureId})
   ]);
-  let html="";
+  let html=buildPitchMarkup(events,match);
+  html+='<button type="button" class="match-refresh" id="match-refresh-'+Number(fixtureId)+'">↻ ATUALIZAR ESTATÍSTICAS E EVENTOS</button>';
   html+="<h4>ESTATÍSTICAS</h4>";
   if(!stats.length)html+='<div class="muted">Estatísticas ainda não disponíveis.</div>';
   stats.forEach(team=>{
-   html+="<strong>"+safeText(team.team?.name||"Equipe")+"</strong>";
-   (team.statistics||[]).forEach(item=>{html+="<div>"+safeText(item.type)+": "+safeText(item.value??"-")+"</div>"});
+   html+="<strong>"+escapeFootballHtml(team.team?.name||"Equipe")+"</strong>";
+   (team.statistics||[]).forEach(item=>{html+="<div>"+escapeFootballHtml(item.type)+": "+escapeFootballHtml(item.value??"-")+"</div>"});
   });
   html+="<h4>EVENTOS DA PARTIDA</h4>";
   if(!events.length)html+='<div class="muted">Nenhum evento disponível até agora.</div>';
-  events.forEach(ev=>{html+="<div>"+safeText(ev.time?.elapsed??"")+"′ · "+safeText(ev.team?.name||"")+" · "+safeText(ev.type||"")+" — "+safeText(ev.detail||"")+(ev.player?.name?" ("+safeText(ev.player.name)+")":"")+"</div>"});
+  events.forEach(ev=>{html+="<div>"+escapeFootballHtml(ev.time?.elapsed??"")+"′ · "+escapeFootballHtml(ev.team?.name||"")+" · "+escapeFootballHtml(ev.type||"")+" — "+escapeFootballHtml(ev.detail||"")+(ev.player?.name?" ("+escapeFootballHtml(ev.player.name)+")":"")+"</div>"});
   footballDetailsCache[fixtureId]=html;box.innerHTML=html;
+  const refreshButton=box.querySelector(".match-refresh");
+  if(refreshButton)refreshButton.addEventListener("click",()=>{delete footballDetailsCache[fixtureId];loadFootballDetails(fixtureId,box,button,match,true)});
  }catch(error){box.textContent="Não foi possível carregar os detalhes: "+(error.message||"erro desconhecido")}
- finally{button.disabled=false;button.textContent="📊 VER ESTATÍSTICAS E EVENTOS"}
+ finally{button.disabled=false;button.textContent="⚽ ACOMPANHAR PARTIDA"}
 }
 // Consulta inicial: uma chamada. Não há atualização automática para preservar a cota diária da API.
 document.addEventListener("DOMContentLoaded",()=>loadFootball("live"));
