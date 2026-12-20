@@ -37,17 +37,26 @@ header{
 
 .container{max-width:1000px;margin:auto;padding:18px 13px}
 
+/* CAPA PRINCIPAL */
 .hero{
- min-height:390px;display:flex;flex-direction:column;
- justify-content:center;align-items:flex-start;
+ min-height:450px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:flex-start;
+ position:relative;
+ overflow:hidden;
  background:
- linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.58),rgba(0,0,0,.18)),
- linear-gradient(0deg,rgba(0,0,0,.45),transparent),
- url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=85");
- background-size:cover;background-position:center;
- border:1px solid #8e7025;border-radius:13px;
- padding:35px 25px;margin-bottom:25px;
- box-shadow:0 8px 30px #0008
+ linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.60),rgba(0,0,0,.20)),
+ linear-gradient(0deg,rgba(0,0,0,.65),transparent),
+ url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=90");
+ background-size:cover;
+ background-position:center;
+ border:2px solid #d6a928;
+ border-radius:15px;
+ padding:40px 28px;
+ margin-bottom:25px;
+ box-shadow:0 10px 35px #000;
 }
 .hero h1{
  color:#edc34e;font-size:clamp(27px,5vw,43px);
@@ -57,7 +66,10 @@ header{
  color:#fff;line-height:1.6;font-size:16px;
  max-width:530px;text-shadow:0 2px 5px #000
 }
-.hero .action{margin-top:22px;padding:14px 22px}
+.hero .action{
+ margin-top:22px;padding:14px 22px;
+ box-shadow:0 4px 15px #0008
+}
 
 .section-title{color:#e8bd45;font-size:19px;margin:25px 0 14px}
 
@@ -129,7 +141,7 @@ footer{
 #user-info{color:#e8bd45;font-size:12px}
 
 @media(max-width:600px){
- .hero{min-height:330px;padding:23px 18px;background-position:center}
+ .hero{min-height:350px;padding:25px 18px;background-position:center}
  .hero p{font-size:14px}
  .logo{font-size:21px}
  header{padding:15px 10px}
@@ -294,8 +306,6 @@ footer{
 
 <script>
 const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
-
-// COLE SUA CHAVE PUBLICA sb_publishable_ ENTRE AS ASPAS
 const SUPABASE_KEY = "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
 
 const FUNCTION_URL =
@@ -368,7 +378,6 @@ signup.onclick=()=>{
  setMode(mode==="signup"?"login":"signup");
 };
 
-// Máscara visual do CPF
 cpfInput.addEventListener("input",()=>{
  let value=cpfInput.value.replace(/\D/g,"").slice(0,11);
 
