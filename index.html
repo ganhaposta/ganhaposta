@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -98,6 +97,57 @@ footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;
  .bingo-head{padding:8px 2px}
  .bingo-cell{border-radius:5px}
 }
+
+/* VISUAL PROFISSIONAL GANHAPOSTA */
+:root{--gold:#e8bd45;--gold2:#d6a928;--bg:#080d18;--panel:#111a2b;--panel2:#172238;--line:rgba(232,189,69,.22);--muted:#aab4c5}
+body{background:radial-gradient(ellipse at top,#14233b 0,#080d18 48%,#060910 100%);color:#f5f7fb;line-height:1.5}
+header{position:sticky;top:0;z-index:100;background:rgba(8,13,24,.96);backdrop-filter:blur(14px);padding:14px max(15px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);box-shadow:0 8px 28px #0005}
+.logo{font-size:27px;letter-spacing:.5px;text-shadow:0 0 22px #e8bd4533}
+.login-btn,.action{border-radius:9px;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 5px 16px #0003}
+.login-btn:hover,.action:hover,.bingo-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #d6a92830}
+.menu{position:sticky;top:62px;z-index:90;justify-content:center;background:rgba(15,24,40,.96);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12;padding:13px 12px}
+.menu a{font-weight:700;letter-spacing:.2px;padding:5px 2px}
+.menu a:hover{color:var(--gold);text-shadow:0 0 12px #e8bd4544}
+.container{max-width:1160px;padding:25px 18px}
+.hero{min-height:430px;border:1px solid #e8bd4570;border-radius:20px;padding:clamp(24px,5vw,54px);box-shadow:0 22px 60px #0007;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 45%,#e8bd4510);pointer-events:none}
+.hero h1{line-height:1.12;text-shadow:0 4px 20px #000}
+.hero p{font-size:16px;color:#e0e6f0}
+.section-title{font-size:22px;letter-spacing:.4px;margin:34px 0 16px}
+.card,.competition{background:linear-gradient(145deg,#172238,#101827);border:1px solid #ffffff16;border-radius:14px;box-shadow:0 10px 28px #0003;transition:transform .2s,border-color .2s}
+.card:hover,.competition:hover{transform:translateY(-2px);border-color:#e8bd4566}
+.card{padding:21px}
+.card h3,.competition-title{color:var(--gold)}
+.card p{color:#c0cada;font-size:14px}
+.competition-title{background:#ffffff08;padding:15px;border-bottom:1px solid #ffffff12}
+.match{border-top:1px solid #ffffff10;padding:17px}
+.match-top,.status{color:var(--muted)}
+.team{font-size:14px}
+.filters button{background:#172238;border:1px solid #ffffff22;border-radius:9px;padding:11px 16px}
+.filters button.active{background:var(--gold2);border-color:var(--gold2);box-shadow:0 5px 16px #d6a92833}
+#gp-bingo{background:linear-gradient(145deg,#172238,#0e1625);border:1px solid #e8bd4577;border-radius:20px;padding:clamp(15px,3vw,28px);box-shadow:0 18px 45px #0005}
+#gp-bingo h2{font-size:clamp(24px,4vw,32px)}
+.bingo-status,.bingo-wallet,.bingo-current{background:#0b1322;border-color:#e8bd4566;border-radius:12px}
+.bingo-head{background:linear-gradient(145deg,#f2d36e,#c99a22);box-shadow:inset 0 1px #fff8}
+.bingo-cell{background:#1b2940;border:1px solid #ffffff20;transition:background .15s,transform .15s}
+.bingo-cell.drawn{border-color:var(--gold);background:#26354c}
+.bingo-cell.marked{background:linear-gradient(145deg,#f2d36e,#c99a22);color:#101522;transform:scale(.97)}
+.bingo-btn{border-radius:9px;box-shadow:0 5px 15px #0003;transition:transform .2s,box-shadow .2s}
+.bingo-btn.secondary{background:#172238;border:1px solid #d6a928;color:#f4d77d}
+.purchased-card{background:#101a2b;border:1px solid #ffffff20;border-radius:10px;padding:14px}
+.login-box{background:linear-gradient(145deg,#172238,#0d1523);border:1px solid #e8bd4577;box-shadow:0 20px 70px #000b;border-radius:16px}
+.login-box input{background:#0a1220;border-color:#ffffff2a}
+.info-line{background:#0c1525;border-color:#ffffff20;border-radius:10px}
+.transaction{border-color:#ffffff18}
+footer{border-color:#ffffff16;color:#8793a7}
+@media(max-width:600px){
+ header{position:relative;padding:12px 9px}
+ .menu{position:relative;top:auto;justify-content:flex-start}
+ .container{padding:17px 12px}
+ .hero{border-radius:15px}
+ .section-title{font-size:20px}
+}
+
 </style>
 </head>
 <body>
