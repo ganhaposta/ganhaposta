@@ -9,156 +9,69 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
- background:#090909;
- color:#fff;
- font-family:Arial,sans-serif;
-}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
 header{
- background:#111;
- padding:20px 15px;
- border-bottom:2px solid #d6a928;
- display:flex;
- justify-content:space-between;
- align-items:center;
+ background:#111;padding:18px 15px;border-bottom:2px solid #d6a928;
+ display:flex;justify-content:space-between;align-items:center;gap:10px
 }
-.logo{
- color:#e8bd45;
- font-size:25px;
- font-weight:900;
-}
+.logo{color:#e8bd45;font-size:25px;font-weight:900}
 .logo span{color:white}
-.menu{
- background:#181818;
- padding:13px;
- display:flex;
- gap:18px;
- overflow-x:auto;
- border-bottom:1px solid #333;
+.header-right{display:flex;align-items:center;gap:12px}
+.login-btn,.action{
+ background:#d5aa35;color:#111;padding:11px 16px;
+ border:0;border-radius:7px;font-weight:bold;
+ cursor:pointer;text-decoration:none
 }
-.menu a{
- color:#ddd;
- text-decoration:none;
- white-space:nowrap;
- font-size:13px;
-}
+.menu{background:#181818;padding:13px;display:flex;gap:18px;overflow-x:auto;border-bottom:1px solid #333}
+.menu a{color:#ddd;text-decoration:none;white-space:nowrap;font-size:13px}
 .menu a:hover{color:#e8bd45}
-.container{
- max-width:1000px;
- margin:auto;
- padding:18px 13px;
-}
-.hero{
- background:linear-gradient(135deg,#29200c,#111 65%);
- border:1px solid #8e7025;
- border-radius:12px;
- padding:25px 18px;
- margin-bottom:22px;
-}
-.hero h1{
- color:#edc34e;
- font-size:27px;
- margin-bottom:10px;
-}
+.container{max-width:1000px;margin:auto;padding:18px 13px}
+.hero{background:linear-gradient(135deg,#29200c,#111 65%);border:1px solid #8e7025;border-radius:12px;padding:25px 18px;margin-bottom:22px}
+.hero h1{color:#edc34e;font-size:27px;margin-bottom:10px}
 .hero p{color:#ddd;line-height:1.5}
-.section-title{
- color:#e8bd45;
- font-size:19px;
- margin:22px 0 13px;
-}
-.filters{
- display:flex;
- gap:9px;
- overflow-x:auto;
- margin-bottom:15px;
-}
-.filters button{
- background:#202020;
- color:#fff;
- border:1px solid #444;
- padding:10px 14px;
- border-radius:7px;
- white-space:nowrap;
-}
-.filters button.active{
- background:#d4a72c;
- color:#111;
- font-weight:bold;
-}
-.competition{
- background:#171717;
- border:1px solid #333;
- border-radius:10px;
- margin-bottom:13px;
- overflow:hidden;
-}
-.competition-title{
- background:#222;
- padding:12px;
- color:#e8bd45;
- font-weight:bold;
-}
-.match{
- padding:15px 12px;
- border-top:1px solid #333;
-}
-.match-top{
- display:flex;
- justify-content:space-between;
- color:#999;
- font-size:11px;
- margin-bottom:12px;
-}
-.teams{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
-}
-.team{
- font-size:13px;
- font-weight:bold;
- width:38%;
-}
+.section-title{color:#e8bd45;font-size:19px;margin:22px 0 13px}
+.filters{display:flex;gap:9px;overflow-x:auto;margin-bottom:15px}
+.filters button{background:#202020;color:white;border:1px solid #444;padding:10px 14px;border-radius:7px;white-space:nowrap;cursor:pointer}
+.filters button.active{background:#d4a72c;color:#111;font-weight:bold}
+.competition,.card{background:#171717;border:1px solid #333;border-radius:10px;margin-bottom:13px;overflow:hidden}
+.competition-title{background:#222;padding:12px;color:#e8bd45;font-weight:bold}
+.match{padding:15px 12px;border-top:1px solid #333}
+.match-top{display:flex;justify-content:space-between;color:#999;font-size:11px;margin-bottom:12px}
+.teams{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.team{font-size:13px;font-weight:bold;width:38%}
 .team:last-child{text-align:right}
-.vs{
- color:#e8bd45;
- font-size:12px;
-}
-.status{
- color:#aaa;
- font-size:11px;
- margin-top:12px;
-}
-.card{
- background:#171717;
- border:1px solid #333;
- border-radius:10px;
- padding:17px;
- margin-bottom:13px;
-}
+.vs{color:#e8bd45;font-size:12px}
+.status{color:#aaa;font-size:11px;margin-top:12px}
+.card{padding:17px}
 .card h3{color:#e8bd45;margin-bottom:9px}
 .card p{color:#bbb;font-size:13px;line-height:1.5}
-.action{
- display:inline-block;
- background:#d5aa35;
- color:#111;
- padding:12px 18px;
- border:0;
- border-radius:7px;
- font-weight:bold;
- margin-top:15px;
- text-decoration:none;
+.action{display:inline-block;margin-top:15px}
+footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;margin-top:30px;font-size:12px}
+.hidden{display:none!important}
+
+/* LOGIN */
+.modal{
+ display:none;position:fixed;inset:0;background:#000d;
+ z-index:1000;justify-content:center;align-items:center;padding:15px
 }
-footer{
- text-align:center;
- color:#777;
- padding:25px 12px;
- border-top:1px solid #333;
- margin-top:30px;
- font-size:12px;
+.modal.open{display:flex}
+.login-box{
+ background:#171717;border:1px solid #d6a928;border-radius:13px;
+ padding:25px;width:100%;max-width:390px;position:relative
 }
-.hidden{display:none}
+.login-box h2{color:#e8bd45;text-align:center;margin-bottom:20px}
+.login-box input{
+ width:100%;padding:13px;margin-bottom:12px;
+ background:#090909;color:white;border:1px solid #555;
+ border-radius:7px;font-size:15px
+}
+.login-box button{width:100%;padding:13px;border:0;border-radius:7px;background:#d5aa35;color:#111;font-weight:bold;cursor:pointer;margin-bottom:10px}
+.login-box .secondary{background:#292929;color:white;border:1px solid #555}
+.login-box p{text-align:center;color:#bbb;font-size:13px;margin-top:10px}
+.login-box a{color:#e8bd45;cursor:pointer}
+.close-modal{position:absolute;right:14px;top:10px;color:white;background:none!important;width:auto!important;padding:5px!important;font-size:22px}
+#auth-message{font-size:13px;color:#e8bd45;line-height:1.5}
+#user-info{color:#e8bd45;font-size:12px}
 </style>
 </head>
 
@@ -166,7 +79,11 @@ footer{
 
 <header>
  <div class="logo">GANHA<span>POSTA</span></div>
- <div style="color:#e8bd45;font-size:12px">⚽ ESPORTES</div>
+ <div class="header-right">
+  <span id="user-info" class="hidden"></span>
+  <button id="login-button" class="login-btn">ENTRAR</button>
+  <button id="logout-button" class="login-btn hidden">SAIR</button>
+ </div>
 </header>
 
 <nav class="menu">
@@ -187,7 +104,6 @@ footer{
 
 <section id="jogos">
  <h2 class="section-title">⚽ JOGOS</h2>
-
  <div class="filters">
   <button class="active" onclick="filtrar('todos',this)">Todos</button>
   <button onclick="filtrar('brasileirao',this)">Brasileirão</button>
@@ -200,52 +116,36 @@ footer{
   <div class="competition jogo" data-liga="brasileirao">
    <div class="competition-title">🇧🇷 Campeonato Brasileiro</div>
    <div class="match">
-    <div class="match-top"><span>Brasileirão Série A</span><span>Jogos reais em integração</span></div>
-    <div class="teams">
-     <div class="team">Aguardando partidas</div>
-     <div class="vs">VS</div>
-     <div class="team">Aguardando partidas</div>
-    </div>
-    <div class="status">Os jogos serão carregados pela conexão com a API.</div>
+    <div class="match-top"><span>Brasileirão Série A</span><span>Integração de jogos</span></div>
+    <div class="teams"><div class="team">Aguardando partidas</div><div class="vs">VS</div><div class="team">Aguardando partidas</div></div>
+    <div class="status">Partidas serão carregadas pela API.</div>
    </div>
   </div>
 
   <div class="competition jogo" data-liga="premier">
    <div class="competition-title">🏴 Premier League</div>
    <div class="match">
-    <div class="match-top"><span>Inglaterra</span><span>Jogos reais em integração</span></div>
-    <div class="teams">
-     <div class="team">Aguardando partidas</div>
-     <div class="vs">VS</div>
-     <div class="team">Aguardando partidas</div>
-    </div>
-    <div class="status">Os jogos serão carregados pela conexão com a API.</div>
+    <div class="match-top"><span>Inglaterra</span><span>Integração de jogos</span></div>
+    <div class="teams"><div class="team">Aguardando partidas</div><div class="vs">VS</div><div class="team">Aguardando partidas</div></div>
+    <div class="status">Partidas serão carregadas pela API.</div>
    </div>
   </div>
 
   <div class="competition jogo" data-liga="espanhol">
    <div class="competition-title">🇪🇸 La Liga</div>
    <div class="match">
-    <div class="match-top"><span>Espanha</span><span>Jogos reais em integração</span></div>
-    <div class="teams">
-     <div class="team">Aguardando partidas</div>
-     <div class="vs">VS</div>
-     <div class="team">Aguardando partidas</div>
-    </div>
-    <div class="status">Os jogos serão carregados pela conexão com a API.</div>
+    <div class="match-top"><span>Espanha</span><span>Integração de jogos</span></div>
+    <div class="teams"><div class="team">Aguardando partidas</div><div class="vs">VS</div><div class="team">Aguardando partidas</div></div>
+    <div class="status">Partidas serão carregadas pela API.</div>
    </div>
   </div>
 
   <div class="competition jogo" data-liga="champions">
    <div class="competition-title">🏆 UEFA Champions League</div>
    <div class="match">
-    <div class="match-top"><span>Europa</span><span>Jogos reais em integração</span></div>
-    <div class="teams">
-     <div class="team">Aguardando partidas</div>
-     <div class="vs">VS</div>
-     <div class="team">Aguardando partidas</div>
-    </div>
-    <div class="status">Os jogos serão carregados pela conexão com a API.</div>
+    <div class="match-top"><span>Europa</span><span>Integração de jogos</span></div>
+    <div class="teams"><div class="team">Aguardando partidas</div><div class="vs">VS</div><div class="team">Aguardando partidas</div></div>
+    <div class="status">Partidas serão carregadas pela API.</div>
    </div>
   </div>
  </div>
@@ -253,60 +153,166 @@ footer{
 
 <section id="campeonatos">
  <h2 class="section-title">🏆 CAMPEONATOS</h2>
- <div class="card">
-  <h3>🇧🇷 Brasileirão</h3>
-  <p>Acompanhe a principal competição do futebol brasileiro.</p>
- </div>
- <div class="card">
-  <h3>🏴 Premier League</h3>
-  <p>O campeonato inglês em destaque.</p>
- </div>
- <div class="card">
-  <h3>🇪🇸 La Liga</h3>
-  <p>Confira a competição espanhola.</p>
- </div>
- <div class="card">
-  <h3>🏆 Champions League</h3>
-  <p>A maior competição de clubes da Europa.</p>
- </div>
+ <div class="card"><h3>🇧🇷 Brasileirão</h3><p>Acompanhe a principal competição brasileira.</p></div>
+ <div class="card"><h3>🏴 Premier League</h3><p>O campeonato inglês em destaque.</p></div>
+ <div class="card"><h3>🇪🇸 La Liga</h3><p>Confira a competição espanhola.</p></div>
+ <div class="card"><h3>🏆 Champions League</h3><p>A maior competição de clubes da Europa.</p></div>
 </section>
 
 <section id="palpites">
  <h2 class="section-title">🎯 ÁREA DE PALPITES</h2>
- <div class="card">
-  <h3>Seus palpites começam aqui!</h3>
-  <p>Esta área será preparada para receber palpites, análises e ferramentas da plataforma.</p>
- </div>
+ <div class="card"><h3>Seus palpites começam aqui!</h3><p>Área preparada para receber palpites e análises.</p></div>
 </section>
 
 <section id="sobre">
  <h2 class="section-title">SOBRE O GANHAPOSTA</h2>
- <div class="card">
-  <h3>Uma nova experiência esportiva</h3>
-  <p>Uma plataforma para acompanhar futebol, estatísticas e palpites esportivos.</p>
- </div>
+ <div class="card"><h3>Uma nova experiência esportiva</h3><p>Uma plataforma para acompanhar futebol, estatísticas e palpites esportivos.</p></div>
 </section>
 
 </main>
 
-<footer>
- GANHAPOSTA © 2026<br>
- Todos os direitos reservados.
-</footer>
+<footer>GANHAPOSTA © 2026<br>Todos os direitos reservados.</footer>
+
+<!-- MODAL DE LOGIN -->
+<div class="modal" id="auth-modal">
+ <div class="login-box">
+  <button class="close-modal" id="close-modal">×</button>
+  <h2 id="form-title">ENTRAR NO GANHAPOSTA</h2>
+
+  <form id="auth-form">
+   <input type="email" id="email" placeholder="Seu e-mail" required>
+   <input type="password" id="password" placeholder="Sua senha" required minlength="6">
+   <button type="submit" id="submit-button">ENTRAR</button>
+  </form>
+
+  <button class="secondary" id="signup-button">CRIAR CONTA</button>
+  <p><a id="forgot-password">Esqueci minha senha</a></p>
+  <p id="auth-message"></p>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
+
+// COLE AQUI SUA CHAVE PUBLICÁVEL sb_publishable_
+const SUPABASE_KEY = "COLE_SUA_CHAVE_PUBLICA_AQUI";
+
+const supabaseClient = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
 function filtrar(liga,botao){
  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
  botao.classList.add('active');
 
  document.querySelectorAll('.jogo').forEach(jogo=>{
-  if(liga==='todos'||jogo.dataset.liga===liga){
-   jogo.classList.remove('hidden');
-  }else{
-   jogo.classList.add('hidden');
-  }
+  jogo.classList.toggle('hidden',liga!=='todos' && jogo.dataset.liga!==liga);
  });
 }
+
+const modal=document.getElementById("auth-modal");
+const message=document.getElementById("auth-message");
+const form=document.getElementById("auth-form");
+const title=document.getElementById("form-title");
+const submit=document.getElementById("submit-button");
+const signup=document.getElementById("signup-button");
+
+let mode="login";
+
+function openModal(){
+ modal.classList.add("open");
+ message.textContent="";
+}
+
+function closeModal(){
+ modal.classList.remove("open");
+}
+
+document.getElementById("login-button").onclick=openModal;
+document.getElementById("close-modal").onclick=closeModal;
+
+function setMode(newMode){
+ mode=newMode;
+ message.textContent="";
+ title.textContent=mode==="signup"?"CRIAR CONTA":"ENTRAR NO GANHAPOSTA";
+ submit.textContent=mode==="signup"?"CADASTRAR":"ENTRAR";
+ document.getElementById("password").classList.remove("hidden");
+ signup.textContent=mode==="signup"?"VOLTAR AO LOGIN":"CRIAR CONTA";
+ document.getElementById("forgot-password").style.display=mode==="signup"?"none":"inline";
+}
+
+signup.onclick=()=>{
+ setMode(mode==="signup"?"login":"signup");
+};
+
+form.addEventListener("submit",async(e)=>{
+ e.preventDefault();
+ message.textContent="Aguarde...";
+ submit.disabled=true;
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ try{
+  if(mode==="signup"){
+   const {data,error}=await supabaseClient.auth.signUp({email,password});
+   if(error) throw error;
+   message.textContent=data.session
+    ?"Conta criada! Você já pode entrar."
+    :"Cadastro enviado! Confira seu e-mail para confirmar a conta.";
+  }else{
+   const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   message.textContent="Login realizado!";
+   closeModal();
+  }
+ }catch(error){
+  message.textContent=error.message;
+ }finally{
+  submit.disabled=false;
+ }
+});
+
+document.getElementById("forgot-password").onclick=async()=>{
+ const email=document.getElementById("email").value.trim();
+ if(!email){
+  message.textContent="Digite seu e-mail primeiro.";
+  return;
+ }
+
+ message.textContent="Enviando...";
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+  redirectTo:window.location.origin+window.location.pathname
+ });
+ message.textContent=error?error.message:"Confira seu e-mail para redefinir sua senha.";
+};
+
+async function updateUser(){
+ const {data}=await supabaseClient.auth.getSession();
+ const user=data.session?.user;
+
+ document.getElementById("login-button").classList.toggle("hidden",!!user);
+ document.getElementById("logout-button").classList.toggle("hidden",!user);
+ document.getElementById("user-info").classList.toggle("hidden",!user);
+
+ if(user){
+  document.getElementById("user-info").textContent=user.email;
+ }
+}
+
+supabaseClient.auth.onAuthStateChange(()=>{
+ updateUser();
+});
+
+document.getElementById("logout-button").onclick=async()=>{
+ await supabaseClient.auth.signOut();
+ updateUser();
+};
+
+updateUser();
 </script>
 
 </body>
