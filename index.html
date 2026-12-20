@@ -798,6 +798,192 @@ async function loadPurchasedCards(){
  if(window.loadPurchasedCards)await window.loadPurchasedCards();
 }
 
+/* ===== INDICAÇÃO GANHAPOSTA ===== */
+(function(){
+ const STORAGE_KEY="gp_referral_pending";
+ const params=new URLSearchParams(window.location.search);
+ const incomingCode=(params.get("ref")||"").trim().toUpperCase();
+
+ if(incomingCode && /^[A-Z0-9]{8}$/.test(incomingCode)){
+  localStorage.setItem(STORAGE_KEY,incomingCode);
+ }
+
+ // Adiciona o acesso ao menu
+ const menu=document.querySelector(".menu");
+ if(menu && !document.getElementById("gp-referral-link")){
+  const link=document.createElement("a");
+  link.id="gp-referral-link";
+  link.href="#gp-referral";
+  link.textContent="🎁 Indique e Ganhe";
+  menu.appendChild(link);
+ }
+
+ // Cria a área de indicação
+ const about=document.getElementById("sobre");
+ if(about && !document.getElementById("gp-referral")){
+  about.insertAdjacentHTML("afterend",`
+   <section id="gp-referral" class="card" style="margin-top:25px;border:1px solid #d6a928;padding:22px">
+    <h2 style="color:#e8bd45;margin-bottom:10px">🎁 INDIQUE E GANHE</h2>
+    <p style="margin-bottom:15px;color:#c0cada">
+     Convide amigos para conhecer o GANHAPOSTA e receba moedas virtuais demonstrativas.
+    </p>
+    <div class="info-line">
+     <strong>Seu código de indicação</strong>
+     <span id="gp-my-referral-code">Carregando...</span>
+    </div>
+    <div class="info-line">
+     <strong>Seu link de convite</strong>
+     <span id="gp-my-referral-url" style="overflow-wrap:anywhere">Carregando...</span>
+    </div>
+    <div class="info-line">
+     <strong>Indicações válidas</strong>
+     <span id="gp-referral-count">0</span>
+    </div>
+    <div class="info-line">
+     <strong>Recompensa</strong>
+     <span>100 GP virtuais por indicação válida. Limite de 10 indicações.</span>
+    </div>
+    <div class="bingo-buttons">
+     <button class="bingo-btn" id="gp-copy-referral">COPIAR MEU LINK</button>
+     <button class="bingo-btn secondary" id="gp-share-referral">COMPARTILHAR WHATSAPP</button>
+    </div>
+    <p id="gp-referral-message" style="color:#e8bd45;text-align:center;font-size:13px">
+     Entre na sua conta para consultar seu código.
+    </p>
+    <p class="bingo-help">As recompensas são exclusivamente moedas virtuais de demonstração, sem valor financeiro, saque ou conversão em dinheiro.</p>
+   </section>
+  `);
+ }
+
+ let referralUrl="";
+
+ async function loadReferralData(){
+  if(!currentUser)return;
+
+  const messageBox=document.getElementById("gp-referral-message");
+  messageBox.textContent="Carregando seus dados de indicação...";
+
+  const {data:codeData,error:codeError}=await supabaseClient
+   .from("gp_referral_codes")
+   .select("code")
+   .eq("user_id",currentUser.id)
+   .maybeSingle();
+
+  if(codeError){
+   messageBox.textContent="Não foi possível carregar seu código.";
+   console.error(codeError);
+   return;
+  }
+
+  if(!codeData){
+   messageBox.textContent="Código ainda não disponível. Tente novamente mais tarde.";
+   return;
+  }
+
+  const code=codeData.code;
+  const url=new URL(window.location.href);
+  url.searchParams.set("ref",code);
+  referralUrl=url.toString();
+
+  document.getElementById("gp-my-referral-code").textContent=code;
+  document.getElementById("gp-my-referral-url").textContent=referralUrl;
+
+  const {count,error:countError}=await supabaseClient
+   .from("gp_referrals")
+   .select("*",{count:"exact",head:true})
+   .eq("referrer_user_id",currentUser.id);
+
+  if(countError){
+   console.error(countError);
+   document.getElementById("gp-referral-count").textContent="Indisponível";
+  }else{
+   document.getElementById("gp-referral-count").textContent=String(count||0)+" de 10";
+  }
+
+  messageBox.textContent="Seu link está pronto para compartilhar!";
+ }
+
+ async function registerPendingReferral(user){
+  const code=localStorage.getItem(STORAGE_KEY);
+  if(!user || !code || window.gpReferralProcessing)return;
+
+  window.gpReferralProcessing=true;
+
+  try{
+   const {data,error}=await supabaseClient.rpc("gp_register_referral",{
+    p_code:code
+   });
+
+   if(error)throw error;
+
+   if(data && data.success===true){
+    localStorage.removeItem(STORAGE_KEY);
+    console.log("Indicação registrada com sucesso.");
+    await loadReferralData();
+   }else{
+    console.log("Indicação não registrada:",data);
+   }
+  }catch(error){
+   console.error("Erro ao registrar indicação:",error);
+  }finally{
+   window.gpReferralProcessing=false;
+  }
+ }
+
+ document.getElementById("gp-copy-referral").addEventListener("click",async()=>{
+  if(!referralUrl){
+   alert("Entre na sua conta para carregar seu link.");
+   return;
+  }
+
+  try{
+   await navigator.clipboard.writeText(referralUrl);
+   document.getElementById("gp-referral-message").textContent="Link copiado com sucesso!";
+  }catch(error){
+   const area=document.createElement("textarea");
+   area.value=referralUrl;
+   document.body.appendChild(area);
+   area.select();
+   const copied=document.execCommand("copy");
+   area.remove();
+   document.getElementById("gp-referral-message").textContent=
+    copied?"Link copiado com sucesso!":"Não foi possível copiar. Selecione o link manualmente.";
+  }
+ });
+
+ document.getElementById("gp-share-referral").addEventListener("click",()=>{
+  if(!referralUrl){
+   alert("Entre na sua conta para carregar seu link.");
+   return;
+  }
+
+  const text="Venha conhecer o GANHAPOSTA! Acesse pelo meu link: "+referralUrl;
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+ });
+
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(session?.user){
+   setTimeout(()=>{
+    registerPendingReferral(session.user);
+    loadReferralData();
+   },0);
+  }else{
+   document.getElementById("gp-my-referral-code").textContent="Entre na sua conta";
+   document.getElementById("gp-my-referral-url").textContent="Entre na sua conta";
+   document.getElementById("gp-referral-count").textContent="0";
+   document.getElementById("gp-referral-message").textContent="Entre na sua conta para consultar seu código.";
+  }
+ });
+
+ if(currentUser){
+  loadReferralData();
+  registerPendingReferral(currentUser);
+ }
+})();
+</script>
+</body>
+</html>
+
 </script>
 </body>
 </html>
