@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,80 +8,81 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GANHAPOSTA">
 <link rel="manifest" href="manifest.webmanifest">
-<title>GANHAPOSTA | Plataforma de Entretenimento</title>
+<title>GANHAPOSTA | Plataforma Premium</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
 :root{
---bg:#0b1220;
---sidebar:#101a2b;
---panel:#142137;
---panel2:#192942;
---border:#263b56;
---blue:#3184e8;
---blue2:#54a4ff;
+--bg:#080f1c;
+--sidebar:#0e192a;
+--panel:#111f33;
+--panel2:#192c45;
+--border:#263e5d;
+--blue:#2679df;
+--blue2:#55a9ff;
 --green:#20c997;
 --red:#f06470;
 --text:#f3f7fc;
---muted:#9aabc1;
+--muted:#94a9c3;
 }
 body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
-button{border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer;transition:.2s}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:pointer;transition:.2s}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:active{transform:scale(.98)}
 .hidden{display:none!important}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
 .status{font-size:13px;margin-top:9px;color:var(--muted)}
 .error{color:#ff818b}
 .success{color:#52dfad}
 label{font-size:13px;color:#bdcbe0}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid var(--border);background:#0d1727;color:white;margin:7px 0 14px;outline:none}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid var(--border);background:#0a1525;color:white;margin:7px 0 14px;outline:none}
 input:focus{border-color:var(--blue2)}
-h2{font-size:20px;margin-bottom:12px}
+h2{font-size:21px;margin-bottom:12px}
 h3{font-size:16px;margin-bottom:10px}
 p{line-height:1.5}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:17px;margin-bottom:15px;box-shadow:0 5px 18px #00000015}
-.blue-btn{background:linear-gradient(135deg,#4b9eff,#2469ca);color:white}
-.dark-btn{background:#22334b;color:white;border:1px solid #344c6b}
-.green-btn{background:#087d60;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.panel{background:linear-gradient(145deg,#14243a,#101d30);border:1px solid var(--border);border-radius:17px;padding:19px;margin-bottom:16px;box-shadow:0 8px 28px #00000022}
+.blue-btn{background:linear-gradient(135deg,#55a8ff,#2465c4);color:white;box-shadow:0 4px 15px #2679df30}
+.dark-btn{background:#1b304b;color:white;border:1px solid #345273}
+.green-btn{background:linear-gradient(135deg,#20c997,#087d60);color:#041a15}
 .red-btn{background:#8f303d;color:white}
-.small-btn{padding:8px 11px;font-size:12px}
-.pill{display:inline-block;border:1px solid #36506e;border-radius:30px;padding:5px 10px;font-size:11px;color:#c1d7f1;background:#1a2c44}
+.small-btn{padding:9px 12px;font-size:12px}
+.pill{display:inline-block;border:1px solid #365a80;border-radius:30px;padding:6px 11px;font-size:11px;color:#b9dcff;background:#172d48}
 .balance{font-size:19px;font-weight:bold;color:#58dda9}
-header{height:68px;background:#101a2b;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:30}
-.logo{font-size:24px;font-weight:900;letter-spacing:1px;color:#58a5ff}
+header{height:70px;background:#0e192a;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:30;box-shadow:0 5px 20px #0003}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:#55a9ff}
 .logo span{color:white}
 .header-right{display:flex;align-items:center;gap:10px}
 .header-right button{font-size:12px}
 .header-right .balance{font-size:14px}
-.layout{display:flex;min-height:calc(100vh - 68px)}
-.sidebar{width:235px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--border);padding:22px 14px;position:fixed;top:68px;bottom:0;left:0;overflow-y:auto;z-index:15}
-.side-label{color:#7187a3;font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:15px 12px 8px}
-.nav-item{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:10px;color:#aebed2;text-decoration:none;font-size:14px;font-weight:bold;margin:3px 0;cursor:pointer;border:1px solid transparent}
-.nav-item:hover,.nav-item.active{background:#1c3554;color:#65adff;border-color:#294a70}
-.nav-icon{width:22px;text-align:center;font-size:17px}
-.main-area{margin-left:235px;width:calc(100% - 235px);min-width:0}
-main{max-width:1250px;margin:auto;padding:25px}
-section{margin-bottom:25px;scroll-margin-top:90px}
-.welcome{background:linear-gradient(115deg,#163b67,#152c4b 60%,#123d4b);border:1px solid #285783;border-radius:17px;padding:25px;margin-bottom:20px;position:relative;overflow:hidden}
-.welcome:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#3f9bff18;right:-60px;top:-100px}
-.welcome h1{font-size:26px;margin-bottom:8px}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+.sidebar{width:245px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--border);padding:22px 15px;position:fixed;top:70px;bottom:0;left:0;overflow-y:auto;z-index:15}
+.side-label{color:#7187a3;font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:17px 12px 9px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:11px;color:#aebed2;text-decoration:none;font-size:14px;font-weight:bold;margin:4px 0;cursor:pointer;border:1px solid transparent;transition:.2s}
+.nav-item:hover,.nav-item.active{background:linear-gradient(110deg,#1c3a5d,#18304c);color:#70b7ff;border-color:#31577e}
+.nav-icon{width:22px;text-align:center;font-size:18px}
+.main-area{margin-left:245px;width:calc(100% - 245px);min-width:0}
+main{max-width:1300px;margin:auto;padding:27px}
+section{margin-bottom:26px;scroll-margin-top:90px}
+.welcome{background:linear-gradient(115deg,#153b68,#142b4b 60%,#10434b);border:1px solid #285783;border-radius:20px;padding:29px;margin-bottom:21px;position:relative;overflow:hidden;box-shadow:0 10px 35px #0003}
+.welcome:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#3f9bff18;right:-60px;top:-100px}
+.welcome h1{font-size:29px;margin-bottom:9px}
 .welcome p{color:#b9cee5;font-size:14px}
-.welcome-tag{display:inline-block;color:#80c1ff;font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:12px}
-.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:23px}
-.summary-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0}
-.summary-icon{font-size:22px;margin-bottom:12px}
-.summary-value{font-size:21px;font-weight:bold;margin:7px 0}
+.welcome-tag{display:inline-block;color:#80c1ff;font-size:11px;font-weight:bold;letter-spacing:1.5px;margin-bottom:13px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:25px}
+.summary-card{background:linear-gradient(145deg,#172a44,#111e31);border:1px solid var(--border);border-radius:16px;padding:18px;min-width:0;transition:.2s}
+.summary-card:hover{transform:translateY(-3px);border-color:#4779a9}
+.summary-icon{font-size:24px;margin-bottom:13px}
+.summary-value{font-size:22px;font-weight:bold;margin:8px 0}
 .summary-label{font-size:12px;color:var(--muted)}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
 .section-heading h2{margin:0}
 .tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}
 .tab{white-space:nowrap;background:#1b2b42;color:#c2d0e2;border:1px solid #344a67}
 .tab.active{background:var(--blue);color:white;border-color:var(--blue)}
-.match{background:#192942;border:1px solid #2d4563;border-radius:11px;padding:13px;margin-bottom:10px}
+.match{background:#192942;border:1px solid #2d4563;border-radius:12px;padding:14px;margin-bottom:11px}
 .match-main{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .team{font-weight:bold;flex:1;font-size:14px}
 .score{font-size:20px;font-weight:bold;color:#75b7ff;white-space:nowrap}
@@ -95,11 +95,9 @@ section{margin-bottom:25px;scroll-margin-top:90px}
 .pitch:after{content:"";position:absolute;width:23%;height:35%;border:1px solid #ffffffaa;left:38.5%;top:32.5%}
 .center-circle{position:absolute;width:22%;aspect-ratio:1;border:1px solid #ffffffaa;border-radius:50%;left:39%;top:34%}
 .ball{position:absolute;width:10px;height:10px;background:#fff;border-radius:50%;left:50%;top:50%;box-shadow:0 0 8px #fff}
-.details{margin-top:10px}
-.details summary{cursor:pointer;color:var(--blue2);font-weight:bold}
-.notice{padding:11px;border:1px solid #365779;background:#152a43;border-radius:9px;color:#b9d6f5;font-size:12px;margin:10px 0 15px}
-.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.bingo-card{background:#102039;border:1px solid #355273;border-radius:11px;padding:9px}
+.notice{padding:12px;border:1px solid #365779;background:#152a43;border-radius:11px;color:#b9d6f5;font-size:12px;margin:11px 0 16px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.bingo-card{background:#102039;border:1px solid #355273;border-radius:12px;padding:10px}
 .bingo-card.selected{border:2px solid var(--blue2);box-shadow:0 0 12px #3184e833}
 .bingo-card h4{text-align:center;color:#79baff;font-size:13px;margin-bottom:8px}
 .bingo-table{width:100%;border-collapse:separate;border-spacing:3px;text-align:center}
@@ -113,9 +111,26 @@ section{margin-bottom:25px;scroll-margin-top:90px}
 #drawCurrent{font-size:42px;color:#71b8ff;font-weight:900;text-align:center;padding:12px}
 .auth-box{max-width:440px;margin:25px auto}
 .auth-box button{margin-top:5px}
-footer{text-align:center;padding:25px 12px;color:#71839b;font-size:12px;border-top:1px solid var(--border)}
+footer{text-align:center;padding:27px 12px;color:#71839b;font-size:12px;border-top:1px solid var(--border)}
 .mobile-nav{display:none}
 #bingoRoomPanel{scroll-margin-top:90px}
+
+/* CASSINO */
+#cassinoDemo{padding:20px;background:linear-gradient(145deg,#111f33,#0d192a);border:1px solid #29496b;border-radius:18px;margin:20px 0;color:#fff}
+#cassinoDemo h2{color:#68b2ff}
+.slot-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:17px 0}
+.slot-game{background:#192d49;border:1px solid #34577c;border-radius:13px;padding:15px;text-align:center;transition:.2s}
+.slot-game:hover{border-color:#58a5ff;transform:translateY(-3px)}
+.slot-game button{width:100%;margin-top:11px;background:#286fc1;color:white}
+.slot-game .emoji{font-size:40px;margin:10px}
+.slot-machine{background:#071321;border:2px solid #3978b5;border-radius:15px;padding:20px;text-align:center;margin-top:16px}
+.slot-reels{display:flex;justify-content:center;gap:10px;margin:19px 0}
+.slot-reel{background:#fff;color:#17243a;border-radius:11px;width:75px;height:75px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.slot-action{background:linear-gradient(135deg,#20c997,#087d60);color:white;width:100%;font-size:17px;padding:15px}
+.slot-message{min-height:28px;color:#68e0b2;margin:12px 0}
+.slot-balance{font-size:24px;font-weight:bold;color:#60e0ad}
+.slot-game.active{border-color:#55a9ff;box-shadow:0 0 15px #3184e833}
+
 @media(max-width:900px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
 header{height:60px;padding:0 13px}
@@ -123,17 +138,17 @@ header{height:60px;padding:0 13px}
 .layout{min-height:calc(100vh - 60px)}
 .sidebar{display:none}
 .main-area{margin-left:0;width:100%}
-main{padding:13px 12px 95px}
-.welcome{padding:20px}
-.welcome h1{font-size:23px}
-.panel{padding:14px}
+main{padding:14px 12px 100px}
+.welcome{padding:21px}
+.welcome h1{font-size:24px}
+.panel{padding:15px}
 .header-right{gap:6px}
 .header-right button{padding:8px;font-size:10px}
 .header-right .balance{font-size:12px}
 .dashboard-grid{gap:9px}
 .summary-card{padding:12px}
 .summary-value{font-size:18px}
-.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:68px;background:#101a2b;border-top:1px solid var(--border);z-index:40;justify-content:space-around;padding:6px 3px env(safe-area-inset-bottom)}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;min-height:68px;background:#101a2b;border-top:1px solid var(--border);z-index:40;justify-content:space-around;padding:6px 3px env(safe-area-inset-bottom)}
 .mobile-nav a{flex:1;text-align:center;text-decoration:none;color:#8fa4bd;font-size:10px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .mobile-nav a span{font-size:19px}
 .mobile-nav a.active{color:#62adff}
@@ -142,6 +157,7 @@ main{padding:13px 12px 95px}
 .match .score{font-size:18px}
 .numbers{gap:3px}
 .number-ball{font-size:10px}
+.slot-reel{width:65px;height:65px;font-size:32px}
 }
 </style>
 </head>
@@ -163,6 +179,7 @@ main{padding:13px 12px 95px}
 <a class="nav-item active" href="#inicio" onclick="activateNav(this)"><span class="nav-icon">⌂</span>Início</a>
 <a class="nav-item" href="#futebol" onclick="activateNav(this)"><span class="nav-icon">⚽</span>Futebol</a>
 <a class="nav-item" href="#bingoSection" onclick="activateNav(this)"><span class="nav-icon">▦</span>Bingo</a>
+<a class="nav-item" href="#cassinoDemo" onclick="activateNav(this)"><span class="nav-icon">🎰</span>Cassino Demo</a>
 <div class="side-label">MINHA CONTA</div>
 <a class="nav-item" href="#carteira" onclick="activateNav(this)"><span class="nav-icon">◈</span>Carteira GP</a>
 <a class="nav-item" href="#perfil" onclick="activateNav(this)"><span class="nav-icon">♙</span>Meu perfil</a>
@@ -198,9 +215,9 @@ main{padding:13px 12px 95px}
 
 <section id="homeSection">
 <div id="inicio" class="welcome">
-<span class="welcome-tag">BEM-VINDO AO GANHAPOSTA</span>
-<h1>Sua diversão em um só lugar.</h1>
-<p>Acompanhe o futebol, participe do bingo e aproveite nossa plataforma.</p>
+<span class="welcome-tag">PLATAFORMA DE ENTRETENIMENTO</span>
+<h1>Bem-vindo ao GANHAPOSTA.</h1>
+<p>Futebol, bingo e entretenimento em uma experiência digital.</p>
 </div>
 
 <div class="dashboard-grid">
@@ -224,7 +241,7 @@ main{padding:13px 12px 95px}
 </div>
 <div id="matchesList"><p class="muted">Carregando partidas...</p></div>
 <p class="status" id="footballStatus"></p>
-<button class="dark-btn small-btn" onclick="loadMatches(true)">↻ ATUALIZAR PARTIDAS</button>
+<button class="dark-btn small-btn" onclick="loadMatches()">↻ ATUALIZAR PARTIDAS</button>
 </div>
 </section>
 
@@ -306,6 +323,61 @@ main{padding:13px 12px 95px}
 </div>
 </section>
 
+<!-- CASSINO DENTRO DA ÁREA PRINCIPAL -->
+<section id="cassinoDemo">
+<div style="text-align:center">
+<span class="pill">ENTRETENIMENTO DEMONSTRATIVO</span>
+<h2 style="margin-top:13px">🎰 CASSINO DEMO</h2>
+<p class="muted">Jogos originais demonstrativos do GANHAPOSTA.</p>
+<p class="muted">Créditos fictícios, sem dinheiro real.</p>
+</div>
+
+<div class="panel" style="text-align:center;margin-top:15px">
+<p class="muted">SEU SALDO DEMONSTRATIVO</p>
+<div class="slot-balance" id="slotBalance">10.000 créditos</div>
+<p class="muted">Saldo independente da carteira GP.</p>
+</div>
+
+<h3>Escolha seu jogo</h3>
+<div class="slot-games">
+<div class="slot-game active" id="game-fruits">
+<div class="emoji">🍒</div>
+<strong>Fortune Fruits</strong>
+<p class="muted">Frutas da sorte</p>
+<button onclick="selectDemoSlot('fruits')">JOGAR</button>
+</div>
+<div class="slot-game" id="game-treasure">
+<div class="emoji">💎</div>
+<strong>Golden Treasure</strong>
+<p class="muted">Tesouros dourados</p>
+<button onclick="selectDemoSlot('treasure')">JOGAR</button>
+</div>
+<div class="slot-game" id="game-lucky">
+<div class="emoji">7️⃣</div>
+<strong>Lucky 7</strong>
+<p class="muted">Slot clássico</p>
+<button onclick="selectDemoSlot('lucky')">JOGAR</button>
+</div>
+</div>
+
+<div class="slot-machine">
+<h3 id="slotTitle">Fortune Fruits</h3>
+<p class="muted">Cada rodada demonstrativa custa 100 créditos.</p>
+<div class="slot-reels">
+<div class="slot-reel" id="slotR1">🍒</div>
+<div class="slot-reel" id="slotR2">🍋</div>
+<div class="slot-reel" id="slotR3">🍇</div>
+</div>
+<button class="slot-action" id="slotSpin" onclick="spinDemoSlot()">GIRAR — 100 CRÉDITOS</button>
+<p class="slot-message" id="slotMessage">Escolha um jogo e boa diversão!</p>
+</div>
+
+<div style="text-align:center;margin-top:15px">
+<button class="dark-btn small-btn" onclick="resetDemoSlot()">REINICIAR CRÉDITOS DEMO</button>
+<p class="muted" style="margin-top:10px">Somente simulação. Não há depósitos, saques, prêmios ou conversão em dinheiro.</p>
+</div>
+</section>
+
 <section id="perfil">
 <div class="panel">
 <h2>♙ Minha conta</h2>
@@ -320,16 +392,16 @@ main{padding:13px 12px 95px}
 <section id="sobre">
 <div class="panel">
 <h2>Sobre o GANHAPOSTA</h2>
-<p class="muted">Acompanhe informações de futebol e participe de jogos demonstrativos de bingo com moedas virtuais GP.</p>
-<p class="muted" style="margin-top:10px">As moedas GP não possuem valor monetário e não podem ser convertidas em dinheiro.</p>
+<p class="muted">Acompanhe informações de futebol e participe de jogos demonstrativos de bingo e cassino com moedas e créditos virtuais.</p>
+<p class="muted" style="margin-top:10px">As moedas GP e os créditos demonstrativos não possuem valor monetário e não podem ser convertidos em dinheiro.</p>
 </div>
 </section>
 
 </main>
 
 <footer>
-GANHAPOSTA — Plataforma de Futebol e Bingo demonstrativo<br>
-Moedas GP sem valor monetário.
+GANHAPOSTA — Plataforma de Futebol e Entretenimento<br>
+Moedas GP e créditos demonstrativos sem valor monetário.
 </footer>
 </div>
 </div>
@@ -338,29 +410,29 @@ Moedas GP sem valor monetário.
 <a href="#inicio" class="active" onclick="activateNav(this)"><span>⌂</span>Início</a>
 <a href="#futebol" onclick="activateNav(this)"><span>⚽</span>Futebol</a>
 <a href="#bingoSection" onclick="activateNav(this)"><span>▦</span>Bingo</a>
-<a href="#carteira" onclick="activateNav(this)"><span>◈</span>Carteira</a>
+<a href="#cassinoDemo" onclick="activateNav(this)"><span>🎰</span>Cassino</a>
 <a href="#perfil" onclick="activateNav(this)"><span>♙</span>Perfil</a>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL="https://dollhcannmgyjvidkjen.supabase.co";
+const SUPABASE_KEY="sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser = null;
-let authMode = "login";
-let matchFilter = "live";
-let currentRoom = null;
-let currentRoundId = null;
-let selectedCards = [];
-let purchasedCardRows = [];
-let drawTimer = null;
-let syncTimer = null;
-let drawBusy = false;
-let lastDrawnNumbers = [];
-let currentDrawNumber = null;
+let currentUser=null;
+let authMode="login";
+let matchFilter="live";
+let currentRoom=null;
+let currentRoundId=null;
+let selectedCards=[];
+let purchasedCardRows=[];
+let drawTimer=null;
+let syncTimer=null;
+let drawBusy=false;
+let lastDrawnNumbers=[];
+let currentDrawNumber=null;
 
 function $(id){return document.getElementById(id)}
 
@@ -376,21 +448,13 @@ if(el){el.textContent=message;el.className="status "+type}
 
 function showAuth(){
 $("authSection").classList.remove("hidden");
-$("homeSection").classList.add("hidden");
-$("futebol").classList.add("hidden");
-$("bingoSection").classList.add("hidden");
-$("perfil").classList.add("hidden");
-$("sobre").classList.add("hidden");
+["homeSection","futebol","bingoSection","cassinoDemo","perfil","sobre","matchDetailSection"].forEach(id=>$(id).classList.add("hidden"));
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function hideAuth(){
 $("authSection").classList.add("hidden");
-$("homeSection").classList.remove("hidden");
-$("futebol").classList.remove("hidden");
-$("bingoSection").classList.remove("hidden");
-$("perfil").classList.remove("hidden");
-$("sobre").classList.remove("hidden");
+["homeSection","futebol","bingoSection","cassinoDemo","perfil","sobre"].forEach(id=>$(id).classList.remove("hidden"));
 }
 
 function toggleAuthMode(){
@@ -423,21 +487,16 @@ return;
 }
 
 const {data,error}=await supabaseClient.auth.signUp({
-email,
-password,
+email,password,
 options:{data:{full_name:name,cpf}}
 });
-
 if(error)throw error;
 
 if(data.user){
 try{
 await supabaseClient.functions.invoke("cadastrar-cpf",{body:{cpf,nome:name}});
-}catch(e){
-console.warn("Cadastro complementar:",e);
+}catch(e){console.warn("Cadastro complementar:",e)}
 }
-}
-
 showMessage("authMessage","Cadastro enviado. Confira seu e-mail se a confirmação estiver ativada.","success");
 
 }else{
@@ -446,7 +505,6 @@ if(error)throw error;
 showMessage("authMessage","Login realizado!","success");
 hideAuth();
 }
-
 }catch(e){
 showMessage("authMessage",e.message||"Não foi possível concluir.","error");
 }finally{
@@ -475,7 +533,6 @@ $("walletBalance").textContent=logged?"Carregando...":"Faça login";
 $("dashboardBalance").textContent=logged?"Carregando...":"Faça login";
 $("accountStatus").textContent=logged?"Conectado":"Visitante";
 $("profileStatus").textContent=logged?"Conta conectada":"Visitante";
-
 if(logged){
 loadWallet();
 loadBingoRooms();
@@ -485,12 +542,10 @@ loadBingoRooms();
 async function loadWallet(){
 if(!currentUser)return;
 const {data,error}=await supabaseClient.from("gp_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
-
 if(error){
 showMessage("walletStatus","Não foi possível consultar a carteira.","error");
 return;
 }
-
 const balance=data?.balance??0;
 $("walletBalance").textContent=balance+" GP";
 $("headerBalance").textContent=balance+" GP";
@@ -517,7 +572,6 @@ showAuth();
 showMessage("authMessage","Entre na sua conta para participar.");
 return;
 }
-
 try{
 showMessage("bingoStatus","Entrando na sala...");
 const room=await getRoomByType(type);
@@ -539,13 +593,11 @@ $("drawState").textContent="AGUARDANDO";
 $("drawCurrent").textContent="--";
 
 showMessage("bingoStatus",data.charged?"Entrada confirmada. Foram debitados "+data.amount+" GP.":"Você já participa desta rodada.","success");
-
 await loadWallet();
 await loadPurchasedCards();
 await syncDrawState();
 startSyncTimer();
 $("bingoRoomPanel").scrollIntoView({behavior:"smooth"});
-
 }catch(e){
 showMessage("bingoStatus",e.message||"Erro ao entrar na sala.","error");
 }
@@ -582,9 +634,7 @@ if(!currentUser||!currentRoundId){
 showMessage("bingoStatus","Entre em uma sala primeiro.","error");
 return;
 }
-
 $("buyCardBtn").disabled=true;
-
 try{
 const {data,error}=await supabaseClient.rpc("gp_buy_bingo_card");
 if(error)throw error;
@@ -602,12 +652,10 @@ $("buyCardBtn").disabled=!currentRoundId;
 async function loadPurchasedCards(){
 if(!currentUser)return;
 const {data,error}=await supabaseClient.from("gp_bingo_cards").select("id,card_number,price,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
-
 if(error){
 showMessage("bingoStatus","Erro ao carregar cartelas: "+error.message,"error");
 return;
 }
-
 purchasedCardRows=data||[];
 renderPurchasedCards();
 }
@@ -615,12 +663,10 @@ renderPurchasedCards();
 function renderPurchasedCards(){
 const container=$("purchasedCards");
 container.innerHTML="";
-
 if(!purchasedCardRows.length){
 container.innerHTML='<p class="muted">Você ainda não possui cartelas.</p>';
 return;
 }
-
 purchasedCardRows.forEach(row=>{
 const card=document.createElement("div");
 card.className="bingo-card";
@@ -654,7 +700,6 @@ if(!matrix.length){
 showMessage("bingoStatus","Formato da cartela não reconhecido.","error");
 return;
 }
-
 const exists=selectedCards.some(c=>String(c.id)===String(row.id));
 if(exists){
 selectedCards=selectedCards.filter(c=>String(c.id)!==String(row.id));
@@ -670,7 +715,6 @@ const letters=["B","I","N","G","O"];
 let html='<div class="bingo-card"><h4>Cartela #'+card.id+'</h4><table class="bingo-table"><thead><tr>';
 letters.forEach(l=>html+="<th>"+l+"</th>");
 html+="</tr></thead><tbody>";
-
 card.matrix.forEach((row,r)=>{
 html+="<tr>";
 row.forEach((value,c)=>{
@@ -680,7 +724,6 @@ html+='<td class="'+(free?"free ":"")+(marked?"marked":"")+'" onclick="toggleCar
 });
 html+="</tr>";
 });
-
 html+="</tbody></table></div>";
 return html;
 }
@@ -715,19 +758,11 @@ const m=card.matrix;
 const marked=new Set(card.marked.map(String));
 const isMarked=(r,c)=>r===2&&c===2||marked.has(String(m[r][c]));
 let won=false;
-
-for(let r=0;r<5;r++){
-if([0,1,2,3,4].every(c=>isMarked(r,c)))won=true;
-}
-for(let c=0;c<5;c++){
-if([0,1,2,3,4].every(r=>isMarked(r,c)))won=true;
-}
+for(let r=0;r<5;r++)if([0,1,2,3,4].every(c=>isMarked(r,c)))won=true;
+for(let c=0;c<5;c++)if([0,1,2,3,4].every(r=>isMarked(r,c)))won=true;
 if([0,1,2,3,4].every(i=>isMarked(i,i)))won=true;
 if([0,1,2,3,4].every(i=>isMarked(i,4-i)))won=true;
-
-if(won){
-showMessage("bingoStatus","BINGO! Você completou uma linha, coluna ou diagonal!","success");
-}
+if(won)showMessage("bingoStatus","BINGO! Você completou uma linha, coluna ou diagonal!","success");
 }
 
 function renderPreview(matrix){
@@ -751,16 +786,13 @@ $("drawCurrent").textContent=currentDrawNumber??"--";
 
 async function syncDrawState(){
 if(!currentRoundId)return;
-
 const {data,error}=await supabaseClient.from("gp_bingo_draws").select("number,draw_order").eq("round_id",currentRoundId).order("draw_order",{ascending:true});
 if(error){console.warn("Erro ao sincronizar sorteio",error);return}
-
 lastDrawnNumbers=(data||[]).map(x=>Number(x.number));
 currentDrawNumber=lastDrawnNumbers.length?lastDrawnNumbers[lastDrawnNumbers.length-1]:null;
 renderDrawNumbers();
 
 const {data:round,error:roundError}=await supabaseClient.from("gp_bingo_rounds").select("status").eq("id",currentRoundId).maybeSingle();
-
 if(!roundError&&round){
 $("drawState").textContent=round.status==="finished"?"FINALIZADO":round.status==="active"?"EM ANDAMENTO":"AGUARDANDO";
 if(round.status==="finished")stopDrawEngine();
@@ -769,9 +801,8 @@ if(round.status==="finished")stopDrawEngine();
 
 function startSyncTimer(){
 stopSyncTimer();
-syncTimer=setInterval(syncDrawState,2000);
+syncTimer=setInterval(syncDrawState,5000);
 }
-
 function stopSyncTimer(){
 if(syncTimer){clearInterval(syncTimer);syncTimer=null}
 }
@@ -779,7 +810,6 @@ if(syncTimer){clearInterval(syncTimer);syncTimer=null}
 async function drawTick(){
 if(!currentRoundId||drawBusy)return;
 drawBusy=true;
-
 try{
 const {data,error}=await supabaseClient.rpc("gp_bingo_draw_next",{p_round_id:currentRoundId});
 if(error)throw error;
@@ -789,9 +819,7 @@ if(data?.status==="finished"||data?.finished)stopDrawEngine();
 }catch(e){
 showMessage("bingoStatus",e.message||"Não foi possível realizar o sorteio.","error");
 stopDrawEngine();
-}finally{
-drawBusy=false;
-}
+}finally{drawBusy=false}
 }
 
 function startDrawEngine(){
@@ -803,14 +831,14 @@ if(drawTimer)return;
 $("drawState").textContent="EM ANDAMENTO";
 showMessage("bingoStatus","Motor de sorteio iniciado. Os números são compartilhados com os participantes.","success");
 drawTick();
-drawTimer=setInterval(drawTick,3000);
+drawTimer=setInterval(drawTick,5000);
 }
 
 function stopDrawEngine(){
 if(drawTimer){clearInterval(drawTimer);drawTimer=null}
 }
 
-/* FUTEBOL COM CACHE PARA ECONOMIZAR A API */
+/* FUTEBOL COM CACHE */
 
 const FOOTBALL_CACHE_PREFIX="ganhaposta_football_v2_";
 const footballRequests=new Map();
@@ -839,30 +867,21 @@ return cache.data;
 
 function saveFootballCache(key,data,duration){
 try{
-localStorage.setItem(FOOTBALL_CACHE_PREFIX+key,JSON.stringify({
-time:Date.now(),
-duration,
-data
-}));
-}catch(e){
-console.warn("Não foi possível salvar o cache do futebol:",e);
-}
+localStorage.setItem(FOOTBALL_CACHE_PREFIX+key,JSON.stringify({time:Date.now(),duration,data}));
+}catch(e){console.warn("Erro no cache:",e)}
 }
 
-async function requestFootball(action,fixtureId,force=false){
+async function requestFootball(action,fixtureId){
 const key=action+"_"+(fixtureId||"geral");
 const cacheTime=FOOTBALL_CACHE_TIME[action]||60000;
 
-if(!force){
 const cached=getFootballCache(key);
 if(cached)return cached;
-
 if(footballRequests.has(key))return footballRequests.get(key);
 
 const failureTime=footballFailures.get(key);
 if(failureTime&&Date.now()-failureTime<60000){
 throw new Error("Aguarde um minuto antes de tentar novamente. A última consulta falhou.");
-}
 }
 
 const request=(async()=>{
@@ -883,22 +902,16 @@ headers:{
 });
 
 const result=await response.json().catch(()=>null);
-
 if(!response.ok){
 const message=result?.error||result?.message||result?.msg||"Erro HTTP "+response.status;
 throw new Error(message);
 }
-
 if(!result)throw new Error("A função de futebol retornou uma resposta vazia.");
-
-if(result.success===false){
-throw new Error(result.message||result.error||"Falha na API de futebol.");
-}
+if(result.success===false)throw new Error(result.message||result.error||"Falha na API de futebol.");
 
 saveFootballCache(key,result,cacheTime);
 footballFailures.delete(key);
 return result;
-
 }catch(e){
 footballFailures.set(key,Date.now());
 throw e;
@@ -906,12 +919,8 @@ throw e;
 })();
 
 footballRequests.set(key,request);
-
-try{
-return await request;
-}finally{
-footballRequests.delete(key);
-}
+try{return await request}
+finally{footballRequests.delete(key)}
 }
 
 function isFinishedMatch(match){
@@ -924,36 +933,21 @@ const status=String(match?.fixture?.status?.short||match?.status?.short||match?.
 return ["1H","2H","HT","ET","LIVE","P","BT","INT"].includes(status);
 }
 
-async function loadMatches(force=false){
+async function loadMatches(){
 const list=$("matchesList");
 list.innerHTML='<p class="muted">Buscando partidas...</p>';
 showMessage("footballStatus","Consultando partidas...");
 
 try{
-const action=matchFilter;
-const data=await requestFootball(action,null,force);
-
+const data=await requestFootball(matchFilter);
 let matches=Array.isArray(data)?data:(data?.results||data?.matches||data?.response||[]);
+if(!Array.isArray(matches))throw new Error("Formato de resposta da função de futebol não reconhecido.");
 
-if(!Array.isArray(matches)){
-throw new Error("Formato de resposta da função de futebol não reconhecido.");
-}
-
-if(matchFilter==="live"){
-matches=matches.filter(isLiveMatch);
-}else if(matchFilter==="finished"){
-matches=matches.filter(isFinishedMatch);
-}
+if(matchFilter==="live")matches=matches.filter(isLiveMatch);
+else if(matchFilter==="finished")matches=matches.filter(isFinishedMatch);
 
 renderMatches(matches);
-
-const total=matches.length;
-
-showMessage("footballStatus",
-total===0?"Consulta concluída. Nenhuma partida encontrada nesta categoria.":"Dados atualizados. "+total+" partida(s) encontrada(s).",
-"success"
-);
-
+showMessage("footballStatus",matches.length===0?"Consulta concluída. Nenhuma partida encontrada nesta categoria.":"Dados atualizados. "+matches.length+" partida(s) encontrada(s).","success");
 }catch(e){
 console.error("Erro ao carregar futebol:",e);
 list.innerHTML='<p class="muted">Não foi possível carregar as partidas. Tente novamente mais tarde.</p>';
@@ -968,9 +962,7 @@ button.classList.add("active");
 loadMatches();
 }
 
-function getTeamName(team){
-return team?.name||team||"Time";
-}
+function getTeamName(team){return team?.name||team||"Time"}
 
 function getMatchScore(match){
 const goals=match.goals||match.score||{};
@@ -986,14 +978,11 @@ return s.short||s.long||match.status||"";
 
 function renderMatches(matches){
 const list=$("matchesList");
-
 if(!matches||!matches.length){
 list.innerHTML='<p class="muted">Nenhuma partida encontrada nesta categoria.</p>';
 return;
 }
-
 list.innerHTML="";
-
 matches.forEach(match=>{
 const teams=match.teams||{};
 const home=getTeamName(teams.home||match.homeTeam);
@@ -1001,10 +990,8 @@ const away=getTeamName(teams.away||match.awayTeam);
 const status=getMatchStatus(match);
 const live=isLiveMatch(match);
 const score=getMatchScore(match);
-
 const div=document.createElement("div");
 div.className="match";
-
 div.innerHTML=
 '<div class="match-main">'+
 '<div class="team">'+escapeHTML(home)+'</div>'+
@@ -1015,20 +1002,13 @@ div.innerHTML=
 '<span class="'+(live?"live":"muted")+'">'+(live?"● AO VIVO":escapeHTML(status||"PARTIDA"))+'</span>'+
 '<button class="dark-btn small-btn">VER ESTATÍSTICAS</button>'+
 '</div>';
-
 div.querySelector("button").onclick=()=>openMatchDetail(match);
 list.appendChild(div);
 });
 }
 
 function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,ch=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[ch]));
+return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
 
 async function openMatchDetail(match){
@@ -1052,39 +1032,29 @@ let events=match.events||[];
 
 if(fixtureId&&(!stats.length||!events.length)){
 const requests=[];
-
 if(!stats.length){
-requests.push(
-requestFootball("statistics",fixtureId).then(result=>{
+requests.push(requestFootball("statistics",fixtureId).then(result=>{
 stats=result.results||result.response||result.statistics||stats;
-})
-);
+}));
 }
-
 if(!events.length){
-requests.push(
-requestFootball("events",fixtureId).then(result=>{
+requests.push(requestFootball("events",fixtureId).then(result=>{
 events=result.results||result.response||result.events||events;
-})
-);
+}));
 }
-
 await Promise.allSettled(requests);
 }
 
 html+='<h3>Estatísticas</h3>';
-
 if(Array.isArray(stats)&&stats.length){
 stats.forEach(group=>{
 const values=group.statistics||group;
-
 if(Array.isArray(values)){
 values.forEach(s=>{
 const value=s.value;
 const a=parseFloat(String(Array.isArray(value)?value[0]:s.home??0).replace("%",""))||0;
 const b=parseFloat(String(Array.isArray(value)?value[1]:s.away??0).replace("%",""))||0;
 const total=a+b||1;
-
 html+='<div class="stat-line"><span>'+escapeHTML(s.type||s.name||"Estatística")+'</span><strong>'+escapeHTML(Array.isArray(value)?value[0]:s.home??"-")+' | '+escapeHTML(Array.isArray(value)?value[1]:s.away??"-")+'</strong></div>';
 html+='<div class="bar"><span style="width:'+Math.min(100,a/total*100)+'%"></span></div>';
 });
@@ -1095,7 +1065,6 @@ html+='<p class="muted">As estatísticas detalhadas não estão disponíveis.</p
 }
 
 html+='<h3 style="margin-top:15px">Eventos</h3>';
-
 if(Array.isArray(events)&&events.length){
 events.forEach(ev=>{
 html+='<p class="stat-line">'+escapeHTML(ev.time?.elapsed||ev.time||"")+" — "+escapeHTML(ev.type||ev.detail||"Evento")+" — "+escapeHTML(ev.player?.name||ev.player||"")+'</p>';
@@ -1103,13 +1072,99 @@ html+='<p class="stat-line">'+escapeHTML(ev.time?.elapsed||ev.time||"")+" — "+
 }else{
 html+='<p class="muted">Nenhum evento disponível no momento.</p>';
 }
-
 $("matchDetail").innerHTML=html;
 }
 
 function closeMatchDetail(){
 $("matchDetailSection").classList.add("hidden");
 }
+
+/* CASSINO DEMONSTRATIVO */
+
+(function(){
+const KEY="ganhaposta_demo_slots_v1";
+const games={
+fruits:{name:"Fortune Fruits",symbols:["🍒","🍋","🍇","🍉","🍊","⭐"]},
+treasure:{name:"Golden Treasure",symbols:["💎","👑","🏆","🪙","⭐","💰"]},
+lucky:{name:"Lucky 7",symbols:["7️⃣","🍀","🔔","🍒","⭐","💎"]}
+};
+let selected="fruits";
+let balance=10000;
+let busy=false;
+
+try{
+const saved=localStorage.getItem(KEY);
+if(saved!==null){
+const value=Number(saved);
+if(Number.isFinite(value)&&value>=0)balance=value;
+}
+}catch(e){}
+
+function save(){
+try{localStorage.setItem(KEY,String(balance))}catch(e){}
+}
+
+function update(){
+const el=$("slotBalance");
+if(el)el.textContent=balance.toLocaleString("pt-BR")+" créditos";
+}
+
+window.selectDemoSlot=function(game){
+if(!games[game])return;
+selected=game;
+$("slotTitle").textContent=games[game].name;
+$("slotMessage").textContent="Jogo selecionado. Boa diversão!";
+document.querySelectorAll(".slot-game").forEach(el=>el.classList.remove("active"));
+$("game-"+game).classList.add("active");
+};
+
+window.spinDemoSlot=function(){
+if(busy)return;
+if(balance<100){
+$("slotMessage").textContent="Créditos insuficientes. Reinicie os créditos demo.";
+return;
+}
+
+busy=true;
+$("slotSpin").disabled=true;
+balance-=100;
+const symbols=games[selected].symbols;
+const result=[
+symbols[Math.floor(Math.random()*symbols.length)],
+symbols[Math.floor(Math.random()*symbols.length)],
+symbols[Math.floor(Math.random()*symbols.length)]
+];
+
+$("slotR1").textContent=result[0];
+$("slotR2").textContent=result[1];
+$("slotR3").textContent=result[2];
+
+let prize=0;
+if(result[0]===result[1]&&result[1]===result[2])prize=1000;
+else if(result[0]===result[1]||result[1]===result[2]||result[0]===result[2])prize=200;
+
+balance+=prize;
+save();
+update();
+
+$("slotMessage").textContent=prize>0
+?"🎉 Combinação demonstrativa! Você recebeu "+prize+" créditos fictícios!"
+:"Não foi dessa vez. Tente novamente!";
+
+busy=false;
+$("slotSpin").disabled=false;
+};
+
+window.resetDemoSlot=function(){
+if(busy)return;
+balance=10000;
+save();
+update();
+$("slotMessage").textContent="Seus créditos demonstrativos foram reiniciados.";
+};
+
+update();
+})();
 
 async function initApp(){
 const {data:{session}}=await supabaseClient.auth.getSession();
@@ -1136,7 +1191,8 @@ navigator.serviceWorker.register("./service-worker.js")
 });
 }
 </script>
-<!--Start of Tawk.to Script-->
+
+<!-- TAWK.TO - ATENDIMENTO -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
@@ -1148,160 +1204,6 @@ s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
-<!--End of Tawk.to Script-->
-  
-<!-- CASSINO DEMO GANHAPOSTA -->
-<style>
-#cassinoDemo{padding:18px;background:#101d31;border:1px solid #29496b;border-radius:16px;margin:20px 0;color:#fff}
-#cassinoDemo h2{color:#68b2ff}
-.slot-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:15px 0}
-.slot-game{background:#192d49;border:1px solid #34577c;border-radius:12px;padding:14px;text-align:center}
-.slot-game button{width:100%;margin-top:10px;background:#286fc1;color:white}
-.slot-game .emoji{font-size:38px;margin:10px}
-.slot-machine{background:#071321;border:2px solid #3978b5;border-radius:14px;padding:18px;text-align:center;margin-top:15px}
-.slot-reels{display:flex;justify-content:center;gap:10px;margin:18px 0}
-.slot-reel{background:#fff;color:#17243a;border-radius:10px;width:75px;height:75px;display:flex;align-items:center;justify-content:center;font-size:38px}
-.slot-action{background:#087d60;color:white;width:100%;font-size:17px;padding:15px}
-.slot-message{min-height:28px;color:#68e0b2;margin:12px 0}
-.slot-balance{font-size:22px;font-weight:bold;color:#60e0ad}
-</style>
-
-<section id="cassinoDemo">
-  <div style="text-align:center">
-    <span class="pill">ENTRETENIMENTO DEMONSTRATIVO</span>
-    <h2 style="margin-top:12px">🎰 CASSINO DEMO</h2>
-    <p class="muted">Jogos originais demonstrativos do GANHAPOSTA.</p>
-    <p class="muted">Créditos fictícios, sem dinheiro real.</p>
-  </div>
-
-  <div class="panel" style="text-align:center;margin-top:15px">
-    <p class="muted">SEU SALDO DEMONSTRATIVO</p>
-    <div class="slot-balance" id="slotBalance">10.000 créditos</div>
-    <p class="muted">Saldo independente da carteira GP.</p>
-  </div>
-
-  <h3>Escolha seu jogo</h3>
-  <div class="slot-games">
-    <div class="slot-game">
-      <div class="emoji">🍒</div>
-      <strong>Fortune Fruits</strong>
-      <p class="muted">Frutas da sorte</p>
-      <button onclick="selectDemoSlot('fruits')">JOGAR</button>
-    </div>
-    <div class="slot-game">
-      <div class="emoji">💎</div>
-      <strong>Golden Treasure</strong>
-      <p class="muted">Tesouros dourados</p>
-      <button onclick="selectDemoSlot('treasure')">JOGAR</button>
-    </div>
-    <div class="slot-game">
-      <div class="emoji">7️⃣</div>
-      <strong>Lucky 7</strong>
-      <p class="muted">Slot clássico</p>
-      <button onclick="selectDemoSlot('lucky')">JOGAR</button>
-    </div>
-  </div>
-
-  <div class="slot-machine">
-    <h3 id="slotTitle">Fortune Fruits</h3>
-    <p class="muted">Cada rodada demonstrativa custa 100 créditos.</p>
-    <div class="slot-reels">
-      <div class="slot-reel" id="slotR1">🍒</div>
-      <div class="slot-reel" id="slotR2">🍋</div>
-      <div class="slot-reel" id="slotR3">🍇</div>
-    </div>
-    <button class="slot-action" id="slotSpin" onclick="spinDemoSlot()">GIRAR — 100 CRÉDITOS</button>
-    <p class="slot-message" id="slotMessage">Escolha um jogo e boa diversão!</p>
-  </div>
-
-  <div style="text-align:center;margin-top:15px">
-    <button class="dark-btn small-btn" onclick="resetDemoSlot()">REINICIAR CRÉDITOS DEMO</button>
-    <p class="muted" style="margin-top:10px">Somente simulação. Não há depósitos, saques, prêmios ou conversão em dinheiro.</p>
-  </div>
-</section>
-
-<script>
-(function(){
-  const KEY="ganhaposta_demo_slots_v1";
-  const games={
-    fruits:{name:"Fortune Fruits",symbols:["🍒","🍋","🍇","🍉","🍊","⭐"]},
-    treasure:{name:"Golden Treasure",symbols:["💎","👑","🏆","🪙","⭐","💰"]},
-    lucky:{name:"Lucky 7",symbols:["7️⃣","🍀","🔔","🍒","⭐","💎"]}
-  };
-  let selected="fruits";
-  let balance=10000;
-  let busy=false;
-
-  try{
-    const saved=localStorage.getItem(KEY);
-    if(saved!==null){
-      const value=Number(saved);
-      if(Number.isFinite(value)&&value>=0)balance=value;
-    }
-  }catch(e){}
-
-  function save(){
-    try{localStorage.setItem(KEY,String(balance))}catch(e){}
-  }
-
-  function update(){
-    const el=document.getElementById("slotBalance");
-    if(el)el.textContent=balance.toLocaleString("pt-BR")+" créditos";
-  }
-
-  window.selectDemoSlot=function(game){
-    if(!games[game])return;
-    selected=game;
-    document.getElementById("slotTitle").textContent=games[game].name;
-    document.getElementById("slotMessage").textContent="Jogo selecionado. Boa diversão!";
-  };
-
-  window.spinDemoSlot=function(){
-    if(busy)return;
-    if(balance<100){
-      document.getElementById("slotMessage").textContent="Créditos insuficientes. Reinicie os créditos demo.";
-      return;
-    }
-
-    busy=true;
-    balance-=100;
-    const symbols=games[selected].symbols;
-    const result=[
-      symbols[Math.floor(Math.random()*symbols.length)],
-      symbols[Math.floor(Math.random()*symbols.length)],
-      symbols[Math.floor(Math.random()*symbols.length)]
-    ];
-
-    document.getElementById("slotR1").textContent=result[0];
-    document.getElementById("slotR2").textContent=result[1];
-    document.getElementById("slotR3").textContent=result[2];
-
-    let prize=0;
-    if(result[0]===result[1]&&result[1]===result[2])prize=1000;
-    else if(result[0]===result[1]||result[1]===result[2]||result[0]===result[2])prize=200;
-
-    balance+=prize;
-    save();
-    update();
-
-    document.getElementById("slotMessage").textContent=
-      prize>0?"🎉 Combinação demonstrativa! Você recebeu "+prize+" créditos fictícios!":"Não foi dessa vez. Tente novamente!";
-
-    busy=false;
-  };
-
-  window.resetDemoSlot=function(){
-    if(busy)return;
-    balance=10000;
-    save();
-    update();
-    document.getElementById("slotMessage").textContent="Seus créditos demonstrativos foram reiniciados.";
-  };
-
-  update();
-})();
-</script>
-<!-- FIM DO CASSINO DEMO GANHAPOSTA -->
 
 </body>
 </html>
