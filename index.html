@@ -10,18 +10,11 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#090909;color:white;font-family:Arial,sans-serif}
-header{
- background:#111;padding:18px 15px;border-bottom:2px solid #d6a928;
- display:flex;justify-content:space-between;align-items:center;gap:10px
-}
+header{background:#111;padding:18px 15px;border-bottom:2px solid #d6a928;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{color:#e8bd45;font-size:25px;font-weight:900}
 .logo span{color:white}
 .header-right{display:flex;align-items:center;gap:12px}
-.login-btn,.action{
- background:#d5aa35;color:#111;padding:11px 16px;
- border:0;border-radius:7px;font-weight:bold;
- cursor:pointer;text-decoration:none
-}
+.login-btn,.action{background:#d5aa35;color:#111;padding:11px 16px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none}
 .menu{background:#181818;padding:13px;display:flex;gap:18px;overflow-x:auto;border-bottom:1px solid #333}
 .menu a{color:#ddd;text-decoration:none;white-space:nowrap;font-size:13px}
 .menu a:hover{color:#e8bd45}
@@ -49,28 +42,18 @@ header{
 footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;margin-top:30px;font-size:12px}
 .hidden{display:none!important}
 
-/* LOGIN */
-.modal{
- display:none;position:fixed;inset:0;background:#000d;
- z-index:1000;justify-content:center;align-items:center;padding:15px
-}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:1000;justify-content:center;align-items:center;padding:15px}
 .modal.open{display:flex}
-.login-box{
- background:#171717;border:1px solid #d6a928;border-radius:13px;
- padding:25px;width:100%;max-width:390px;position:relative
-}
+.login-box{background:#171717;border:1px solid #d6a928;border-radius:13px;padding:25px;width:100%;max-width:390px;position:relative}
 .login-box h2{color:#e8bd45;text-align:center;margin-bottom:20px}
-.login-box input{
- width:100%;padding:13px;margin-bottom:12px;
- background:#090909;color:white;border:1px solid #555;
- border-radius:7px;font-size:15px
-}
+.login-box input{width:100%;padding:13px;margin-bottom:12px;background:#090909;color:white;border:1px solid #555;border-radius:7px;font-size:15px}
 .login-box button{width:100%;padding:13px;border:0;border-radius:7px;background:#d5aa35;color:#111;font-weight:bold;cursor:pointer;margin-bottom:10px}
+.login-box button:disabled{opacity:.6;cursor:wait}
 .login-box .secondary{background:#292929;color:white;border:1px solid #555}
 .login-box p{text-align:center;color:#bbb;font-size:13px;margin-top:10px}
 .login-box a{color:#e8bd45;cursor:pointer}
 .close-modal{position:absolute;right:14px;top:10px;color:white;background:none!important;width:auto!important;padding:5px!important;font-size:22px}
-#auth-message{font-size:13px;color:#e8bd45;line-height:1.5}
+#auth-message{font-size:13px;color:#e8bd45;line-height:1.5;overflow-wrap:anywhere}
 #user-info{color:#e8bd45;font-size:12px}
 </style>
 </head>
@@ -173,10 +156,9 @@ footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;
 
 <footer>GANHAPOSTA © 2026<br>Todos os direitos reservados.</footer>
 
-<!-- MODAL DE LOGIN -->
 <div class="modal" id="auth-modal">
  <div class="login-box">
-  <button class="close-modal" id="close-modal">×</button>
+  <button class="close-modal" id="close-modal" type="button">×</button>
   <h2 id="form-title">ENTRAR NO GANHAPOSTA</h2>
 
   <form id="auth-form">
@@ -185,7 +167,7 @@ footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;
    <button type="submit" id="submit-button">ENTRAR</button>
   </form>
 
-  <button class="secondary" id="signup-button">CRIAR CONTA</button>
+  <button class="secondary" id="signup-button" type="button">CRIAR CONTA</button>
   <p><a id="forgot-password">Esqueci minha senha</a></p>
   <p id="auth-message"></p>
  </div>
@@ -196,8 +178,8 @@ footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;
 <script>
 const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
 
-// COLE AQUI SUA CHAVE PUBLICÁVEL sb_publishable_
-const SUPABASE_KEY = sb_secret_Ls9wcNwWlBBXyWp8JAJC7Q_mnU1_KWI
+// COLE AQUI SUA CHAVE PUBLICA sb_publishable_
+const SUPABASE_KEY = "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
 
 const supabaseClient = window.supabase.createClient(
  SUPABASE_URL,
@@ -207,7 +189,6 @@ const supabaseClient = window.supabase.createClient(
 function filtrar(liga,botao){
  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
  botao.classList.add('active');
-
  document.querySelectorAll('.jogo').forEach(jogo=>{
   jogo.classList.toggle('hidden',liga!=='todos' && jogo.dataset.liga!==liga);
  });
@@ -219,6 +200,8 @@ const form=document.getElementById("auth-form");
 const title=document.getElementById("form-title");
 const submit=document.getElementById("submit-button");
 const signup=document.getElementById("signup-button");
+const passwordInput=document.getElementById("password");
+const forgot=document.getElementById("forgot-password");
 
 let mode="login";
 
@@ -239,9 +222,10 @@ function setMode(newMode){
  message.textContent="";
  title.textContent=mode==="signup"?"CRIAR CONTA":"ENTRAR NO GANHAPOSTA";
  submit.textContent=mode==="signup"?"CADASTRAR":"ENTRAR";
- document.getElementById("password").classList.remove("hidden");
+ passwordInput.classList.remove("hidden");
+ passwordInput.required=true;
  signup.textContent=mode==="signup"?"VOLTAR AO LOGIN":"CRIAR CONTA";
- document.getElementById("forgot-password").style.display=mode==="signup"?"none":"inline";
+ forgot.style.display=mode==="signup"?"none":"inline";
 }
 
 signup.onclick=()=>{
@@ -254,7 +238,7 @@ form.addEventListener("submit",async(e)=>{
  submit.disabled=true;
 
  const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
+ const password=passwordInput.value;
 
  try{
   if(mode==="signup"){
@@ -266,7 +250,6 @@ form.addEventListener("submit",async(e)=>{
   }else{
    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
    if(error) throw error;
-   message.textContent="Login realizado!";
    closeModal();
   }
  }catch(error){
@@ -276,7 +259,7 @@ form.addEventListener("submit",async(e)=>{
  }
 });
 
-document.getElementById("forgot-password").onclick=async()=>{
+forgot.onclick=async()=>{
  const email=document.getElementById("email").value.trim();
  if(!email){
   message.textContent="Digite seu e-mail primeiro.";
@@ -290,29 +273,33 @@ document.getElementById("forgot-password").onclick=async()=>{
  message.textContent=error?error.message:"Confira seu e-mail para redefinir sua senha.";
 };
 
-async function updateUser(){
- const {data}=await supabaseClient.auth.getSession();
- const user=data.session?.user;
-
+function updateUser(user){
  document.getElementById("login-button").classList.toggle("hidden",!!user);
  document.getElementById("logout-button").classList.toggle("hidden",!user);
  document.getElementById("user-info").classList.toggle("hidden",!user);
-
- if(user){
-  document.getElementById("user-info").textContent=user.email;
- }
+ document.getElementById("user-info").textContent=user?user.email:"";
 }
 
-supabaseClient.auth.onAuthStateChange(()=>{
- updateUser();
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ updateUser(session?.user || null);
+});
+
+supabaseClient.auth.getSession().then(({data,error})=>{
+ if(error){
+  message.textContent=error.message;
+  return;
+ }
+ updateUser(data.session?.user || null);
 });
 
 document.getElementById("logout-button").onclick=async()=>{
- await supabaseClient.auth.signOut();
- updateUser();
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){
+  message.textContent=error.message;
+ }else{
+  updateUser(null);
+ }
 };
-
-updateUser();
 </script>
 
 </body>
