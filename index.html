@@ -8,146 +8,96 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#090909;color:white;font-family:Arial,sans-serif}
-header{background:#111;padding:15px;border-bottom:2px solid #d6a928;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{color:#e8bd45;font-size:24px;font-weight:900}
+body{background:radial-gradient(ellipse at top,#14233b 0,#080d18 48%,#060910 100%);color:#f5f7fb;font-family:Arial,sans-serif;line-height:1.5}
+:root{--gold:#e8bd45;--gold2:#d6a928;--panel:#111a2b;--muted:#aab4c5;--line:rgba(232,189,69,.22)}
+header{position:sticky;top:0;z-index:100;background:rgba(8,13,24,.96);backdrop-filter:blur(14px);padding:14px max(15px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);box-shadow:0 8px 28px #0005;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{color:var(--gold);font-size:27px;font-weight:900;letter-spacing:.5px}
 .logo span{color:white}
 .header-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.login-btn,.action{background:#d5aa35;color:#111;padding:10px 12px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none;font-size:12px}
-.login-btn:hover,.action:hover{background:#f0c84d}
-.menu{background:#181818;padding:13px;display:flex;gap:18px;overflow-x:auto;border-bottom:1px solid #333}
-.menu a{color:#ddd;text-decoration:none;white-space:nowrap;font-size:13px}
-.menu a:hover{color:#e8bd45}
-.container{max-width:1000px;margin:auto;padding:18px 13px}
-.hero{min-height:400px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.35)),url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=90");background-size:cover;background-position:center;border:2px solid #d6a928;border-radius:15px;padding:30px;margin-bottom:25px}
-.hero h1{color:#edc34e;font-size:clamp(27px,5vw,43px);max-width:600px;margin-bottom:14px}
-.hero p{color:white;line-height:1.6;font-size:15px;max-width:530px}
+.login-btn,.action{background:var(--gold2);color:#111;padding:10px 12px;border:0;border-radius:9px;font-weight:bold;cursor:pointer;text-decoration:none;font-size:12px;box-shadow:0 5px 16px #0003}
+.menu{position:sticky;top:62px;z-index:90;display:flex;justify-content:center;gap:18px;overflow-x:auto;background:rgba(15,24,40,.96);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12;padding:13px 12px}
+.menu a{color:#ddd;text-decoration:none;white-space:nowrap;font-size:13px;font-weight:700}
+.menu a:hover{color:var(--gold)}
+.container{max-width:1160px;margin:auto;padding:25px 18px}
+.hero{min-height:430px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.35)),url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=90");background-size:cover;background-position:center;border:1px solid #e8bd4570;border-radius:20px;padding:clamp(24px,5vw,54px);margin-bottom:25px;box-shadow:0 22px 60px #0007}
+.hero h1{color:var(--gold);font-size:clamp(27px,5vw,43px);max-width:600px;margin-bottom:14px;line-height:1.12}
+.hero p{color:#e0e6f0;line-height:1.6;font-size:16px;max-width:530px}
 .hero .action{margin-top:20px;padding:14px 20px}
-.section-title{color:#e8bd45;font-size:19px;margin:25px 0 14px}
+.section-title{color:var(--gold);font-size:22px;margin:34px 0 16px}
 .filters{display:flex;gap:9px;overflow-x:auto;margin-bottom:15px}
-.filters button{background:#202020;color:white;border:1px solid #444;padding:10px 14px;border-radius:7px;white-space:nowrap;cursor:pointer}
-.filters button.active{background:#d4a72c;color:#111;font-weight:bold}
-.competition,.card{background:#171717;border:1px solid #333;border-radius:10px;margin-bottom:13px;overflow:hidden}
-.competition-title{background:#222;padding:13px;color:#e8bd45;font-weight:bold}
-.match{padding:15px 12px;border-top:1px solid #333}
-.match-top{display:flex;justify-content:space-between;color:#999;font-size:11px;margin-bottom:12px}
+.filters button{background:#172238;color:white;border:1px solid #ffffff22;padding:11px 16px;border-radius:9px;white-space:nowrap;cursor:pointer}
+.filters button.active{background:var(--gold2);color:#111;font-weight:bold}
+.competition,.card{background:linear-gradient(145deg,#172238,#101827);border:1px solid #ffffff16;border-radius:14px;margin-bottom:13px;overflow:hidden;box-shadow:0 10px 28px #0003}
+.card{padding:21px}
+.card h3,.competition-title{color:var(--gold);margin-bottom:9px}
+.card p{color:#c0cada;font-size:14px;line-height:1.6}
+.competition-title{background:#ffffff08;padding:15px;border-bottom:1px solid #ffffff12;font-weight:bold}
+.match{padding:17px;border-top:1px solid #ffffff10}
+.match-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:12px}
 .teams{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.team{font-size:13px;font-weight:bold;width:38%}
+.team{font-size:14px;font-weight:bold;width:38%}
 .team:last-child{text-align:right}
-.vs{color:#e8bd45;font-size:12px}
-.status{color:#aaa;font-size:11px;margin-top:12px}
-.card{padding:17px}
-.card h3{color:#e8bd45;margin-bottom:9px}
-.card p{color:#bbb;font-size:13px;line-height:1.6}
-footer{text-align:center;color:#777;padding:25px 12px;border-top:1px solid #333;margin-top:30px;font-size:12px}
+.vs{color:var(--gold);font-size:12px}
+.status{color:var(--muted);font-size:11px;margin-top:12px}
+footer{text-align:center;color:#8793a7;padding:25px 12px;border-top:1px solid #ffffff16;margin-top:30px;font-size:12px}
 .hidden{display:none!important}
-
-/* MODAIS */
 .modal{display:none;position:fixed;inset:0;background:#000d;z-index:1000;justify-content:center;align-items:center;padding:15px;overflow-y:auto}
 .modal.open{display:flex}
-.login-box{background:#171717;border:1px solid #d6a928;border-radius:13px;padding:25px;width:100%;max-width:430px;position:relative;margin:auto;max-height:90vh;overflow-y:auto}
-.login-box h2{color:#e8bd45;text-align:center;margin-bottom:20px}
-.login-box input{width:100%;padding:13px;margin-bottom:12px;background:#090909;color:white;border:1px solid #555;border-radius:7px;font-size:15px}
-.login-box button{width:100%;padding:13px;border:0;border-radius:7px;background:#d5aa35;color:#111;font-weight:bold;cursor:pointer;margin-bottom:10px}
+.login-box{background:linear-gradient(145deg,#172238,#0d1523);border:1px solid #e8bd4577;box-shadow:0 20px 70px #000b;border-radius:16px;padding:25px;width:100%;max-width:430px;position:relative;margin:auto;max-height:90vh;overflow-y:auto}
+.login-box h2{color:var(--gold);text-align:center;margin-bottom:20px}
+.login-box input{width:100%;padding:13px;margin-bottom:12px;background:#0a1220;color:white;border:1px solid #ffffff2a;border-radius:7px;font-size:15px}
+.login-box button{width:100%;padding:13px;border:0;border-radius:7px;background:var(--gold2);color:#111;font-weight:bold;cursor:pointer;margin-bottom:10px}
 .login-box button:disabled{opacity:.6;cursor:wait}
 .login-box .secondary{background:#292929;color:white;border:1px solid #555}
 .login-box p{text-align:center;color:#bbb;font-size:13px;margin-top:10px;overflow-wrap:anywhere}
-.login-box a{color:#e8bd45;cursor:pointer}
+.login-box a{color:var(--gold);cursor:pointer}
 .close-modal{position:absolute;right:14px;top:10px;color:white;background:none!important;width:auto!important;padding:5px!important;font-size:22px}
-#auth-message{font-size:13px;color:#e8bd45;line-height:1.5;overflow-wrap:anywhere}
-.info-line{background:#222;border:1px solid #444;border-radius:8px;padding:13px;margin:10px 0;color:#eee;font-size:14px;overflow-wrap:anywhere}
-.info-line strong{color:#e8bd45;display:block;margin-bottom:5px}
-.transaction{border-bottom:1px solid #444;padding:10px 3px;font-size:13px;color:#ddd}
+#auth-message{font-size:13px;color:var(--gold);line-height:1.5;overflow-wrap:anywhere}
+.info-line{background:#0c1525;border:1px solid #ffffff20;border-radius:10px;padding:13px;margin:10px 0;color:#eee;font-size:14px;overflow-wrap:anywhere}
+.info-line strong{color:var(--gold);display:block;margin-bottom:5px}
+.transaction{border-bottom:1px solid #ffffff18;padding:10px 3px;font-size:13px;color:#ddd}
 .transaction small{display:block;color:#999;margin-top:4px}
 .positive{color:#7bd88f!important}
 .negative{color:#ff8585!important}
 
 /* BINGO */
-#gp-bingo{background:#111;border:2px solid #d6a928;border-radius:15px;padding:20px;margin:28px 0;text-align:center;color:white}
-#gp-bingo h2{color:#e8bd45;font-size:27px;margin-bottom:8px}
+#gp-bingo{background:linear-gradient(145deg,#172238,#0e1625);border:1px solid #e8bd4577;border-radius:20px;padding:clamp(15px,3vw,28px);margin:28px 0;text-align:center;color:white;box-shadow:0 18px 45px #0005}
+#gp-bingo h2{color:var(--gold);font-size:clamp(24px,4vw,32px);margin-bottom:8px}
 .bingo-subtitle{color:#aaa;font-size:13px;line-height:1.5}
-.bingo-status{background:#202020;border:1px solid #444;border-radius:8px;padding:13px;margin:18px auto;color:#e8bd45;font-weight:bold;max-width:500px}
-.bingo-wallet{background:#202020;border:1px solid #d6a928;border-radius:8px;padding:12px;margin:15px auto;max-width:320px;color:#e8bd45;font-weight:bold}
+.bingo-status,.bingo-wallet,.bingo-current{background:#0b1322;border:1px solid #e8bd4566;border-radius:12px;padding:13px;margin:18px auto;color:var(--gold);font-weight:bold;max-width:500px}
+.bingo-wallet{max-width:320px}
 .bingo-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:470px;margin:15px auto}
-.bingo-head{background:#d6a928;color:#111;font-weight:900;padding:10px 3px;border-radius:6px;font-size:19px}
-.bingo-cell{min-width:0;aspect-ratio:1;background:#252525;border:1px solid #555;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:clamp(13px,3.5vw,19px);cursor:pointer;user-select:none}
-.bingo-cell.drawn{border:2px solid #d6a928;color:#e8bd45}
-.bingo-cell.marked{background:#d6a928;color:#111;border-color:#f5d56b}
-.bingo-cell.free{background:#333;color:#e8bd45;font-size:12px;cursor:default}
+.bingo-head{background:linear-gradient(145deg,#f2d36e,#c99a22);color:#111;font-weight:900;padding:10px 3px;border-radius:6px;font-size:19px}
+.bingo-cell{min-width:0;aspect-ratio:1;background:#1b2940;border:1px solid #ffffff20;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:clamp(13px,3.5vw,19px);cursor:pointer;user-select:none}
+.bingo-cell.drawn{border:2px solid var(--gold);color:var(--gold);background:#26354c}
+.bingo-cell.marked{background:linear-gradient(145deg,#f2d36e,#c99a22);color:#101522;border-color:#f5d56b}
+.bingo-cell.free{background:#333;color:var(--gold);font-size:12px;cursor:default}
 .bingo-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0}
-.bingo-btn{border:0;border-radius:7px;padding:13px 18px;font-weight:bold;cursor:pointer;background:#d6a928;color:#111}
-.bingo-btn.secondary{background:#292929;color:white;border:1px solid #d6a928}
+.bingo-btn{border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer;background:var(--gold2);color:#111;box-shadow:0 5px 15px #0003}
+.bingo-btn.secondary{background:#172238;border:1px solid var(--gold2);color:#f4d77d}
 .bingo-btn:disabled{opacity:.5;cursor:not-allowed}
-.bingo-current{margin:15px auto;background:#202020;border:1px solid #d6a928;border-radius:12px;padding:14px;max-width:180px}
-.bingo-current strong{display:block;font-size:38px;color:#e8bd45;margin-top:5px}
+.bingo-current{max-width:180px}
+.bingo-current strong{display:block;font-size:38px;color:var(--gold);margin-top:5px}
 .bingo-history{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:500px;margin:12px auto}
 .bingo-history span{background:#292929;border:1px solid #555;border-radius:5px;padding:7px 9px;font-size:12px}
 .bingo-help{color:#aaa;font-size:12px;line-height:1.6;margin-top:15px}
-.bingo-result{color:#e8bd45;font-weight:bold;margin:12px 0}
-.purchased-card{background:#202020;border:1px solid #555;border-radius:8px;padding:12px;margin:8px auto;max-width:500px;text-align:left;font-size:13px}
-.purchased-card button{float:right;background:#d6a928;border:0;border-radius:5px;padding:7px 10px;font-weight:bold}
+.bingo-result{color:var(--gold);font-weight:bold;margin:12px 0}
+.purchased-card{background:#101a2b;border:1px solid #ffffff20;border-radius:10px;padding:14px;margin:8px auto;max-width:500px;text-align:left;font-size:13px}
+.purchased-card button{float:right;background:var(--gold2);border:0;border-radius:5px;padding:7px 10px;font-weight:bold}
 @media(max-width:600px){
- .hero{min-height:330px;padding:22px 16px}
+ header{position:relative;padding:12px 9px}
+ .menu{position:relative;top:auto;justify-content:flex-start}
+ .container{padding:17px 12px}
+ .hero{min-height:330px;padding:22px 16px;border-radius:15px}
  .hero p{font-size:14px}
  .logo{font-size:20px}
- header{padding:12px 9px}
  .login-btn{padding:9px 10px;font-size:11px}
  #gp-bingo{padding:13px 9px}
  .bingo-board{gap:5px}
  .bingo-head{padding:8px 2px}
  .bingo-cell{border-radius:5px}
-}
-
-/* VISUAL PROFISSIONAL GANHAPOSTA */
-:root{--gold:#e8bd45;--gold2:#d6a928;--bg:#080d18;--panel:#111a2b;--panel2:#172238;--line:rgba(232,189,69,.22);--muted:#aab4c5}
-body{background:radial-gradient(ellipse at top,#14233b 0,#080d18 48%,#060910 100%);color:#f5f7fb;line-height:1.5}
-header{position:sticky;top:0;z-index:100;background:rgba(8,13,24,.96);backdrop-filter:blur(14px);padding:14px max(15px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);box-shadow:0 8px 28px #0005}
-.logo{font-size:27px;letter-spacing:.5px;text-shadow:0 0 22px #e8bd4533}
-.login-btn,.action{border-radius:9px;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 5px 16px #0003}
-.login-btn:hover,.action:hover,.bingo-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #d6a92830}
-.menu{position:sticky;top:62px;z-index:90;justify-content:center;background:rgba(15,24,40,.96);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12;padding:13px 12px}
-.menu a{font-weight:700;letter-spacing:.2px;padding:5px 2px}
-.menu a:hover{color:var(--gold);text-shadow:0 0 12px #e8bd4544}
-.container{max-width:1160px;padding:25px 18px}
-.hero{min-height:430px;border:1px solid #e8bd4570;border-radius:20px;padding:clamp(24px,5vw,54px);box-shadow:0 22px 60px #0007;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 45%,#e8bd4510);pointer-events:none}
-.hero h1{line-height:1.12;text-shadow:0 4px 20px #000}
-.hero p{font-size:16px;color:#e0e6f0}
-.section-title{font-size:22px;letter-spacing:.4px;margin:34px 0 16px}
-.card,.competition{background:linear-gradient(145deg,#172238,#101827);border:1px solid #ffffff16;border-radius:14px;box-shadow:0 10px 28px #0003;transition:transform .2s,border-color .2s}
-.card:hover,.competition:hover{transform:translateY(-2px);border-color:#e8bd4566}
-.card{padding:21px}
-.card h3,.competition-title{color:var(--gold)}
-.card p{color:#c0cada;font-size:14px}
-.competition-title{background:#ffffff08;padding:15px;border-bottom:1px solid #ffffff12}
-.match{border-top:1px solid #ffffff10;padding:17px}
-.match-top,.status{color:var(--muted)}
-.team{font-size:14px}
-.filters button{background:#172238;border:1px solid #ffffff22;border-radius:9px;padding:11px 16px}
-.filters button.active{background:var(--gold2);border-color:var(--gold2);box-shadow:0 5px 16px #d6a92833}
-#gp-bingo{background:linear-gradient(145deg,#172238,#0e1625);border:1px solid #e8bd4577;border-radius:20px;padding:clamp(15px,3vw,28px);box-shadow:0 18px 45px #0005}
-#gp-bingo h2{font-size:clamp(24px,4vw,32px)}
-.bingo-status,.bingo-wallet,.bingo-current{background:#0b1322;border-color:#e8bd4566;border-radius:12px}
-.bingo-head{background:linear-gradient(145deg,#f2d36e,#c99a22);box-shadow:inset 0 1px #fff8}
-.bingo-cell{background:#1b2940;border:1px solid #ffffff20;transition:background .15s,transform .15s}
-.bingo-cell.drawn{border-color:var(--gold);background:#26354c}
-.bingo-cell.marked{background:linear-gradient(145deg,#f2d36e,#c99a22);color:#101522;transform:scale(.97)}
-.bingo-btn{border-radius:9px;box-shadow:0 5px 15px #0003;transition:transform .2s,box-shadow .2s}
-.bingo-btn.secondary{background:#172238;border:1px solid #d6a928;color:#f4d77d}
-.purchased-card{background:#101a2b;border:1px solid #ffffff20;border-radius:10px;padding:14px}
-.login-box{background:linear-gradient(145deg,#172238,#0d1523);border:1px solid #e8bd4577;box-shadow:0 20px 70px #000b;border-radius:16px}
-.login-box input{background:#0a1220;border-color:#ffffff2a}
-.info-line{background:#0c1525;border-color:#ffffff20;border-radius:10px}
-.transaction{border-color:#ffffff18}
-footer{border-color:#ffffff16;color:#8793a7}
-@media(max-width:600px){
- header{position:relative;padding:12px 9px}
- .menu{position:relative;top:auto;justify-content:flex-start}
- .container{padding:17px 12px}
- .hero{border-radius:15px}
  .section-title{font-size:20px}
 }
-
 </style>
 </head>
 <body>
@@ -173,7 +123,6 @@ footer{border-color:#ffffff16;color:#8793a7}
 </nav>
 
 <main class="container">
-
 <section class="hero" id="inicio">
  <h1>O FUTEBOL ACONTECE AQUI!</h1>
  <p>Acompanhe os grandes campeonatos, confira partidas e prepare seus palpites em uma plataforma feita para quem vive o futebol.</p>
@@ -224,9 +173,9 @@ footer{border-color:#ffffff16;color:#8793a7}
 
 <section id="gp-bingo">
  <h2>🎱 BINGO GANHAPOSTA</h2>
- <p class="bingo-subtitle">Compre cartelas demonstrativas usando suas moedas virtuais GP.</p>
+ <p class="bingo-subtitle">Compre cartelas demonstrativas usando suas moedas virtuais GP. O sorteio é compartilhado e automático.</p>
  <div class="bingo-wallet" id="bingo-wallet">Saldo: entre na sua conta</div>
- <div class="bingo-status" id="bingo-status">Entre na sua conta para utilizar o bingo.</div>
+ <div class="bingo-status" id="bingo-status">Entre na sua conta para acompanhar o sorteio.</div>
  <div class="bingo-current"><span>ÚLTIMO NÚMERO</span><strong id="bingo-atual">--</strong></div>
  <div class="bingo-board" id="bingo-board">
   <div class="bingo-head">B</div><div class="bingo-head">I</div><div class="bingo-head">N</div><div class="bingo-head">G</div><div class="bingo-head">O</div>
@@ -235,14 +184,14 @@ footer{border-color:#ffffff16;color:#8793a7}
   <button class="bingo-btn" id="bingo-buy">COMPRAR CARTELA — 100 GP</button>
   <button class="bingo-btn secondary" id="bingo-start" disabled>INICIAR SORTEIO</button>
   <button class="bingo-btn secondary" id="bingo-new">NOVA CARTELA</button>
-  <button class="bingo-btn secondary" id="bingo-reset">REINICIAR</button>
+  <button class="bingo-btn secondary" id="bingo-reset">ATUALIZAR SORTEIO</button>
  </div>
  <div class="bingo-result" id="bingo-result"></div>
  <h3 style="color:#e8bd45;margin-top:20px">MINHAS CARTELAS</h3>
  <div id="my-cards"><p class="bingo-help">Entre na sua conta para ver suas cartelas.</p></div>
  <h3 style="color:#e8bd45;margin-top:20px">NÚMEROS SORTEADOS</h3>
- <div class="bingo-history" id="bingo-history"><span>Nenhum número sorteado</span></div>
- <p class="bingo-help">Demonstração gratuita, com moedas virtuais sem valor real. Não há apostas, depósitos, saques ou prêmios em dinheiro.</p>
+ <div class="bingo-history" id="bingo-history"><span>Aguardando o sorteio...</span></div>
+ <p class="bingo-help">Demonstração com moedas virtuais sem valor real. Não há apostas, depósitos, saques ou prêmios em dinheiro.</p>
 </section>
 
 <section id="sobre">
@@ -253,7 +202,6 @@ footer{border-color:#ffffff16;color:#8793a7}
 
 <footer>GANHAPOSTA © 2026<br>Todos os direitos reservados.</footer>
 
-<!-- MODAL DE LOGIN -->
 <div class="modal" id="auth-modal">
  <div class="login-box">
   <button class="close-modal" id="close-modal" type="button">×</button>
@@ -270,7 +218,6 @@ footer{border-color:#ffffff16;color:#8793a7}
  </div>
 </div>
 
-<!-- MODAL DE PERFIL -->
 <div class="modal" id="profile-modal">
  <div class="login-box">
   <button class="close-modal" type="button" onclick="closeBox('profile-modal')">×</button>
@@ -281,7 +228,6 @@ footer{border-color:#ffffff16;color:#8793a7}
  </div>
 </div>
 
-<!-- MODAL DE SALDO -->
 <div class="modal" id="balance-modal">
  <div class="login-box">
   <button class="close-modal" type="button" onclick="closeBox('balance-modal')">×</button>
@@ -313,7 +259,6 @@ function filtrar(liga,botao){
   jogo.classList.toggle('hidden',liga!=='todos'&&jogo.dataset.liga!==liga);
  });
 }
-
 function closeBox(id){document.getElementById(id).classList.remove("open")}
 function openBox(id){document.getElementById(id).classList.add("open")}
 
@@ -334,7 +279,6 @@ function closeAuth(){authModal.classList.remove("open")}
 document.getElementById("login-button").onclick=openAuth;
 document.getElementById("close-modal").onclick=closeAuth;
 authModal.addEventListener("click",e=>{if(e.target===authModal)closeAuth()});
-
 document.querySelectorAll(".modal").forEach(m=>{
  m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")});
 });
@@ -412,18 +356,18 @@ function updateHeader(user){
  document.getElementById("user-info").classList.toggle("hidden",!logged);
  document.getElementById("user-info").textContent=logged?user.email:"";
  document.getElementById("bingo-buy").disabled=!logged;
- document.getElementById("bingo-start").disabled=!logged||!activeCardId;
  document.getElementById("bingo-wallet").textContent=logged?"Saldo: carregando...":"Saldo: entre na sua conta";
  if(logged){
   loadAccount();
   loadProfile();
   loadPurchasedCards();
+  setTimeout(()=>{if(window.gpSyncBingo)window.gpSyncBingo()},0);
  }else{
   walletBalance=0;
   purchasedCards=[];
   activeCardId=null;
   document.getElementById("my-cards").innerHTML="<p class='bingo-help'>Entre na sua conta para ver suas cartelas.</p>";
-  document.getElementById("bingo-status").textContent="Entre na sua conta para utilizar o bingo.";
+  document.getElementById("bingo-status").textContent="Entre na sua conta para acompanhar o sorteio.";
   document.getElementById("bingo-wallet").textContent="Saldo: entre na sua conta";
  }
 }
@@ -441,7 +385,6 @@ async function loadProfile(){
   document.getElementById("profile-cpf").textContent=cpf==="Não informado"?cpf:formatCPF(cpf);
  }
 }
-
 function formatCPF(value){
  const n=String(value).replace(/\D/g,"");
  if(n.length!==11)return value;
@@ -456,17 +399,14 @@ async function loadAccount(){
   document.getElementById("bingo-wallet").textContent="Não foi possível carregar o saldo.";
   return;
  }
- // Contas criadas antes da carteira recebem 1.000 GP na primeira compra, pela função segura do banco.
  walletBalance=data?Number(data.balance):1000;
  updateBalanceDisplays();
 }
-
 function updateBalanceDisplays(){
  const value=walletBalance.toLocaleString("pt-BR")+" GP";
  document.getElementById("bingo-wallet").textContent="Saldo disponível: "+value;
  document.getElementById("modal-balance").textContent=value;
 }
-
 async function loadTransactions(){
  const box=document.getElementById("transaction-history");
  if(!currentUser)return;
@@ -487,20 +427,17 @@ async function loadTransactions(){
   div.className="transaction";
   const amount=Number(item.amount);
   const date=new Date(item.created_at).toLocaleString("pt-BR");
-  const amountText=(amount>0?"+":"")+amount+" GP";
-  div.innerHTML="";
   const desc=document.createElement("div");
   desc.textContent=item.description||"Movimentação";
   const val=document.createElement("strong");
   val.className=amount>=0?"positive":"negative";
-  val.textContent=amountText;
+  val.textContent=(amount>0?"+":"")+amount+" GP";
   const small=document.createElement("small");
   small.textContent=date;
   div.append(desc,val,small);
   box.appendChild(div);
  });
 }
-
 document.getElementById("profile-button").onclick=()=>{
  if(!currentUser)return;
  loadProfile();
@@ -520,17 +457,13 @@ supabaseClient.auth.getSession().then(({data,error})=>{
  if(error){message.textContent=error.message;return}
  updateHeader(data.session?.user||null);
 });
-
 document.getElementById("logout-button").onclick=async()=>{
  const {error}=await supabaseClient.auth.signOut();
  if(error)message.textContent=error.message;
- else{
-  stopTimer();
-  updateHeader(null);
- }
+ else updateHeader(null);
 };
 
-/* BINGO E CARTELAS */
+/* BINGO AUTOMÁTICO COMPARTILHADO */
 (function(){
  const board=document.getElementById("bingo-board");
  const status=document.getElementById("bingo-status");
@@ -539,12 +472,16 @@ document.getElementById("logout-button").onclick=async()=>{
  const result=document.getElementById("bingo-result");
  const startButton=document.getElementById("bingo-start");
  const buyButton=document.getElementById("bingo-buy");
+ const newButton=document.getElementById("bingo-new");
+ const resetButton=document.getElementById("bingo-reset");
+
  let drawn=[];
  let marked=new Set(["LIVRE"]);
- let timer=null;
- let finished=false;
  let card=[];
- let isPurchased=false;
+ let activeCardId=null;
+ let finished=false;
+ let polling=false;
+ let roundNumber=1;
 
  const ranges=[[1,15],[16,30],[31,45],[46,60],[61,75]];
 
@@ -556,7 +493,6 @@ document.getElementById("logout-button").onclick=async()=>{
   }
   return numbers.sort((a,b)=>a-b);
  }
-
  function generateCard(){
   const newCard=Array.from({length:5},()=>Array(5).fill(null));
   for(let col=0;col<5;col++){
@@ -566,24 +502,6 @@ document.getElementById("logout-button").onclick=async()=>{
   newCard[2][2]="LIVRE";
   return newCard;
  }
-
- function preparePreview(){
-  stopTimer();
-  card=generateCard();
-  drawn=[];
-  marked=new Set(["LIVRE"]);
-  finished=false;
-  isPurchased=false;
-  activeCardId=null;
-  current.textContent="--";
-  result.textContent="";
-  status.textContent="Prévia da cartela. Compre por 100 GP para jogar.";
-  startButton.disabled=true;
-  startButton.textContent="INICIAR SORTEIO";
-  renderCard();
-  renderHistory();
- }
-
  function renderCard(){
   board.innerHTML="";
   ["B","I","N","G","O"].forEach(letter=>{
@@ -601,48 +519,19 @@ document.getElementById("logout-button").onclick=async()=>{
     if(value==="LIVRE"){
      cell.classList.add("free","marked");
     }else{
-     if(drawn.includes(value))cell.classList.add("drawn");
-     if(marked.has(value))cell.classList.add("marked");
-     cell.addEventListener("click",()=>toggleMark(value,cell));
+     if(drawn.includes(Number(value)))cell.classList.add("drawn");
+     if(marked.has(Number(value)))cell.classList.add("marked");
+     cell.addEventListener("click",()=>toggleMark(Number(value),cell));
     }
     board.appendChild(cell);
    }
   }
  }
-
- function toggleMark(number,cell){
-  if(!isPurchased||finished||!drawn.includes(number))return;
-  if(marked.has(number)){
-   marked.delete(number);
-   cell.classList.remove("marked");
-  }else{
-   marked.add(number);
-   cell.classList.add("marked");
-  }
-  checkBingo();
- }
-
- function checkBingo(){
-  const lines=[];
-  for(let r=0;r<5;r++)lines.push(card[r]);
-  for(let c=0;c<5;c++)lines.push(card.map(row=>row[c]));
-  lines.push(card.map((row,i)=>row[i]));
-  lines.push(card.map((row,i)=>row[4-i]));
-  if(lines.some(line=>line.every(n=>marked.has(n)))){
-   finished=true;
-   stopTimer();
-   status.textContent="🎉 BINGO! Você completou uma linha!";
-   result.textContent="Parabéns! Bingo demonstrativo concluído.";
-   startButton.textContent="SORTEIO ENCERRADO";
-   startButton.disabled=true;
-  }
- }
-
  function renderHistory(){
   history.innerHTML="";
-  if(drawn.length===0){
+  if(!drawn.length){
    const empty=document.createElement("span");
-   empty.textContent="Nenhum número sorteado";
+   empty.textContent="Aguardando o primeiro número...";
    history.appendChild(empty);
    return;
   }
@@ -652,47 +541,75 @@ document.getElementById("logout-button").onclick=async()=>{
    history.appendChild(item);
   });
  }
-
- function drawNumber(){
-  if(finished)return;
-  const available=[];
-  for(let n=1;n<=75;n++)if(!drawn.includes(n))available.push(n);
-  if(available.length===0){
-   stopTimer();
-   status.textContent="Todos os números foram sorteados.";
-   startButton.disabled=true;
+ function checkBingo(){
+  const lines=[];
+  for(let r=0;r<5;r++)lines.push(card[r]);
+  for(let c=0;c<5;c++)lines.push(card.map(row=>row[c]));
+  lines.push(card.map((row,i)=>row[i]));
+  lines.push(card.map((row,i)=>row[4-i]));
+  if(lines.some(line=>line.every(n=>marked.has(n)))){
+   finished=true;
+   result.textContent="🎉 BINGO! Você completou uma linha!";
+   status.textContent="Bingo demonstrativo concluído na sua cartela.";
+  }
+ }
+ function toggleMark(number,cell){
+  if(!activeCardId||!drawn.includes(number))return;
+  if(marked.has(number)){
+   marked.delete(number);
+   cell.classList.remove("marked");
+  }else{
+   marked.add(number);
+   cell.classList.add("marked");
+  }
+  checkBingo();
+ }
+ async function syncDraw(){
+  if(!currentUser||polling)return;
+  polling=true;
+  try{
+   const {data,error}=await supabaseClient.rpc("gp_bingo_tick");
+   if(error)throw error;
+   if(!data)throw new Error("Não foi possível consultar o sorteio.");
+   const previous=drawn.join(",");
+   drawn=Array.isArray(data.drawn_numbers)?data.drawn_numbers.map(Number):[];
+   roundNumber=Number(data.round_number||1);
+   current.textContent=data.current_number??"--";
+   if(previous!==drawn.join(",")){
+    renderCard();
+    renderHistory();
+   }
+   if(data.status==="running"){
+    status.textContent="🎱 Rodada "+roundNumber+" — sorteio automático em andamento!";
+   }else if(data.status==="finished"){
+    status.textContent="Rodada "+roundNumber+" finalizada. Nova rodada em breve!";
+   }else{
+    status.textContent="Preparando o sorteio automático...";
+   }
+   if(drawn.length===75){
+    status.textContent="Todos os 75 números foram sorteados. Nova rodada em breve!";
+   }
+  }catch(error){
+   console.error("Erro no sorteio:",error);
+   status.textContent="Não foi possível atualizar o sorteio. Tentando novamente...";
+  }finally{
+   polling=false;
+  }
+ }
+ function preparePreview(){
+  card=generateCard();
+  marked=new Set(["LIVRE"]);
+  activeCardId=null;
+  finished=false;
+  result.textContent="";
+  renderCard();
+ }
+ buyButton.addEventListener("click",async()=>{
+  if(!currentUser){
+   status.textContent="Entre na sua conta para comprar uma cartela.";
    return;
   }
-  const number=available[Math.floor(Math.random()*available.length)];
-  drawn.push(number);
-  current.textContent=number;
-  status.textContent="Número sorteado: "+number+". Marque na cartela se ele aparecer.";
-  renderCard();
-  renderHistory();
-  if(drawn.length===75){
-   stopTimer();
-   status.textContent="Todos os 75 números foram sorteados.";
-   startButton.disabled=true;
-  }
- }
-
- function stopTimer(){
-  if(timer!==null){clearInterval(timer);timer=null}
- }
-
- startButton.addEventListener("click",()=>{
-  if(!currentUser){status.textContent="Entre na sua conta primeiro.";return}
-  if(!isPurchased){status.textContent="Compre uma cartela antes de iniciar.";return}
-  if(timer!==null||finished||drawn.length===75)return;
-  startButton.textContent="SORTEIO EM ANDAMENTO";
-  status.textContent="Sorteio em andamento...";
-  drawNumber();
-  if(!finished&&drawn.length<75)timer=setInterval(drawNumber,3000);
- });
-
- buyButton.addEventListener("click",async()=>{
-  if(!currentUser){status.textContent="Entre na sua conta para comprar uma cartela.";return}
-  if(!card.length)card=generateCard();
+  if(!card.length)preparePreview();
   buyButton.disabled=true;
   status.textContent="Processando compra...";
   try{
@@ -701,51 +618,44 @@ document.getElementById("logout-button").onclick=async()=>{
    if(!data||data.success!==true)throw new Error("Não foi possível confirmar a compra.");
    walletBalance=Number(data.balance);
    updateBalanceDisplays();
-   isPurchased=true;
    activeCardId=data.card_id||null;
-   drawn=[];
    marked=new Set(["LIVRE"]);
    finished=false;
-   current.textContent="--";
    result.textContent="";
-   startButton.disabled=false;
-   startButton.textContent="INICIAR SORTEIO";
-   status.textContent="Cartela comprada! Você já pode iniciar o sorteio.";
+   status.textContent="Cartela comprada! O sorteio já está acontecendo automaticamente.";
    renderCard();
-   renderHistory();
    await loadPurchasedCards();
    await loadTransactions();
+   await syncDraw();
   }catch(error){
    status.textContent=error.message||"Erro ao comprar cartela.";
-   console.error("Erro na compra:",error);
+   console.error(error);
   }finally{
    buyButton.disabled=false;
   }
  });
-
- document.getElementById("bingo-new").addEventListener("click",()=>{
-  if(!currentUser){status.textContent="Entre na sua conta primeiro.";return}
+ newButton.addEventListener("click",()=>{
+  if(!currentUser){
+   status.textContent="Entre na sua conta primeiro.";
+   return;
+  }
   preparePreview();
+  status.textContent="Nova prévia criada. O sorteio continua normalmente.";
  });
-
- document.getElementById("bingo-reset").addEventListener("click",()=>{
-  if(!isPurchased){preparePreview();return}
-  stopTimer();
-  drawn=[];
-  marked=new Set(["LIVRE"]);
-  finished=false;
-  current.textContent="--";
-  result.textContent="";
-  startButton.disabled=false;
-  startButton.textContent="INICIAR SORTEIO";
-  status.textContent="Sorteio reiniciado nesta demonstração.";
-  renderCard();
-  renderHistory();
+ resetButton.addEventListener("click",()=>{
+  syncDraw();
+  status.textContent="Atualizando os números do sorteio...";
  });
+ startButton.style.display="none";
+ resetButton.textContent="ATUALIZAR SORTEIO";
+ preparePreview();
 
  window.loadPurchasedCards=async function(){
   const box=document.getElementById("my-cards");
-  if(!currentUser){box.innerHTML="<p>Entre na sua conta.</p>";return}
+  if(!currentUser){
+   box.innerHTML="<p>Entre na sua conta.</p>";
+   return;
+  }
   box.innerHTML="<p>Carregando cartelas...</p>";
   const {data,error}=await supabaseClient.from("gp_bingo_cards").select("id,card_numbers,price,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
   if(error){
@@ -754,63 +664,56 @@ document.getElementById("logout-button").onclick=async()=>{
    return;
   }
   purchasedCards=data||[];
-  if(purchasedCards.length===0){
+  if(!purchasedCards.length){
    box.innerHTML="<p class='bingo-help'>Você ainda não comprou cartelas.</p>";
    return;
   }
   box.innerHTML="";
-  purchasedCards.forEach((item,index)=>{
+  purchasedCards.forEach(item=>{
    const div=document.createElement("div");
    div.className="purchased-card";
    const info=document.createElement("span");
    info.textContent="Cartela #"+item.id+" — "+item.price+" GP";
    const button=document.createElement("button");
    button.textContent="JOGAR";
-   button.onclick=()=>loadPurchasedCard(item);
+   button.onclick=()=>{
+    card=item.card_numbers;
+    activeCardId=item.id;
+    marked=new Set(["LIVRE"]);
+    finished=false;
+    result.textContent="";
+    renderCard();
+    syncDraw();
+    document.getElementById("gp-bingo").scrollIntoView({behavior:"smooth"});
+   };
    div.append(info,button);
    box.appendChild(div);
   });
  };
 
- function loadPurchasedCard(item){
-  stopTimer();
-  card=item.card_numbers;
-  activeCardId=item.id;
-  isPurchased=true;
-  drawn=[];
-  marked=new Set(["LIVRE"]);
-  finished=false;
-  current.textContent="--";
-  result.textContent="";
-  startButton.disabled=false;
-  startButton.textContent="INICIAR SORTEIO";
-  status.textContent="Cartela #"+item.id+" selecionada. Inicie o sorteio.";
-  renderCard();
-  renderHistory();
-  document.getElementById("gp-bingo").scrollIntoView({behavior:"smooth"});
- }
+ setInterval(()=>{
+  if(currentUser)syncDraw();
+ },1000);
 
- window.stopTimer=stopTimer;
- preparePreview();
+ window.gpSyncBingo=syncDraw;
 })();
 
 async function loadPurchasedCards(){
  if(window.loadPurchasedCards)await window.loadPurchasedCards();
 }
 
-/* ===== INDICAÇÃO GANHAPOSTA ===== */
+/* INDICAÇÃO GANHAPOSTA */
 (function(){
  const STORAGE_KEY="gp_referral_pending";
  const params=new URLSearchParams(window.location.search);
  const incomingCode=(params.get("ref")||"").trim().toUpperCase();
 
- if(incomingCode && /^[A-Z0-9]{8}$/.test(incomingCode)){
+ if(incomingCode&&/^[A-Z0-9]{8}$/.test(incomingCode)){
   localStorage.setItem(STORAGE_KEY,incomingCode);
  }
 
- // Adiciona o acesso ao menu
  const menu=document.querySelector(".menu");
- if(menu && !document.getElementById("gp-referral-link")){
+ if(menu&&!document.getElementById("gp-referral-link")){
   const link=document.createElement("a");
   link.id="gp-referral-link";
   link.href="#gp-referral";
@@ -818,38 +721,21 @@ async function loadPurchasedCards(){
   menu.appendChild(link);
  }
 
- // Cria a área de indicação
  const about=document.getElementById("sobre");
- if(about && !document.getElementById("gp-referral")){
+ if(about&&!document.getElementById("gp-referral")){
   about.insertAdjacentHTML("afterend",`
    <section id="gp-referral" class="card" style="margin-top:25px;border:1px solid #d6a928;padding:22px">
     <h2 style="color:#e8bd45;margin-bottom:10px">🎁 INDIQUE E GANHE</h2>
-    <p style="margin-bottom:15px;color:#c0cada">
-     Convide amigos para conhecer o GANHAPOSTA e receba moedas virtuais demonstrativas.
-    </p>
-    <div class="info-line">
-     <strong>Seu código de indicação</strong>
-     <span id="gp-my-referral-code">Carregando...</span>
-    </div>
-    <div class="info-line">
-     <strong>Seu link de convite</strong>
-     <span id="gp-my-referral-url" style="overflow-wrap:anywhere">Carregando...</span>
-    </div>
-    <div class="info-line">
-     <strong>Indicações válidas</strong>
-     <span id="gp-referral-count">0</span>
-    </div>
-    <div class="info-line">
-     <strong>Recompensa</strong>
-     <span>100 GP virtuais por indicação válida. Limite de 10 indicações.</span>
-    </div>
+    <p style="margin-bottom:15px;color:#c0cada">Convide amigos para conhecer o GANHAPOSTA e receba moedas virtuais demonstrativas.</p>
+    <div class="info-line"><strong>Seu código de indicação</strong><span id="gp-my-referral-code">Carregando...</span></div>
+    <div class="info-line"><strong>Seu link de convite</strong><span id="gp-my-referral-url" style="overflow-wrap:anywhere">Carregando...</span></div>
+    <div class="info-line"><strong>Indicações válidas</strong><span id="gp-referral-count">0</span></div>
+    <div class="info-line"><strong>Recompensa</strong><span>100 GP virtuais por indicação válida. Limite de 10 indicações.</span></div>
     <div class="bingo-buttons">
      <button class="bingo-btn" id="gp-copy-referral">COPIAR MEU LINK</button>
      <button class="bingo-btn secondary" id="gp-share-referral">COMPARTILHAR WHATSAPP</button>
     </div>
-    <p id="gp-referral-message" style="color:#e8bd45;text-align:center;font-size:13px">
-     Entre na sua conta para consultar seu código.
-    </p>
+    <p id="gp-referral-message" style="color:#e8bd45;text-align:center;font-size:13px">Entre na sua conta para consultar seu código.</p>
     <p class="bingo-help">As recompensas são exclusivamente moedas virtuais de demonstração, sem valor financeiro, saque ou conversão em dinheiro.</p>
    </section>
   `);
@@ -859,64 +745,43 @@ async function loadPurchasedCards(){
 
  async function loadReferralData(){
   if(!currentUser)return;
-
   const messageBox=document.getElementById("gp-referral-message");
   messageBox.textContent="Carregando seus dados de indicação...";
-
-  const {data:codeData,error:codeError}=await supabaseClient
-   .from("gp_referral_codes")
-   .select("code")
-   .eq("user_id",currentUser.id)
-   .maybeSingle();
-
+  const {data:codeData,error:codeError}=await supabaseClient.from("gp_referral_codes").select("code").eq("user_id",currentUser.id).maybeSingle();
   if(codeError){
    messageBox.textContent="Não foi possível carregar seu código.";
    console.error(codeError);
    return;
   }
-
   if(!codeData){
    messageBox.textContent="Código ainda não disponível. Tente novamente mais tarde.";
    return;
   }
-
   const code=codeData.code;
   const url=new URL(window.location.href);
   url.searchParams.set("ref",code);
   referralUrl=url.toString();
-
   document.getElementById("gp-my-referral-code").textContent=code;
   document.getElementById("gp-my-referral-url").textContent=referralUrl;
 
-  const {count,error:countError}=await supabaseClient
-   .from("gp_referrals")
-   .select("*",{count:"exact",head:true})
-   .eq("referrer_user_id",currentUser.id);
-
+  const {count,error:countError}=await supabaseClient.from("gp_referrals").select("*",{count:"exact",head:true}).eq("referrer_user_id",currentUser.id);
   if(countError){
    console.error(countError);
    document.getElementById("gp-referral-count").textContent="Indisponível";
   }else{
    document.getElementById("gp-referral-count").textContent=String(count||0)+" de 10";
   }
-
   messageBox.textContent="Seu link está pronto para compartilhar!";
  }
 
  async function registerPendingReferral(user){
   const code=localStorage.getItem(STORAGE_KEY);
-  if(!user || !code || window.gpReferralProcessing)return;
-
+  if(!user||!code||window.gpReferralProcessing)return;
   window.gpReferralProcessing=true;
-
   try{
-   const {data,error}=await supabaseClient.rpc("gp_register_referral",{
-    p_code:code
-   });
-
+   const {data,error}=await supabaseClient.rpc("gp_register_referral",{p_code:code});
    if(error)throw error;
-
-   if(data && data.success===true){
+   if(data&&data.success===true){
     localStorage.removeItem(STORAGE_KEY);
     console.log("Indicação registrada com sucesso.");
     await loadReferralData();
@@ -935,7 +800,6 @@ async function loadPurchasedCards(){
    alert("Entre na sua conta para carregar seu link.");
    return;
   }
-
   try{
    await navigator.clipboard.writeText(referralUrl);
    document.getElementById("gp-referral-message").textContent="Link copiado com sucesso!";
@@ -946,8 +810,7 @@ async function loadPurchasedCards(){
    area.select();
    const copied=document.execCommand("copy");
    area.remove();
-   document.getElementById("gp-referral-message").textContent=
-    copied?"Link copiado com sucesso!":"Não foi possível copiar. Selecione o link manualmente.";
+   document.getElementById("gp-referral-message").textContent=copied?"Link copiado com sucesso!":"Não foi possível copiar. Selecione o link manualmente.";
   }
  });
 
@@ -956,7 +819,6 @@ async function loadPurchasedCards(){
    alert("Entre na sua conta para carregar seu link.");
    return;
   }
-
   const text="Venha conhecer o GANHAPOSTA! Acesse pelo meu link: "+referralUrl;
   window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
  });
@@ -980,10 +842,6 @@ async function loadPurchasedCards(){
   registerPendingReferral(currentUser);
  }
 })();
-</script>
-</body>
-</html>
-
 </script>
 </body>
 </html>
