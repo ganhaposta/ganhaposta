@@ -531,6 +531,28 @@ function showPage(page,button){
 
   document.querySelectorAll(".nav-item,.mobile-nav button").forEach(b=>{
     b.classList.remove("active");
+    const action = b.getAttribute("onclick") || "";
+    if(action.includes("showPage('" + page + "'")){
+      b.classList.add("active");
+    }
+  });
+
+  if(button) button.classList.add("active");
+
+  if(page === "admin") loadCambistas();
+}
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
+  });
+
+  const target = document.getElementById(page);
+  if(!target) return;
+
+  target.classList.add("active");
+
+  document.querySelectorAll(".nav-item,.mobile-nav button").forEach(b=>{
+    b.classList.remove("active");
   });
 
   if(button){
