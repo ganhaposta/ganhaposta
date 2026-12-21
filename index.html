@@ -3,983 +3,592 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="GANHAPOSTA">
-<title>GANHAPOSTA PREMIUM</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<meta name="theme-color" content="#0b0f17">
+<title>GANHAPOSTA · Esportes & Apostas</title>
+<script src="https://jsdelivr.net"></script>
 <style>
-:root{
---bg:#090909;
---panel:#171717;
---gold:#c69b42;
---gold2:#f1cb70;
---text:#f8f5ed;
---muted:#aaa397;
---border:#45371f;
-}
-*{box-sizing:border-box}
-body{
-margin:0;font-family:Arial,sans-serif;
-background:radial-gradient(ellipse at top right,#292113,transparent 40%),var(--bg);
-color:var(--text);
-}
-header{
-height:68px;background:#101010;border-bottom:1px solid var(--border);
-display:flex;align-items:center;justify-content:space-between;
-padding:0 20px;position:sticky;top:0;z-index:10;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:var(--gold2)}
-.logo span{color:white}
-.header-right{display:flex;gap:12px;align-items:center}
-.balance{color:var(--gold2);font-weight:bold}
-button{
-border:0;border-radius:9px;padding:12px 16px;
-font-weight:bold;cursor:pointer;
-}
-button:disabled{opacity:.5;cursor:not-allowed}
-.gold-btn{background:linear-gradient(135deg,#f0ce7c,#a87928);color:#171109}
-.dark-btn{background:#29251e;color:#f0d99f;border:1px solid var(--border)}
-.red-btn{background:#762e2e;color:white}
-.green-btn{background:#285b39;color:white}
-.layout{display:flex;min-height:calc(100vh - 68px)}
-.sidebar{
-width:225px;background:#101010;border-right:1px solid var(--border);
-padding:20px 12px;flex-shrink:0;
-}
-.side-label{color:#a68a50;font-size:11px;letter-spacing:2px;padding:10px}
-.nav-item{
-display:block;width:100%;text-align:left;background:transparent;
-color:#bdb5a6;margin:4px 0;padding:14px;border-radius:10px;
-}
-.nav-item.active,.nav-item:hover{
-background:linear-gradient(100deg,#453316,#241d12);
-color:var(--gold2);border:1px solid #80632d;
-}
-main{flex:1;padding:25px;max-width:1450px;margin:auto;width:100%}
-.page{display:none}
-.page.active{display:block}
-.panel{
-background:linear-gradient(145deg,#1c1b18,#111);
-border:1px solid var(--border);border-radius:16px;
-padding:20px;margin-bottom:18px;
-box-shadow:0 10px 30px #0007;
-}
-.welcome{
-position:relative;overflow:hidden;padding:45px 32px;
-border-radius:20px;
-background:
-linear-gradient(90deg,rgba(0,0,0,.90),rgba(0,0,0,.40)),
-url("IMG_1172_Original.jpeg") center 55%/cover no-repeat;
-border:1px solid #80632d;margin-bottom:20px;min-height:260px;
-}
-.welcome h1{font-size:30px;margin:8px 0;color:#fff8e9}
-.welcome p{color:#f1e4c8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.summary-card{
-background:linear-gradient(145deg,#211f1a,#121212);
-border:1px solid #514126;border-radius:15px;padding:20px;
-}
-.summary-label{color:var(--muted);font-size:13px}
-.summary-value{color:var(--gold2);font-size:25px;font-weight:bold;margin-top:10px}
-h2,h3{color:#f4e7c8}
-input{
-width:100%;padding:13px;margin:7px 0 14px;
-background:#101010;border:1px solid #4c402b;
-border-radius:8px;color:white;font-size:15px;
-}
-label{color:#d7c9a8}
-.notice{
-background:#211d14;border:1px solid #73592b;
-padding:13px;border-radius:9px;color:#dfc995;margin:12px 0;
-}
-.match,.bingo-card,.slot-game{
-background:linear-gradient(135deg,#211f1a,#141414);
-border:1px solid #514126;border-radius:13px;padding:16px;margin:10px 0;
-}
-.match{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.score{color:var(--gold2);font-weight:bold}
-.bingo-card{cursor:pointer}
-.bingo-card.selected{border:2px solid var(--gold2)}
-.bingo-table{width:100%;border-spacing:5px;text-align:center}
-.bingo-table th{color:var(--gold2)}
-.bingo-table td{
-background:#302b20;padding:12px;border-radius:7px;
-cursor:pointer;color:#eee2c5;
-}
-.bingo-table td.marked{background:var(--gold);color:#171109}
-.slot-machine{
-display:flex;justify-content:center;gap:12px;
-padding:25px;background:#090909;border:2px solid #9a7534;
-border-radius:14px;margin:20px 0;
-}
-.slot-reel{
-background:linear-gradient(145deg,#fff8e8,#d9c9a7);
-color:#19140b;font-size:40px;padding:18px;
-border-radius:10px;min-width:65px;text-align:center;
-}
-footer{text-align:center;padding:25px;color:#918675;border-top:1px solid var(--border)}
-.mobile-nav{display:none}
-#authSection{max-width:440px;margin:35px auto}
-small{color:var(--muted)}
-.admin-row{
-display:flex;justify-content:space-between;align-items:center;
-gap:12px;flex-wrap:wrap;padding:15px 0;
-border-bottom:1px solid #45371f;
-}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
-.status-active{color:#8ddd9b;font-weight:bold}
-.status-blocked{color:#ff9292;font-weight:bold}
-.admin-message{display:none}
-@media(max-width:700px){
-.sidebar{display:none}
-main{padding:15px 12px 100px}
-header{padding:0 12px}
-.logo{font-size:19px}
-.welcome{padding:23px 18px}
-.welcome h1{font-size:25px}
-.mobile-nav{
-display:flex;position:fixed;bottom:0;left:0;right:0;
-background:#101010;border-top:1px solid #6b5127;
-justify-content:space-around;padding:9px 2px;
-z-index:20;overflow-x:auto;
-}
-.mobile-nav button{
-background:transparent;color:#a99d86;
-padding:8px 4px;font-size:11px;white-space:nowrap;
-}
-.mobile-nav button.active{color:var(--gold2)}
-.match{flex-wrap:wrap}
+:root {
+  --bg: #0b0f17;
+  --header: #121722;
+  --surface: #141a26;
+  --card: #1b2232;
+  --card-hover: #232c40;
+  --border: #263044;
+  --gold: #f2b705;
+  --gold-light: #ffcf33;
+  --gold-dark: #c99400;
+  --text: #ffffff;
+  --muted: #8e99ad;
+  --green: #00d084;
+  --red: #ff4d4f;
 }
 
-/* ===== NOVA CAMADA VISUAL GANHAPOSTA ===== */
-:root{
-  --bg:#08090b; --panel:#12151a; --gold:#d5a83d; --gold2:#f4d27d;
-  --text:#f7f4ec; --muted:#9da3ad; --border:#303039;
-}
-body{
-  background:
-    radial-gradient(ellipse at 75% -10%,rgba(194,145,48,.17),transparent 42%),
-    radial-gradient(ellipse at 5% 35%,rgba(38,55,78,.18),transparent 40%),
-    #08090b;
-  color:var(--text);
-}
-header{
-  height:74px; padding:0 clamp(14px,3vw,42px);
-  background:rgba(10,11,14,.96); border-bottom:1px solid rgba(213,168,61,.28);
-  box-shadow:0 8px 28px #0008; backdrop-filter:blur(12px);
-}
-.logo{font-size:24px;letter-spacing:2.5px}
-.logo:before{content:"";display:inline-block;width:5px;height:25px;background:var(--gold);margin-right:10px;vertical-align:-5px;border-radius:4px}
-.balance{background:#211b10;border:1px solid #695127;padding:9px 13px;border-radius:999px}
-button{transition:transform .18s ease,filter .18s ease,background .18s ease}
-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.gold-btn{background:linear-gradient(135deg,#f7d985,#c18b2b);box-shadow:0 5px 16px #c18b2b30}
-.dark-btn{background:#1a1d23;border:1px solid #45434a}
-.layout{max-width:1700px;margin:0 auto}
-.sidebar{
-  width:246px;background:rgba(13,15,19,.94);border-right:1px solid #282932;
-  padding:24px 14px;
-}
-.side-label{font-weight:800;color:#b8944a;font-size:10px;letter-spacing:2.2px}
-.nav-item{font-size:14px;font-weight:700;border:1px solid transparent;padding:14px 15px}
-.nav-item.active,.nav-item:hover{
-  background:linear-gradient(100deg,rgba(213,168,61,.19),rgba(213,168,61,.04));
-  color:var(--gold2);border:1px solid rgba(213,168,61,.35);
-}
-main{padding:clamp(16px,2.5vw,34px);max-width:1500px}
-.panel{
-  background:linear-gradient(145deg,rgba(24,27,33,.98),rgba(15,17,21,.98));
-  border:1px solid #30323a;border-radius:18px;padding:clamp(17px,2vw,25px);
-  box-shadow:0 14px 38px #0005;
-}
-.welcome{
-  min-height:285px;padding:clamp(25px,4vw,48px);
-  background:
-    linear-gradient(90deg,rgba(5,7,10,.96) 0%,rgba(5,7,10,.78) 48%,rgba(5,7,10,.25) 100%),
-    url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat;
-  border:1px solid rgba(213,168,61,.48);box-shadow:0 18px 45px #0007;
-}
-.welcome-tag{font-size:11px;letter-spacing:3px;color:var(--gold2);font-weight:900}
-.welcome h1{font-size:clamp(27px,4vw,42px);max-width:650px;line-height:1.12}
-.welcome p{font-size:15px;max-width:540px;color:#ddd5c4;line-height:1.6}
-.grid{gap:15px}
-.summary-card{
-  background:linear-gradient(145deg,#1b1e24,#111318);
-  border:1px solid #333640;border-radius:16px;padding:21px;
-  position:relative;overflow:hidden;
-}
-.summary-card:after{content:"";position:absolute;right:-22px;top:-25px;width:90px;height:90px;border:1px solid #d5a83d22;border-radius:50%}
-.summary-label{font-size:12px;letter-spacing:.4px}
-.summary-value{font-size:24px}
-h2{font-size:23px;margin-top:0}
-h3{font-size:17px}
-input{
-  background:#0d1015;border:1px solid #3b3e47;border-radius:10px;
-  padding:14px 15px;outline:none;
-}
-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d5a83d1c}
-.notice{background:#211c12;border:1px solid #6c542b;color:#ead6a7;line-height:1.5}
-.match{
-  background:linear-gradient(135deg,#1a1e25,#111419);
-  border:1px solid #363a44;border-radius:15px;padding:18px 20px;
-  min-height:78px;box-shadow:0 8px 20px #0003;
-}
-.match:hover{border-color:#a98239}
-.score{font-size:17px;background:#292317;border:1px solid #70552b;border-radius:9px;padding:8px 13px}
-.bingo-card{background:linear-gradient(145deg,#1b1e24,#111318);border:1px solid #3a3d45}
-.bingo-card:hover,.bingo-card.selected{border-color:var(--gold2);box-shadow:0 0 0 1px #d5a83d35}
-.bingo-table td{background:#252a32;border:1px solid #3b414b}
-.bingo-table td.marked{background:var(--gold2);color:#15120b}
-.slot-machine{background:radial-gradient(ellipse,#242019,#090a0d);border-color:#9a7534}
-.slot-reel{box-shadow:inset 0 2px 8px #0003}
-.admin-row{border-bottom-color:#30333b}
-footer{background:#0b0d11;border-top-color:#292b32;font-size:12px}
-#authSection{padding:18px 14px}
-#authSection .panel{border-color:#514126;box-shadow:0 18px 55px #0008}
-.mobile-nav{
-  background:rgba(10,12,16,.97)!important;border-top:1px solid #66502b!important;
-  box-shadow:0 -8px 28px #0008;backdrop-filter:blur(12px)
-}
-.mobile-nav button{font-weight:700}
-.mobile-nav button.active{color:var(--gold2);text-shadow:0 0 12px #d5a83d55}
-@media(max-width:700px){
-  header{height:64px}
-  .logo{font-size:18px;letter-spacing:1.5px}
-  .balance{font-size:11px;padding:7px 9px}
-  .welcome{min-height:250px;background-position:58% center}
-  .match{gap:8px;padding:14px}
-  .match strong{font-size:13px}
-  .score{font-size:14px;padding:7px 9px}
-  .mobile-nav{padding-bottom:max(9px,env(safe-area-inset-bottom))}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="logo">GANHA<span>POSTA</span></div>
-<div class="header-right">
-<span class="balance" id="headerBalance">GP 1.000</span>
-<button class="dark-btn" onclick="logout()" id="logoutBtn" style="display:none">Sair</button>
-</div>
-</header>
-
-<section id="authSection">
-<div class="panel">
-<h2>Bem-vindo ao GANHAPOSTA</h2>
-<p>Entre ou crie sua conta para acessar a plataforma.</p>
-<div id="authMessage" class="notice" style="display:none"></div>
-<label>E-mail</label>
-<input id="email" type="email" placeholder="Seu e-mail">
-<label>Senha</label>
-<input id="password" type="password" placeholder="Sua senha">
-<button class="gold-btn" style="width:100%" onclick="login()">ENTRAR</button>
-<button class="dark-btn" style="width:100%;margin-top:9px" onclick="register()">CRIAR CONTA</button>
-<p><small>As moedas GP são virtuais e não possuem valor monetário.</small></p>
-</div>
-</section>
-
-<div id="app" style="display:none">
-<div class="layout">
-
-<aside class="sidebar">
-<div class="side-label">MENU PRINCIPAL</div>
-<button class="nav-item active" onclick="showPage('home',this)">⌂ Início</button>
-<button class="nav-item" onclick="showPage('futebol',this)">⚽ Futebol</button>
-<button class="nav-item" onclick="showPage('bingo',this)">▦ Bingo</button>
-<button class="nav-item" onclick="showPage('cassino',this)">🎰 Cassino</button>
-<button class="nav-item" onclick="showPage('perfil',this)">♙ Meu perfil</button>
-<button class="nav-item" onclick="showPage('sobre',this)">ⓘ Sobre</button>
-<button class="nav-item" id="adminMenu" style="display:none" onclick="showPage('admin',this)">⚙ Administração</button>
-</aside>
-
-<main>
-
-<section class="page active" id="home">
-<div class="welcome">
-<div class="welcome-tag">PLATAFORMA PREMIUM</div>
-<h1>Bem-vindo ao GANHAPOSTA!</h1>
-<p>Futebol, informação e entretenimento em uma experiência premium.</p>
-<button class="gold-btn" onclick="showPage('bingo')">JOGAR BINGO</button>
-</div>
-<div class="grid">
-<div class="summary-card"><div class="summary-label">Minha carteira virtual</div><div class="summary-value" id="homeBalance">1.000 GP</div></div>
-<div class="summary-card"><div class="summary-label">Bingo</div><div class="summary-value">ATIVO</div></div>
-<div class="summary-card"><div class="summary-label">Futebol</div><div class="summary-value">AO VIVO</div></div>
-<div class="summary-card"><div class="summary-label">Cassino</div><div class="summary-value">ATIVO</div></div>
-</div>
-<div class="panel" style="margin-top:18px">
-<h2>Bem-vindo à diversão</h2>
-<p>Acompanhe partidas, consulte informações esportivas e aproveite os recursos da plataforma.</p>
-<div class="notice">As moedas GP são exclusivamente virtuais. Não há depósitos, saques ou prêmios em dinheiro.</div>
-</div>
-</section>
-
-<section class="page" id="futebol">
-<div class="panel">
-<h2>⚽ Futebol</h2>
-<p>Partidas, placares e informações esportivas em um só lugar.</p>
-<div class="notice" id="footballStatus">Atualize para consultar as partidas disponibilizadas pela integração esportiva.</div>
-<button class="gold-btn" onclick="loadFootball()">ATUALIZAR PARTIDAS</button>
-<div id="footballMatches" style="margin-top:15px"></div>
-</div>
-</section>
-
-<section class="page" id="bingo">
-<div class="panel">
-<h2>▦ Bingo GANHAPOSTA</h2>
-<p>Escolha uma cartela e participe com moedas virtuais.</p>
-<div class="notice">Cada conta começa com 1.000 GP virtuais. As moedas não têm valor real.</div>
-<div class="summary-card">
-<div class="summary-label">Seu saldo</div>
-<div class="summary-value" id="bingoBalance">1.000 GP</div>
-</div>
-<h3>Cartelas disponíveis</h3>
-<div class="grid">
-<div class="bingo-card" onclick="selectCard(1,this)"><h3>Cartela 01</h3><p>100 GP</p><button class="gold-btn">Selecionar</button></div>
-<div class="bingo-card" onclick="selectCard(2,this)"><h3>Cartela 02</h3><p>100 GP</p><button class="gold-btn">Selecionar</button></div>
-<div class="bingo-card" onclick="selectCard(3,this)"><h3>Cartela 03</h3><p>100 GP</p><button class="gold-btn">Selecionar</button></div>
-</div>
-<button class="gold-btn" onclick="buyCard()">COMPRAR CARTELA</button>
-<div id="bingoGame" style="display:none">
-<h3>Sua cartela</h3>
-<p>Toque nos números para marcá-los.</p>
-<table class="bingo-table" id="bingoTable"></table>
-<button class="dark-btn" onclick="newBingo()">NOVA CARTELA</button>
-</div>
-</div>
-</section>
-
-<section class="page" id="cassino">
-<div class="panel" id="cassinoPainel">
-<h2>🎰 Cassino</h2>
-<p>Máquina de símbolos com créditos virtuais.</p>
-<div class="summary-card">
-<div class="summary-label">Seus créditos</div>
-<div class="summary-value" id="slotBalance">1.000</div>
-</div>
-<div class="slot-machine">
-<div class="slot-reel" id="reel1">🍒</div>
-<div class="slot-reel" id="reel2">⭐</div>
-<div class="slot-reel" id="reel3">🍀</div>
-</div>
-<button class="gold-btn" onclick="spinSlot()">GIRAR — 10 CRÉDITOS</button>
-<p id="slotMessage">Boa diversão!</p>
-<div class="notice">Jogo com créditos virtuais, sem valor monetário ou prêmios em dinheiro.</div>
-</div>
-</section>
-
-<section class="page" id="perfil">
-<div class="panel">
-<h2>Meu perfil</h2>
-<p id="profileEmail"></p>
-<p id="profileRole"></p>
-<div class="summary-card">
-<div class="summary-label">Saldo virtual</div>
-<div class="summary-value" id="profileBalance">1.000 GP</div>
-</div>
-<p><small>Conta conectada ao Supabase.</small></p>
-<button class="red-btn" onclick="logout()">SAIR DA CONTA</button>
-</div>
-</section>
-
-<section class="page" id="sobre">
-<div class="panel">
-<h2>Sobre o GANHAPOSTA</h2>
-<p>Uma plataforma de entretenimento com futebol, bingo e jogos.</p>
-<div class="notice">
-Todas as moedas e créditos são virtuais, sem conversão em dinheiro, depósitos ou saques.
-</div>
-<p>GANHAPOSTA PREMIUM © 2026</p>
-</div>
-</section>
-
-<section class="page" id="admin">
-<div class="panel">
-<h2>⚙ Painel administrativo</h2>
-<p>Gerenciamento de contas de cambistas.</p>
-<div class="notice">Área restrita ao administrador. As contas criadas aqui terão o perfil de cambista.</div>
-
-<h3>Cadastrar novo cambista</h3>
-<div id="adminMessage" class="notice admin-message"></div>
-
-<label>Nome do cambista</label>
-<input id="newCambistaName" type="text" placeholder="Nome completo">
-
-<label>E-mail</label>
-<input id="newCambistaEmail" type="email" placeholder="E-mail do cambista">
-
-<label>Senha inicial</label>
-<input id="newCambistaPassword" type="password" placeholder="Mínimo de 6 caracteres">
-
-<button class="gold-btn" id="createCambistaBtn" onclick="createCambista()">CRIAR CAMBISTA</button>
-
-<hr style="border-color:#45371f;margin:25px 0">
-
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-<h3>Cambistas cadastrados</h3>
-<button class="dark-btn" onclick="loadCambistas()">ATUALIZAR LISTA</button>
-</div>
-
-<div id="cambistaList">
-<p><small>Toque em atualizar lista para consultar os cambistas.</small></p>
-</div>
-</div>
-</section>
-
-</main>
-</div>
-
-<nav class="mobile-nav">
-<button class="active" onclick="showPage('home',this)">⌂<br>Início</button>
-<button onclick="showPage('futebol',this)">⚽<br>Futebol</button>
-<button onclick="showPage('bingo',this)">▦<br>Bingo</button>
-<button onclick="showPage('cassino',this)">🎰<br>Cassino</button>
-<button onclick="showPage('perfil',this)">♙<br>Perfil</button>
-<button id="adminMobileMenu" style="display:none" onclick="showPage('admin',this)">⚙<br>Admin</button>
-</nav>
-</div>
-
-<footer>GANHAPOSTA PREMIUM © 2026 — Moedas exclusivamente virtuais.</footer>
-
-<script>
-const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-let currentUser = null;
-let currentRole = null;
-let selectedCard = 0;
-let balance = 1000;
-let slotCredits = 1000;
-
-function localKey(){
-  return currentUser ? "gp_wallet_" + currentUser.id : "gp_guest";
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 76px;
 }
 
-function loadWallet(){
-  balance = Number(localStorage.getItem(localKey()));
-  if(!Number.isFinite(balance) || balance < 0){
-    balance = 1000;
-    localStorage.setItem(localKey(),balance);
-  }
-  updateBalance();
+button, input {
+  font: inherit;
 }
 
-function saveWallet(){
-  localStorage.setItem(localKey(),balance);
-  updateBalance();
+button {
+  cursor: pointer;
 }
 
-function updateBalance(){
-  document.getElementById("headerBalance").textContent =
-    "GP " + balance.toLocaleString("pt-BR");
-  document.getElementById("homeBalance").textContent =
-    balance.toLocaleString("pt-BR") + " GP";
-  document.getElementById("bingoBalance").textContent =
-    balance.toLocaleString("pt-BR") + " GP";
-  document.getElementById("profileBalance").textContent =
-    balance.toLocaleString("pt-BR") + " GP";
-  document.getElementById("slotBalance").textContent =
-    slotCredits.toLocaleString("pt-BR");
+.hidden {
+  display: none !important;
 }
 
-function showMessage(message){
-  const box = document.getElementById("authMessage");
-  box.textContent = message;
-  box.style.display = "block";
+/* HEADER */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 64px;
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
 }
 
-function showAdminMessage(message){
-  const box = document.getElementById("adminMessage");
-  box.textContent = message;
-  box.style.display = "block";
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-async function login(){
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const button = document.querySelector('#authSection button[onclick="login()"]');
-
-  if(!email || !password){
-    showMessage("Informe seu e-mail e sua senha.");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "ENTRANDO...";
-
-  try{
-    const {data,error} = await supabaseClient.auth.signInWithPassword({
-      email,password
-    });
-
-    if(error) throw error;
-
-    await enterApp(data.user);
-
-  }catch(error){
-    showMessage("Erro ao entrar: " + (error.message || "Verifique sua conexão."));
-  }finally{
-    button.disabled = false;
-    button.textContent = "ENTRAR";
-  }
+.hamburger {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px;
 }
 
-async function register(){
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const button = document.querySelector('#authSection button[onclick="register()"]');
-
-  if(!email || !password){
-    showMessage("Informe seu e-mail e sua senha.");
-    return;
-  }
-
-  if(password.length < 6){
-    showMessage("A senha precisa ter pelo menos 6 caracteres.");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "CADASTRANDO...";
-
-  try{
-    const {data,error} = await supabaseClient.auth.signUp({
-      email,password
-    });
-
-    if(error) throw error;
-
-    if(data.session && data.user){
-      await enterApp(data.user);
-    }else{
-      showMessage("Cadastro realizado! Verifique seu e-mail para confirmar a conta.");
-    }
-
-  }catch(error){
-    showMessage("Erro no cadastro: " + (error.message || "Verifique sua conexão."));
-  }finally{
-    button.disabled = false;
-    button.textContent = "CRIAR CONTA";
-  }
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  color: var(--gold);
+  text-transform: uppercase;
 }
 
-async function logout(){
-  try{
-    await supabaseClient.auth.signOut();
-  }catch(error){
-    console.error("Erro ao sair:",error);
-  }
-
-  currentUser = null;
-  currentRole = null;
-
-  document.getElementById("app").style.display = "none";
-  document.getElementById("authSection").style.display = "block";
-  document.getElementById("logoutBtn").style.display = "none";
-  document.getElementById("adminMenu").style.display = "none";
-  document.getElementById("adminMobileMenu").style.display = "none";
+.logo span {
+  color: #ffffff;
 }
 
-async function enterApp(user){
-  currentUser = user;
-
-  const {data:profile,error} = await supabaseClient
-    .from("profiles")
-    .select("role, active")
-    .eq("id",user.id)
-    .maybeSingle();
-
-  if(error || !profile){
-    await supabaseClient.auth.signOut();
-    currentUser = null;
-    showMessage("Não foi possível verificar seu perfil. Verifique o cadastro do usuário na tabela profiles.");
-    return;
-  }
-
-  if(profile.active !== true){
-    await supabaseClient.auth.signOut();
-    currentUser = null;
-    showMessage("Sua conta está bloqueada. Entre em contato com o administrador.");
-    return;
-  }
-
-  currentRole = profile.role;
-
-  document.getElementById("authSection").style.display = "none";
-  document.getElementById("app").style.display = "block";
-  document.getElementById("logoutBtn").style.display = "block";
-  document.getElementById("profileEmail").textContent = user.email || "";
-  document.getElementById("profileRole").textContent =
-    "Tipo de conta: " + currentRole;
-
-  const isAdmin = currentRole === "admin";
-
-  document.getElementById("adminMenu").style.display =
-    isAdmin ? "block" : "none";
-
-  document.getElementById("adminMobileMenu").style.display =
-    isAdmin ? "block" : "none";
-
-  loadWallet();
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-function showPage(page,button){
-  if(page === "admin" && currentRole !== "admin"){
-    alert("Acesso permitido somente ao administrador.");
-    return;
-  }
-
-  document.querySelectorAll(".page").forEach(p=>{
-    p.classList.remove("active");
-  });
-
-  const target = document.getElementById(page);
-  if(!target) return;
-
-  target.classList.add("active");
-
-  document.querySelectorAll(".nav-item,.mobile-nav button").forEach(b=>{
-    b.classList.remove("active");
-    const action = b.getAttribute("onclick") || "";
-    if(action.includes("showPage('" + page + "'")){
-      b.classList.add("active");
-    }
-  });
-
-  if(button) button.classList.add("active");
-
-  if(page === "admin") loadCambistas();
+.deposit-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* CHAMADAS SEGURAS À EDGE FUNCTION */
-
-async function adminRequest(payload){
-  if(!currentUser || currentRole !== "admin"){
-    throw new Error("Somente o administrador pode realizar esta operação.");
-  }
-
-  const {data,error} = await supabaseClient.functions.invoke(
-    "admin-cambistas",
-    {body:payload}
-  );
-
-  if(error){
-    let details = error.message || "Erro ao chamar a função.";
-    try{
-      const context = error.context;
-      if(context && typeof context.json === "function"){
-        const body = await context.json();
-        if(body && body.error) details = body.error;
-      }
-    }catch(e){}
-    throw new Error(details);
-  }
-
-  if(data && data.error){
-    throw new Error(data.error);
-  }
-
-  return data;
+.pix-badge {
+  position: absolute;
+  top: -8px;
+  background: #232b3b;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  letter-spacing: 0.5px;
 }
 
-async function createCambista(){
-  const name = document.getElementById("newCambistaName").value.trim();
-  const email = document.getElementById("newCambistaEmail").value.trim();
-  const password = document.getElementById("newCambistaPassword").value;
-
-  if(!name || !email || !password){
-    showAdminMessage("Preencha nome, e-mail e senha.");
-    return;
-  }
-
-  if(password.length < 6){
-    showAdminMessage("A senha precisa ter pelo menos 6 caracteres.");
-    return;
-  }
-
-  const btn = document.getElementById("createCambistaBtn");
-  btn.disabled = true;
-  btn.textContent = "CRIANDO...";
-
-  try{
-    const result = await adminRequest({
-      action:"create",
-      nome:name,
-      email,
-      password
-    });
-
-    showAdminMessage(result.message || "Cambista criado com sucesso.");
-
-    document.getElementById("newCambistaName").value = "";
-    document.getElementById("newCambistaEmail").value = "";
-    document.getElementById("newCambistaPassword").value = "";
-
-    await loadCambistas();
-
-  }catch(error){
-    showAdminMessage("Erro: " + error.message);
-  }finally{
-    btn.disabled = false;
-    btn.textContent = "CRIAR CAMBISTA";
-  }
+.btn-gold {
+  background: linear-gradient(180deg, #f7c316 0%, #dfa300 100%);
+  color: #111318;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 13px;
 }
 
-async function loadCambistas(){
-  const list = document.getElementById("cambistaList");
-
-  if(currentRole !== "admin"){
-    list.textContent = "Acesso não autorizado.";
-    return;
-  }
-
-  list.textContent = "Carregando cambistas...";
-
-  try{
-    const result = await adminRequest({action:"list"});
-    const cambistas = result.cambistas || [];
-
-    list.innerHTML = "";
-
-    if(cambistas.length === 0){
-      list.textContent = "Nenhum cambista cadastrado.";
-      return;
-    }
-
-    cambistas.forEach(cambista=>{
-      const row = document.createElement("div");
-      row.className = "admin-row";
-
-      const info = document.createElement("div");
-
-      const name = document.createElement("strong");
-      name.textContent = cambista.nome || "Cambista";
-
-      const email = document.createElement("div");
-      email.textContent = cambista.email || "E-mail não disponível";
-
-      const status = document.createElement("div");
-      status.className = cambista.active
-        ? "status-active"
-        : "status-blocked";
-      status.textContent = cambista.active ? "ATIVO" : "BLOQUEADO";
-
-      info.append(name,email,status);
-
-      const actions = document.createElement("div");
-      actions.className = "admin-actions";
-
-      const button = document.createElement("button");
-      button.className = cambista.active ? "red-btn" : "green-btn";
-      button.textContent = cambista.active ? "BLOQUEAR" : "DESBLOQUEAR";
-      button.onclick = ()=>changeCambistaStatus(
-        cambista.id,
-        cambista.active
-      );
-
-      actions.appendChild(button);
-      row.append(info,actions);
-      list.appendChild(row);
-    });
-
-  }catch(error){
-    list.textContent = "Erro ao carregar cambistas: " + error.message;
-  }
+.btn-gold:hover {
+  background: linear-gradient(180deg, #ffcf33 0%, #e6aa00 100%);
 }
 
-async function changeCambistaStatus(userId,isActive){
-  const action = isActive ? "block" : "unblock";
-  const confirmation = isActive
-    ? "Deseja realmente bloquear este cambista?"
-    : "Deseja desbloquear este cambista?";
-
-  if(!confirm(confirmation)) return;
-
-  try{
-    const result = await adminRequest({
-      action,
-      userId
-    });
-
-    showAdminMessage(result.message || "Operação realizada.");
-    await loadCambistas();
-
-  }catch(error){
-    showAdminMessage("Erro: " + error.message);
-  }
+.btn-dark {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 12px;
 }
 
-async function loadFootball(){
-  const status = document.getElementById("footballStatus");
-  const container = document.getElementById("footballMatches");
-
-  status.textContent = "Consultando partidas...";
-  container.innerHTML = "";
-
-  try{
-    const {data,error} = await supabaseClient.functions.invoke("football-data");
-    if(error) throw error;
-
-    const matches = Array.isArray(data)
-      ? data
-      : (data.matches || data.response || []);
-
-    if(!matches.length){
-      status.textContent = "Nenhuma partida encontrada no momento.";
-      return;
-    }
-
-    status.textContent = "Partidas disponíveis.";
-
-    matches.forEach(match=>{
-      const home = match.homeTeam?.name ||
-        match.teams?.home?.name || match.home || "Time da casa";
-
-      const away = match.awayTeam?.name ||
-        match.teams?.away?.name || match.away || "Time visitante";
-
-      const score = match.score?.fullTime || match.goals || {};
-      const homeScore = score.home ?? "-";
-      const awayScore = score.away ?? "-";
-
-      const div = document.createElement("div");
-      div.className = "match";
-
-      const left = document.createElement("strong");
-      left.textContent = home;
-
-      const middle = document.createElement("span");
-      middle.className = "score";
-      middle.textContent = homeScore + " × " + awayScore;
-
-      const right = document.createElement("strong");
-      right.textContent = away;
-
-      div.append(left,middle,right);
-      container.appendChild(div);
-    });
-
-  }catch(error){
-    status.textContent =
-      "Não foi possível carregar os jogos. Verifique a função football-data e sua API.";
-  }
+.user-pill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 10px;
+  text-align: right;
+  cursor: pointer;
 }
 
-function selectCard(number,element){
-  selectedCard = number;
-  document.querySelectorAll(".bingo-card").forEach(card=>{
-    card.classList.remove("selected");
-  });
-  element.classList.add("selected");
+.user-pill .u-name {
+  font-size: 11px;
+  color: var(--muted);
+  max-width: 105px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-function buyCard(){
-  if(!selectedCard){
-    alert("Selecione uma cartela primeiro.");
-    return;
-  }
-
-  if(balance < 100){
-    alert("Saldo virtual insuficiente.");
-    return;
-  }
-
-  balance -= 100;
-  saveWallet();
-  newBingo();
-  document.getElementById("bingoGame").style.display = "block";
+.user-pill .u-bal {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
 }
 
-function newBingo(){
-  const table = document.getElementById("bingoTable");
-  table.innerHTML = "";
-
-  const headers = ["B","I","N","G","O"];
-
-  headers.forEach(letter=>{
-    const tr = document.createElement("tr");
-    const th = document.createElement("th");
-    th.textContent = letter;
-    tr.appendChild(th);
-    table.appendChild(tr);
-  });
-
-  for(let row=0;row<5;row++){
-    const tr = document.createElement("tr");
-
-    for(let col=0;col<5;col++){
-      const number = col*15+1+Math.floor(Math.random()*15);
-      const td = document.createElement("td");
-
-      td.textContent = (row===2 && col===2) ? "LIVRE" : number;
-
-      if(row===2 && col===2) td.classList.add("marked");
-
-      td.onclick = ()=>td.classList.toggle("marked");
-      tr.appendChild(td);
-    }
-
-    table.appendChild(tr);
-  }
+/* SUBNAV TOPO (ABAS ESPORTIVAS) */
+.sports-top-tabs {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-function spinSlot(){
-  if(slotCredits < 10){
-    document.getElementById("slotMessage").textContent =
-      "Créditos virtuais insuficientes.";
-    return;
-  }
-
-  slotCredits -= 10;
-
-  const symbols = ["🍒","⭐","🍀","💎","🔔","7️⃣"];
-  const result = [];
-
-  for(let i=1;i<=3;i++){
-    const symbol = symbols[Math.floor(Math.random()*symbols.length)];
-    document.getElementById("reel"+i).textContent = symbol;
-    result.push(symbol);
-  }
-
-  if(result[0]===result[1] && result[1]===result[2]){
-    slotCredits += 50;
-    document.getElementById("slotMessage").textContent =
-      "Combinação! +50 créditos virtuais.";
-  }else{
-    document.getElementById("slotMessage").textContent =
-      "Tente novamente. Créditos exclusivamente virtuais.";
-  }
-
-  updateBalance();
+.sports-top-tabs::-webkit-scrollbar {
+  display: none;
 }
 
-async function initialize(){
-  try{
-    const {data,error} = await supabaseClient.auth.getSession();
-
-    if(error) throw error;
-
-    if(data.session){
-      await enterApp(data.session.user);
-    }
-  }catch(error){
-    console.error("Erro ao inicializar o GANHAPOSTA:",error);
-    showMessage("Não foi possível conectar ao sistema. Atualize a página e tente novamente.");
-  }
+.top-tab {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-initialize();
-</script>
-</body>
-</html>
+.top-tab.active {
+  background: var(--gold);
+  color: #111318;
+  border-color: var(--gold);
+}
+
+/* LAYOUT 3 COLUNAS DESKTOP */
+.layout {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 320px;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* SIDEBAR ESQUERDA */
+.sidebar {
+  padding: 14px;
+  height: fit-content;
+  position: sticky;
+  top: 80px;
+}
+
+.side-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.8px;
+  margin: 12px 0 8px;
+}
+
+.side-title:first-child {
+  margin-top: 0;
+}
+
+.side-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  padding: 9px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  text-align: left;
+}
+
+.side-item:hover,
+.side-item.active {
+  background: var(--card);
+  color: var(--gold);
+}
+
+.side-count {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* ÁREA CENTRAL */
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* BANNER PROMO */
+.hero-banner {
+  background: linear-gradient(120deg, #1b263b 0%, #101726 55%, #2a210c 100%);
+  border: 1px solid #3a3118;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: #111318;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.hero-banner h1 {
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.hero-banner p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.hero-ball {
+  font-size: 64px;
+  opacity: 0.22;
+  flex-shrink: 0;
+}
+
+/* BARRA DE BUSCA DE JOGOS */
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.search-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  height: 42px;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  width: 100%;
+  margin-left: 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+/* CHIPS DE FILTRO */
+.chips-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.chips-row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip.active {
+  background: rgba(242, 183, 5, 0.14);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* LISTA DE COMPETIÇÕES E JOGOS */
+.league-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.league-header {
+  background: var(--card);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.market-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  gap: 6px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.match-row {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.match-row:last-child {
+  border-bottom: none;
+}
+
+.match-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.live-dot {
+  color: var(--red);
+  font-weight: 800;
+}
+
+.teams-list {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.odds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.odd-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.15s;
+}
+
+.odd-btn:hover {
+  background: var(--card-hover);
+  border-color: #3c4b68;
+}
+
+.odd-btn.selected {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #111318;
+}
+
+.odd-btn small {
+  font-size: 10px;
+  opacity: 0.75;
+  font-weight: 700;
+}
+
+.odd-btn strong {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.odd-btn.selected strong {
+  color: #111318;
+}
+
+/* COLUNA DIREITA — BOLETIM & PRÉ-BILHETE */
+.betslip {
+  padding: 14px;
+  height: fit-content;
+  position: sticky;
+  top: 80px;
+}
+
+.slip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.slip-head h3 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.slip-badge {
+  background: var(--gold);
+  color: #111318;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* CARREGAR PRÉ-BILHETE */
+.pre-ticket-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.pre-ticket-box label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.pre-ticket-row {
+  display: flex;
+  gap: 6px;
+}
+
+.pre-ticket-row input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 12px;
+  outline: none;
+}
+
+.slip-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.slip-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.slip-item-match {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stake-area {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stake-input {
