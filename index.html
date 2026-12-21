@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0f17">
-<title>GANHAPOSTA · Esportes &amp; Apostas</title>
+<title>GANHAPOSTA · Esportes & Apostas</title>
 <script src="https://jsdelivr.net"></script>
 <style>
 :root{--bg:#0b0f17;--header:#121722;--surface:#141a26;--card:#1b2232;--hover:#232c40;--border:#263044;--gold:#f2b705;--text:#fff;--muted:#8e99ad;--red:#ff4d4f}
@@ -97,4 +97,324 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .auth-card p{text-align:center;font-size:12px;color:var(--muted);margin-bottom:16px}
 .field{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:11px 12px;margin-bottom:10px;font-size:13px}
 .auth-msg{font-size:12px;color:var(--gold);margin-top:8px;min-height:16px;text-align:center}
-.auth-toggle{text-align:center;margin-top:14px;font-size:13px;color:var(--gold);font-weight:700;cursor:pointer}
+<body>
+<header class="header">
+  <div class="header-left">
+    <button class="hamburger" onclick="toggleDrawer(true)">☰</button>
+    <div class="logo">GANHA<span>POSTA</span></div>
+  </div>
+  <div class="header-right">
+    <div class="deposit-wrap">
+      <span class="pix-badge">PIX</span>
+      <button class="btn-gold" onclick="alert('Área de depósito PIX disponível na conta.')">Depositar</button>
+    </div>
+    <div class="user-pill" onclick="switchView('account')">
+      <div class="u-name" id="headerUser">Entrar</div>
+      <div class="u-bal">R$ <span id="headerBalance">0,00</span></div>
+    </div>
+  </div>
+</header>
+<nav class="sports-top-tabs">
+  <button class="top-tab active" onclick="setSchedule('all',this)">⚽ Apostas</button>
+  <button class="top-tab" onclick="setSchedule('live',this)">🔴 Ao vivo agora</button>
+  <button class="top-tab" onclick="setSchedule('today',this)">📅 Jogos de hoje</button>
+  <button class="top-tab" onclick="setSchedule('week',this)">🗓️ Calendário de 7 dias</button>
+</nav>
+<div class="layout">
+  <aside class="sidebar panel">
+    <div class="side-title">Competições em destaque</div>
+    <button class="side-item active" onclick="setLeagueFilter('Todas',this)"><span>🏆 Todas as ligas</span><span class="side-count" id="countAll">0</span></button>
+    <button class="side-item" onclick="setLeagueFilter('Brasil',this)"><span>🇧🇷 Brasileirão</span><span class="side-count">Série A</span></button>
+    <button class="side-item" onclick="setLeagueFilter('Inglaterra',this)"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</span><span class="side-count">ENG</span></button>
+    <button class="side-item" onclick="setLeagueFilter('Espanha',this)"><span>🇪🇸 La Liga</span><span class="side-count">ESP</span></button>
+    <button class="side-item" onclick="setLeagueFilter('Europa',this)"><span>🇪🇺 Champions League</span><span class="side-count">UEFA</span></button>
+    <div class="side-title">Esportes</div>
+    <button class="side-item active" onclick="switchView('sports')"><span>⚽ Futebol</span><span class="side-count">Ativo</span></button>
+    <button class="side-item" onclick="alert('Modalidade em breve')"><span>🏀 Basquete</span><span class="side-count">38</span></button>
+    <button class="side-item" onclick="alert('Modalidade em breve')"><span>🎾 Tênis</span><span class="side-count">54</span></button>
+    <button class="side-item" onclick="alert('Modalidade em breve')"><span>🎮 eSports</span><span class="side-count">29</span></button>
+    <button class="side-item" onclick="alert('Modalidade em breve')"><span>🏐 Vôlei</span><span class="side-count">17</span></button>
+    <div class="side-title">Navegação</div>
+    <button class="side-item" onclick="switchView('history')"><span>📋 Meus Bilhetes</span></button>
+    <button class="side-item" onclick="switchView('account')"><span>👤 Minha Conta</span></button>
+  </aside>
+  <main class="main">
+    <section class="page-view active" id="view-sports">
+      <div class="hero-banner">
+        <div>
+          <span class="hero-tag">SUPER COTAÇÕES</span>
+          <h1>GANHAPOSTA ESPORTES</h1>
+          <p>Escolha seus mercados, monte seu bilhete e acompanhe os jogos em tempo real.</p>
+        </div>
+        <div class="hero-ball">⚽</div>
+      </div>
+      <div class="search-row" style="margin-top:14px">
+        <div class="search-box"><span>🔍</span><input type="text" id="searchInput" placeholder="Buscar jogos, times ou campeonatos..." oninput="renderMatches()"></div>
+        <button class="btn-dark" onclick="loadMatches()">↻ Atualizar</button>
+      </div>
+      <div class="chips-row" style="margin:12px 0">
+        <button class="chip active" onclick="setCountryChip('Todas',this)">Todas</button>
+        <button class="chip" onclick="setCountryChip('Brasil',this)">Brasil</button>
+        <button class="chip" onclick="setCountryChip('Inglaterra',this)">Inglaterra</button>
+        <button class="chip" onclick="setCountryChip('Espanha',this)">Espanha</button>
+        <button class="chip" onclick="setCountryChip('Europa',this)">Europa</button>
+      </div>
+      <div id="matchesContainer"><div class="card-box empty-state">Carregando partidas...</div></div>
+    </section>
+    <section class="page-view" id="view-history">
+      <div class="card-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h3>Meus Bilhetes</h3>
+          <button class="btn-dark" onclick="renderHistory()">Atualizar</button>
+        </div>
+        <div id="historyList"><div class="empty-state">Nenhum bilhete registrado ainda.</div></div>
+      </div>
+    </section>
+    <section class="page-view" id="view-account">
+      <div class="card-box">
+        <h3 style="margin-bottom:12px">Minha Conta</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Dados da sua sessão GANHAPOSTA.</p>
+        <div style="font-size:12px;color:var(--muted)">Nome</div><div style="font-weight:700;margin-bottom:10px" id="accName">Visitante</div>
+        <div style="font-size:12px;color:var(--muted)">E-mail</div><div style="font-weight:700;margin-bottom:10px" id="accEmail">---</div>
+        <div style="font-size:12px;color:var(--muted)">Saldo</div><div style="font-weight:800;color:var(--gold);margin-bottom:16px" id="accBalance">R$ 0,00</div>
+        <button class="btn-gold" style="width:100%;margin-bottom:8px" onclick="openAuthModal()">Entrar / Trocar conta</button>
+        <button class="btn-dark" style="width:100%" onclick="logout()">Sair da conta</button>
+      </div>
+    </section>
+  </main>
+  <aside class="betslip panel">
+    <div class="slip-head"><h3>Boletim de Apostas</h3><span class="slip-badge" id="slipCount">0</span></div>
+    <div class="pre-ticket-box">
+      <label for="preTicketCode">Carregar pré-bilhete</label>
+      <div class="pre-ticket-row">
+        <input type="text" id="preTicketCode" placeholder="Código (ex: GP10)">
+        <button class="btn-gold" style="padding:6px 10px;font-size:12px" onclick="loadPreTicket()">Carregar</button>
+      </div>
+    </div>
+    <div id="slipList"><div class="empty-state">Clique em uma odd para adicionar ao bilhete.</div></div>
+    <div class="stake-area">
+      <input type="number" class="stake-input" id="stakeInput" value="20" min="1" placeholder="Valor do palpite (R$)" oninput="updateSlipTotals()">
+      <div class="summary-line"><span>Cotação total</span><strong id="totalOdd">1.00</strong></div>
+      <div class="summary-line"><span>Retorno estimado</span><strong id="estReturn">R$ 0,00</strong></div>
+      <button class="btn-gold" style="width:100%;padding:11px" onclick="saveTicket()">Confirmar Bilhete</button>
+      <button class="btn-dark" style="width:100%" onclick="clearSelections()">Limpar</button>
+    </div>
+  </aside>
+</div>
+<footer class="footer">
+  <div class="age-badge">+18</div>
+  <div><strong>GANHAPOSTA</strong> · Apostas Esportivas</div>
+  <div style="margin-top:4px">Jogue com responsabilidade. Proibido para menores de 18 anos.</div>
+</footer>
+<nav class="bottom-nav">
+  <button class="active" onclick="switchView('sports',this)"><span>🏠</span>Início</button>
+  <button onclick="setSchedule('live');switchView('sports',this)"><span>🔴</span>Ao vivo</button>
+  <button onclick="switchView('history',this)"><span>🎟️</span>Bilhetes</button>
+  <button onclick="switchView('account',this)"><span>👤</span>Conta</button>
+</nav>
+<div class="drawer-backdrop hidden" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+<div class="drawer hidden" id="mobileDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div class="logo">GANHA<span>POSTA</span></div>
+    <button class="hamburger" onclick="toggleDrawer(false)">✕</button>
+  </div>
+  <div class="side-title">Competições em destaque</div>
+  <button class="side-item" onclick="setLeagueFilter('Todas');toggleDrawer(false)"><span>🏆 Todas as ligas</span></button>
+  <button class="side-item" onclick="setLeagueFilter('Brasil');toggleDrawer(false)"><span>🇧🇷 Brasileirão</span></button>
+  <button class="side-item" onclick="setLeagueFilter('Inglaterra');toggleDrawer(false)"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</span></button>
+  <button class="side-item" onclick="setLeagueFilter('Espanha');toggleDrawer(false)"><span>🇪🇸 La Liga</span></button>
+  <button class="side-item" onclick="setLeagueFilter('Europa');toggleDrawer(false)"><span>🇪🇺 Champions League</span></button>
+  <div class="side-title">Esportes</div>
+  <button class="side-item" onclick="switchView('sports');toggleDrawer(false)"><span>⚽ Futebol</span></button>
+  <button class="side-item" onclick="switchView('history');toggleDrawer(false)"><span>📋 Meus Bilhetes</span></button>
+  <button class="side-item" onclick="switchView('account');toggleDrawer(false)"><span>👤 Minha Conta</span></button>
+</div>
+<div class="auth-overlay hidden" id="authScreen">
+  <div class="auth-card">
+    <div class="logo">GANHA<span>POSTA</span></div>
+    <h2 id="authTitle">Entrar na conta</h2>
+    <p id="authDesc">Acesse sua conta GANHAPOSTA para continuar.</p>
+    <div id="signupFields" class="hidden">
+      <input class="field" id="fullName" placeholder="Nome completo">
+      <input class="field" id="cpf" placeholder="CPF (somente números)" inputmode="numeric" maxlength="14">
+    </div>
+    <input class="field" id="email" type="email" placeholder="E-mail">
+    <input class="field" id="password" type="password" placeholder="Senha">
+    <button class="btn-gold" style="width:100%;padding:11px" id="authSubmit" onclick="submitAuth()">Entrar</button>
+    <div class="auth-msg" id="authMessage"></div>
+    <div class="auth-toggle" id="authSwitch" onclick="toggleAuth()">Criar uma conta</div>
+    <div class="guest-link" onclick="enterAsGuest()">Fechar e continuar</div>
+  </div>
+</div>
+  <script>
+const SUPABASE_URL="https://supabase.co";
+const SUPABASE_KEY="sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
+const db=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+
+let currentUser=null,isSignup=false,walletBalance=0,selected=[],allMatches=[],activeCountry="Todas",activeSchedule="all";
+
+const defaultMatches=[
+  {id:"m-1",league:"Brasileirão · Brasil",country:"Brasil",home:"Flamengo",away:"Palmeiras",date:"AO VIVO 64'",live:true,odds:{"1":1.85,"X":3.40,"2":4.20}},
+  {id:"m-2",league:"Brasileirão · Brasil",country:"Brasil",home:"Atlético-MG",away:"São Paulo",date:"Hoje, 21:30",live:false,odds:{"1":2.15,"X":3.20,"2":3.45}},
+  {id:"m-3",league:"Premier League · Inglaterra",country:"Inglaterra",home:"Arsenal",away:"Liverpool",date:"Hoje, 17:00",live:false,odds:{"1":2.30,"X":3.50,"2":2.95}},
+  {id:"m-4",league:"La Liga · Espanha",country:"Espanha",home:"Real Madrid",away:"Barcelona",date:"Amanhã, 16:00",live:false,odds:{"1":2.05,"X":3.60,"2":3.35}},
+  {id:"m-5",league:"Champions League · Europa",country:"Europa",home:"Bayern de Munique",away:"PSG",date:"Quarta, 17:00",live:false,odds:{"1":1.95,"X":3.75,"2":3.60}}
+];
+
+function toggleDrawer(open){document.getElementById("drawerBackdrop").classList.toggle("hidden",!open);document.getElementById("mobileDrawer").classList.toggle("hidden",!open)}
+function openAuthModal(){document.getElementById("authScreen").classList.remove("hidden")}
+function enterAsGuest(){document.getElementById("authScreen").classList.add("hidden")}
+
+function toggleAuth(){
+  isSignup=!isSignup;
+  document.getElementById("signupFields").classList.toggle("hidden",!isSignup);
+  document.getElementById("authTitle").textContent=isSignup?"Criar conta":"Entrar na conta";
+  document.getElementById("authDesc").textContent=isSignup?"Preencha seus dados para cadastrar.":"Acesse sua conta GANHAPOSTA para continuar.";
+  document.getElementById("authSubmit").textContent=isSignup?"Cadastrar":"Entrar";
+  document.getElementById("authSwitch").textContent=isSignup?"Já tenho uma conta":"Criar uma conta";
+  document.getElementById("authMessage").textContent="";
+}
+
+async function submitAuth(){
+  if(!db){enterAsGuest();return}
+  const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,btn=document.getElementById("authSubmit"),msg=document.getElementById("authMessage");
+  if(!email||!password){msg.textContent="Informe e-mail e senha.";return}
+  btn.disabled=true;btn.textContent="Aguarde...";
+  try{
+    if(isSignup){
+      const name=document.getElementById("fullName").value.trim(),cpf=document.getElementById("cpf").value.replace(/\D/g,"");
+      if(!name||cpf.length!==11)throw new Error("Informe nome completo e CPF com 11 dígitos.");
+      const{data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,cpf:cpf}}});
+      if(error)throw error;
+      if(data.user)await db.functions.invoke("cadastrar-cpf",{body:{cpf:cpf,user_id:data.user.id}}).catch(()=>{});
+      msg.textContent="Cadastro realizado! Confirme seu e-mail se necessário.";
+      if(data.session){currentUser=data.user;await startApp()}
+    }else{
+      const{data,error}=await db.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      currentUser=data.user;await startApp();
+    }
+  }catch(e){msg.textContent=e.message||"Erro ao autenticar."}
+  finally{btn.disabled=false;btn.textContent=isSignup?"Cadastrar":"Entrar"}
+}
+
+async function startApp(){
+  if(!currentUser)return;
+  document.getElementById("authScreen").classList.add("hidden");
+  const displayName=currentUser.user_metadata?.full_name||currentUser.email||"Usuário";
+  document.getElementById("headerUser").textContent=displayName;
+  document.getElementById("accName").textContent=displayName;
+  document.getElementById("accEmail").textContent=currentUser.email||"";
+  await loadWallet();await loadMatches();
+}
+
+async function loadWallet(){
+  if(!db||!currentUser)return;
+  const{data}=await db.from("gp_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
+  walletBalance=Number(data?.balance??0);
+  const f=walletBalance.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById("headerBalance").textContent=f;
+  document.getElementById("accBalance").textContent="R$ "+f;
+}
+
+async function loadMatches(){
+  const container=document.getElementById("matchesContainer");
+  container.innerHTML='<div class="card-box empty-state">Atualizando jogos...</div>';
+  let loaded=[];
+  if(db){
+    try{
+      const{data,error}=await db.functions.invoke("football-data",{body:{action:"today"}});
+      if(!error&&data){
+        const raw=Array.isArray(data)?data:(data.matches||data.response||data.events||[]);
+        loaded=raw.map((m,i)=>normalizeMatch(m,i)).filter(Boolean);
+      }
+    }catch{}
+  }
+  allMatches=loaded.length?loaded:defaultMatches;
+  document.getElementById("countAll").textContent=allMatches.length;
+  renderMatches();
+}
+
+function normalizeMatch(m,i){
+  const home=m.home||m.homeTeam?.name||m.teams?.home?.name,away=m.away||m.awayTeam?.name||m.teams?.away?.name;
+  if(!home||!away)return null;
+  return{id:String(m.id||"match-"+i),league:String(m.league?.name||m.competition?.name||m.league||"Futebol"),country:String(m.country||m.league?.country||"Outros"),home:String(home),away:String(away),date:String(m.date||m.utcDate||"Hoje"),live:Boolean(m.live||String(m.status).toLowerCase().includes("live")),odds:m.odds||{"1":2.10,"X":3.25,"2":3.40}};
+}
+
+function renderMatches(){
+  const container=document.getElementById("matchesContainer"),search=(document.getElementById("searchInput")?.value||"").toLowerCase().trim();
+  const filtered=allMatches.filter(m=>{
+    const c=activeCountry==="Todas"||m.country.toLowerCase().includes(activeCountry.toLowerCase());
+    const s=!search||m.home.toLowerCase().includes(search)||m.away.toLowerCase().includes(search)||m.league.toLowerCase().includes(search);
+    const t=activeSchedule!=="live"||m.live;
+    return c&&s&&t;
+  });
+  if(!filtered.length){container.innerHTML='<div class="card-box empty-state">Nenhum jogo encontrado para este filtro.</div>';return}
+  const grouped={};filtered.forEach(m=>(grouped[m.league]??=[]).push(m));
+  container.innerHTML=Object.entries(grouped).map(([league,games])=>`
+    <div class="league-card">
+      <div class="league-header"><span>🏆 ${escapeHtml(league)}</span><div class="market-cols"><span>1</span><span>X</span><span>2</span></div></div>
+      ${games.map(m=>`
+        <div class="match-row">
+          <div>
+            <div class="match-meta">${m.live?`<span class="live-dot">● ${escapeHtml(m.date)}</span>`:`<span>${escapeHtml(m.date)}</span>`}</div>
+            <div class="teams-list"><div>${escapeHtml(m.home)}</div><div>${escapeHtml(m.away)}</div></div>
+          </div>
+          <div class="odds-grid">
+            ${oddButtonHtml(m,"1",m.odds["1"])}
+            ${oddButtonHtml(m,"X",m.odds["X"])}
+            ${oddButtonHtml(m,"2",m.odds["2"])}
+          </div>
+        </div>`).join("")}
+    </div>`).join("");
+}
+
+function oddButtonHtml(m,choice,odd){
+  const isSel=selected.some(s=>s.matchId===m.id&&s.choice===choice);
+  return`<button class="odd-btn ${isSel?"selected":""}" onclick="togglePick('${encodeURIComponent(m.id)}','${choice}',${odd})"><small>${choice}</small><strong>${Number(odd).toFixed(2)}</strong></button>`;
+}
+
+function togglePick(encodedId,choice,odd){
+  const id=decodeURIComponent(encodedId),match=allMatches.find(m=>m.id===id);
+  if(!match)return;
+  const label=choice==="1"?match.home:choice==="X"?"Empate":match.away,idx=selected.findIndex(s=>s.matchId===id);
+  if(idx>=0){if(selected[idx].choice===choice)selected.splice(idx,1);else selected[idx]={matchId:id,home:match.home,away:match.away,choice,label,odd:Number(odd)}}
+  else selected.push({matchId:id,home:match.home,away:match.away,choice,label,odd:Number(odd)});
+  renderMatches();renderSlip();
+}
+
+function renderSlip(){
+  const list=document.getElementById("slipList");
+  document.getElementById("slipCount").textContent=selected.length;
+  if(!selected.length){list.innerHTML='<div class="empty-state">Clique em uma odd para adicionar ao bilhete.</div>';updateSlipTotals();return}
+  list.innerHTML=selected.map((s,i)=>`
+    <div class="slip-item">
+      <div class="slip-item-top"><span>${escapeHtml(s.label)} (${s.odd.toFixed(2)})</span><button class="remove-btn" onclick="removePick(${i})">Remover</button></div>
+      <div class="slip-item-match">${escapeHtml(s.home)} x ${escapeHtml(s.away)} · Resultado Final</div>
+    </div>`).join("");
+  updateSlipTotals();
+}
+
+function updateSlipTotals(){
+  const stake=parseFloat(document.getElementById("stakeInput").value)||0;
+  const totalOdd=selected.length?selected.reduce((acc,s)=>acc*s.odd,1):1;
+  const est=selected.length?stake*totalOdd:0;
+  document.getElementById("totalOdd").textContent=selected.length?totalOdd.toFixed(2):"1.00";
+  document.getElementById("estReturn").textContent="R$ "+est.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function removePick(i){selected.splice(i,1);renderMatches();renderSlip()}
+function clearSelections(){selected=[];renderMatches();renderSlip()}
+
+function loadPreTicket(){
+  const code=document.getElementById("preTicketCode").value.trim().toUpperCase();
+  if(!code){alert("Digite um código de pré-bilhete.");return}
+  if(allMatches.length>=2){
+    selected=[
+      {matchId:allMatches[0].id,home:allMatches[0].home,away:allMatches[0].away,choice:"1",label:allMatches[0].home,odd:Number(allMatches[0].odds["1"])},
+      {matchId:allMatches[1].id,home:allMatches[1].home,away:allMatches[1].away,choice:"1",label:allMatches[1].home,odd:Number(allMatches[1].odds["1"])}
+    ];
+    renderMatches();renderSlip();alert("Pré-bilhete "+code+" carregado!");
+  }
+}
+
