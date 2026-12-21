@@ -434,3 +434,154 @@ init();
 <FollowUp>
 Se der algum erro ao abrir ou se você estiver colando em alguma plataforma específica (como WordPress, Blogger, GitHub ou hospedagem), me diga **onde você está colando** que eu te ajudo na hora.
 </FollowUp>
+```html
+    <div id="view-history" class="page-view">
+      <div class="card-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h2 style="font-size:18px">Meus Bilhetes</h2>
+          <button class="btn-dark" onclick="renderHistory()">Atualizar</button>
+        </div>
+        <div id="historyList"><div class="empty-state">Nenhum bilhete registrado ainda.</div></div>
+      </div>
+    </div>
+    <div id="view-account" class="page-view">
+      <div class="card-box">
+        <h2 style="font-size:18px;margin-bottom:6px">Minha Conta</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px">Dados da sua sessão GANHAPOSTA.</p>
+        <div style="font-size:12px;color:var(--muted)">Nome</div>
+        <div style="font-weight:800;margin-bottom:12px" id="accName">Visitante</div>
+        <div style="font-size:12px;color:var(--muted)">E-mail</div>
+        <div style="font-weight:800;margin-bottom:12px" id="accEmail">---</div>
+        <div style="font-size:12px;color:var(--muted)">Saldo</div>
+        <div style="font-weight:900;color:var(--gold);font-size:18px;margin-bottom:18px" id="accBalance">R$ 0,00</div>
+        <button class="btn-gold" style="width:100%;margin-bottom:8px" onclick="openAuthModal()">Entrar / Trocar conta</button>
+        <button class="btn-dark" style="width:100%" onclick="logout()">Sair da conta</button>
+      </div>
+    </div>
+  </main>
+  <aside class="betslip panel">
+    <div class="slip-head">
+      <h3>Boletim de Apostas</h3>
+      <span class="slip-badge" id="slipCount">0</span>
+    </div>
+    <div class="pre-ticket-box">
+      <label for="preTicketCode">Carregar pré-bilhete</label>
+      <div class="pre-ticket-row">
+        <input type="text" id="preTicketCode" placeholder="Ex: GP8842">
+        <button class="btn-gold" style="padding:7px 12px;font-size:12px" onclick="loadPreTicket()">Carregar</button>
+      </div>
+    </div>
+    <div id="slipList"><div class="empty-state">Clique em uma odd para adicionar ao bilhete.</div></div>
+    <div class="stake-area">
+      <input type="number" class="stake-input" id="stakeInput" value="20" min="1" oninput="updateSlipTotals()">
+      <div class="summary-line"><span>Cotação total</span><strong id="totalOdd">1.00</strong></div>
+      <div class="summary-line"><span>Retorno estimado</span><strong id="estReturn">R$ 0,00</strong></div>
+      <button class="btn-gold" style="width:100%;padding:11px" onclick="saveTicket()">Confirmar Bilhete</button>
+      <button class="btn-dark" style="width:100%" onclick="clearSelections()">Limpar</button>
+    </div>
+  </aside>
+</div>
+<footer class="footer">
+  <div class="age-badge">+18</div>
+  <div><strong>GANHAPOSTA</strong> · Apostas Esportivas</div>
+  <div style="margin-top:4px">Jogue com responsabilidade. Proibido para menores de 18 anos.</div>
+</footer>
+<nav class="bottom-nav">
+  <button class="active" onclick="switchView('sports', this)"><span>🏠</span>Início</button>
+  <button onclick="setSchedule('live', null); switchView('sports', this)"><span>🔴</span>Ao vivo</button>
+  <button onclick="switchView('history', this)"><span>🎟️</span>Bilhetes</button>
+  <button onclick="switchView('account', this)"><span>👤</span>Conta</button>
+</nav>
+<div class="drawer-backdrop hidden" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+<div class="drawer hidden" id="mobileDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div class="logo">GANHA<span>POSTA</span></div>
+    <button class="btn-dark" onclick="toggleDrawer(false)">✕</button>
+  </div>
+  <div class="side-title">Competições em destaque</div>
+  <button class="side-item" onclick="setLeagueFilter('Todas', null); toggleDrawer(false)">🏆 Todas as ligas</button>
+  <button class="side-item" onclick="setLeagueFilter('Brasil', null); toggleDrawer(false)">🇧🇷 Brasileirão</button>
+  <button class="side-item" onclick="setLeagueFilter('Inglaterra', null); toggleDrawer(false)">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</button>
+  <button class="side-item" onclick="setLeagueFilter('Espanha', null); toggleDrawer(false)">🇪🇸 La Liga</button>
+  <button class="side-item" onclick="setLeagueFilter('Europa', null); toggleDrawer(false)">🇪🇺 Champions League</button>
+  <div class="side-title">Esportes</div>
+  <button class="side-item" onclick="switchView('sports'); toggleDrawer(false)">⚽ Futebol</button>
+  <button class="side-item" onclick="switchView('history'); toggleDrawer(false)">📋 Meus Bilhetes</button>
+  <button class="side-item" onclick="switchView('account'); toggleDrawer(false)">👤 Minha Conta</button>
+</div>
+<div class="auth-overlay hidden" id="authScreen">
+  <div class="auth-card">
+    <div class="logo">GANHA<span>POSTA</span></div>
+    <h2 id="authTitle">Entrar na conta</h2>
+    <p id="authDesc">Acesse sua conta GANHAPOSTA para continuar.</p>
+    <div id="signupFields" class="hidden">
+      <input class="field" id="fullName" placeholder="Nome completo">
+      <input class="field" id="cpf" placeholder="CPF (somente números)" inputmode="numeric" maxlength="14">
+    </div>
+    <input class="field" id="email" type="email" placeholder="E-mail">
+    <input class="field" id="password" type="password" placeholder="Senha">
+    <button class="btn-gold" style="width:100%;padding:11px" id="authSubmit" onclick="submitAuth()">Entrar</button>
+    <div class="auth-msg" id="authMessage"></div>
+    <div class="auth-toggle" id="authSwitch" onclick="toggleAuth()">Criar uma conta</div>
+    <div class="guest-link" onclick="enterAsGuest()">Fechar e continuar</div>
+  </div>
+</div>
+<script>
+const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let currentUser = null, isSignup = false, walletBalance = 0, selected = [], allMatches = [], activeCountry = "Todas", activeSchedule = "all";
+const defaultMatches = [
+  { id: "m-1", league: "Brasileirão · Brasil", country: "Brasil", home: "Flamengo", away: "Palmeiras", date: "AO VIVO 64'", live: true, odds: { "1": 1.85, "X": 3.40, "2": 4.20 } },
+  { id: "m-2", league: "Brasileirão · Brasil", country: "Brasil", home: "Atlético-MG", away: "São Paulo", date: "Hoje, 21:30", live: false, odds: { "1": 2.15, "X": 3.20, "2": 3.45 } },
+  { id: "m-3", league: "Premier League · Inglaterra", country: "Inglaterra", home: "Arsenal", away: "Liverpool", date: "Hoje, 17:00", live: false, odds: { "1": 2.30, "X": 3.50, "2": 2.95 } },
+  { id: "m-4", league: "La Liga · Espanha", country: "Espanha", home: "Real Madrid", away: "Barcelona", date: "Amanhã, 16:00", live: false, odds: { "1": 2.05, "X": 3.60, "2": 3.35 } },
+  { id: "m-5", league: "Champions League · Europa", country: "Europa", home: "Bayern de Munique", away: "PSG", date: "Quarta, 17:00", live: false, odds: { "1": 1.95, "X": 3.75, "2": 3.60 } }
+];
+function toggleDrawer(open) {
+  document.getElementById("drawerBackdrop").classList.toggle("hidden", !open);
+  document.getElementById("mobileDrawer").classList.toggle("hidden", !open);
+}
+function openAuthModal() { document.getElementById("authScreen").classList.remove("hidden"); }
+function enterAsGuest() { document.getElementById("authScreen").classList.add("hidden"); }
+function toggleAuth() {
+  isSignup = !isSignup;
+  document.getElementById("signupFields").classList.toggle("hidden", !isSignup);
+  document.getElementById("authTitle").textContent = isSignup ? "Criar conta" : "Entrar na conta";
+  document.getElementById("authDesc").textContent = isSignup ? "Preencha seus dados para cadastrar." : "Acesse sua conta GANHAPOSTA para continuar.";
+  document.getElementById("authSubmit").textContent = isSignup ? "Cadastrar" : "Entrar";
+  document.getElementById("authSwitch").textContent = isSignup ? "Já tenho uma conta" : "Criar uma conta";
+  document.getElementById("authMessage").textContent = "";
+}
+async function submitAuth() {
+  if (!db) { enterAsGuest(); return; }
+  const email = document.getElementById("email").value.trim(), password = document.getElementById("password").value;
+  const btn = document.getElementById("authSubmit"), msg = document.getElementById("authMessage");
+  if (!email || !password) { msg.textContent = "Informe e-mail e senha."; return; }
+  btn.disabled = true; btn.textContent = "Aguarde...";
+  try {
+    if (isSignup) {
+      const name = document.getElementById("fullName").value.trim(), cpf = document.getElementById("cpf").value.replace(/\D/g, "");
+      if (!name || cpf.length !== 11) throw new Error("Informe nome completo e CPF com 11 dígitos.");
+      const { data, error } = await db.auth.signUp({ email, password, options: { data: { full_name: name, cpf: cpf } } });
+      if (error) throw error;
+      if (data.user) await db.functions.invoke("cadastrar-cpf", { body: { cpf: cpf, user_id: data.user.id } }).catch(() => {});
+      msg.textContent = "Cadastro realizado! Confirme seu e-mail se necessário.";
+      if (data.session) { currentUser = data.user; await startApp(); }
+    } else {
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      currentUser = data.user; await startApp();
+    }
+  } catch (e) { msg.textContent = e.message || "Erro ao autenticar."; }
+  finally { btn.disabled = false; btn.textContent = isSignup ? "Cadastrar" : "Entrar"; }
+}
+async function startApp() {
+  if (!currentUser) return;
+  document.getElementById("authScreen").classList.add("hidden");
+  const displayName = currentUser.user_metadata?.full_name || currentUser.email || "Usuário";
+  document.getElementById("headerUser").textContent = displayName;
+  document.getElementById("accName").textContent = displayName;
+  document.getElementById("accEmail").textContent = currentUser.email || "";
+  await loadWallet(); await loadMatches();
+}
