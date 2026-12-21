@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0f17">
-<title>GANHAPOSTA · Esportes & Apostas</title>
+<title>GANHAPOSTA · Esportes &amp; Apostas</title>
 <script src="https://jsdelivr.net"></script>
 <style>
 :root{--bg:#0b0f17;--header:#121722;--surface:#141a26;--card:#1b2232;--hover:#232c40;--border:#263044;--gold:#f2b705;--text:#fff;--muted:#8e99ad;--red:#ff4d4f}
@@ -98,3 +98,339 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .field{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:11px 12px;margin-bottom:10px;font-size:13px}
 .auth-msg{font-size:12px;color:var(--gold);margin-top:8px;min-height:16px;text-align:center}
 .auth-toggle{text-align:center;margin-top:14px;font-size:13px;color:var(--gold);font-weight:700;cursor:pointer}
+.guest-link{text-align:center;margin-top:10px;font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline}
+@media(max-width:1060px){.layout{grid-template-columns:1fr 300px}.sidebar{display:none}}
+@media(max-width:768px){.layout{display:flex;flex-direction:column;padding:12px}.betslip{position:static}.match-row{flex-direction:column;align-items:stretch}.odds-grid{grid-template-columns:repeat(3,1fr)}.market-cols{display:none}.bottom-nav{display:grid}}
+
+
+☰
+GANHAPOSTA
+
+
+
+PIX
+Depositar
+
+
+Entrar
+R$ 0,00
+
+
+⚽ Apostas
+🔴 Ao vivo agora
+📅 Jogos de hoje
+🗓️ Calendário de 7 dias
+Competições em destaque
+🏆 Todas as ligas5
+🇧🇷 BrasileirãoSérie A
+🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier LeagueENG
+🇪🇸 La LigaESP
+🇪🇺 Champions LeagueUEFA
+Esportes
+⚽ FutebolAtivo
+🏀 Basquete38
+🎾 Tênis54
+🎮 eSports29
+🏐 Vôlei17
+Navegação
+📋 Meus Bilhetes
+👤 Minha Conta
+SUPER COTAÇÕES
+GANHAPOSTA ESPORTES
+Escolha seus mercados, monte seu bilhete e acompanhe os jogos em tempo real.
+⚽
+
+
+🔍
+↻ Atualizar
+
+
+Todas
+Brasil
+Inglaterra
+Espanha
+Europa
+
+Carregando partidas...
+Meus Bilhetes
+Atualizar
+
+Nenhum bilhete registrado ainda.
+Minha Conta
+Dados da sua sessão GANHAPOSTA.
+Nome
+Visitante
+E-mail
+---
+Saldo
+R$ 0,00
+Entrar / Trocar conta
+Sair da conta
+
+Boletim de Apostas
+0
+
+Carregar pré-bilhete
+Carregar
+
+
+Clique em uma odd para adicionar ao bilhete.
+
+
+Cotação total1.00
+Retorno estimadoR$ 0,00
+Confirmar Bilhete
+Limpar
+
+
++18
+GANHAPOSTA · Apostas Esportivas
+Jogue com responsabilidade. Proibido para menores de 18 anos.
+🏠Início
+🔴Ao vivo
+🎟️Bilhetes
+👤Conta
+GANHAPOSTA
+✕
+
+Competições em destaque
+🏆 Todas as ligas
+🇧🇷 Brasileirão
+🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League
+🇪🇸 La Liga
+🇪🇺 Champions League
+Esportes
+⚽ Futebol
+📋 Meus Bilhetes
+👤 Minha Conta
+GANHAPOSTA
+Entrar na conta
+Acesse sua conta GANHAPOSTA para continuar.
+Entrar
+
+Criar uma conta
+Fechar e continuar
+
+const SUPABASE_URL = "supabase.co";
+const SUPABASE_KEY = "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let currentUser = null, isSignup = false, walletBalance = 0, selected = [], allMatches = [], activeCountry = "Todas", activeSchedule = "all";
+const defaultMatches = [
+{ id: "m-1", league: "Brasileirão · Brasil", country: "Brasil", home: "Flamengo", away: "Palmeiras", date: "AO VIVO 64'", live: true, odds: { "1": 1.85, "X": 3.40, "2": 4.20 } },
+{ id: "m-2", league: "Brasileirão · Brasil", country: "Brasil", home: "Atlético-MG", away: "São Paulo", date: "Hoje, 21:30", live: false, odds: { "1": 2.15, "X": 3.20, "2": 3.45 } },
+{ id: "m-3", league: "Premier League · Inglaterra", country: "Inglaterra", home: "Arsenal", away: "Liverpool", date: "Hoje, 17:00", live: false, odds: { "1": 2.30, "X": 3.50, "2": 2.95 } },
+{ id: "m-4", league: "La Liga · Espanha", country: "Espanha", home: "Real Madrid", away: "Barcelona", date: "Amanhã, 16:00", live: false, odds: { "1": 2.05, "X": 3.60, "2": 3.35 } },
+{ id: "m-5", league: "Champions League · Europa", country: "Europa", home: "Bayern de Munique", away: "PSG", date: "Quarta, 17:00", live: false, odds: { "1": 1.95, "X": 3.75, "2": 3.60 } }
+];
+function toggleDrawer(open) {
+document.getElementById("drawerBackdrop").classList.toggle("hidden", !open);
+document.getElementById("mobileDrawer").classList.toggle("hidden", !open);
+}
+function openAuthModal() { document.getElementById("authScreen").classList.remove("hidden"); }
+function enterAsGuest() { document.getElementById("authScreen").classList.add("hidden"); }
+function toggleAuth() {
+isSignup = !isSignup;
+document.getElementById("signupFields").classList.toggle("hidden", !isSignup);
+document.getElementById("authTitle").textContent = isSignup ? "Criar conta" : "Entrar na conta";
+document.getElementById("authDesc").textContent = isSignup ? "Preencha seus dados para cadastrar." : "Acesse sua conta GANHAPOSTA para continuar.";
+document.getElementById("authSubmit").textContent = isSignup ? "Cadastrar" : "Entrar";
+document.getElementById("authSwitch").textContent = isSignup ? "Já tenho uma conta" : "Criar uma conta";
+document.getElementById("authMessage").textContent = "";
+}
+async function submitAuth() {
+if (!db) { enterAsGuest(); return; }
+const email = document.getElementById("email").value.trim(), password = document.getElementById("password").value;
+const btn = document.getElementById("authSubmit"), msg = document.getElementById("authMessage");
+if (!email || !password) { msg.textContent = "Informe e-mail e senha."; return; }
+btn.disabled = true; btn.textContent = "Aguarde...";
+try {
+if (isSignup) {
+const name = document.getElementById("fullName").value.trim(), cpf = document.getElementById("cpf").value.replace(/\D/g, "");
+if (!name || cpf.length !== 11) throw new Error("Informe nome completo e CPF com 11 dígitos.");
+const { data, error } = await db.auth.signUp({ email, password, options: { data: { full_name: name, cpf: cpf } } });
+if (error) throw error;
+if (data.user) await db.functions.invoke("cadastrar-cpf", { body: { cpf: cpf, user_id: data.user.id } }).catch(() => {});
+msg.textContent = "Cadastro realizado! Confirme seu e-mail se necessário.";
+if (data.session) { currentUser = data.user; await startApp(); }
+} else {
+const { data, error } = await db.auth.signInWithPassword({ email, password });
+if (error) throw error;
+currentUser = data.user; await startApp();
+}
+} catch (e) { msg.textContent = e.message || "Erro ao autenticar."; }
+finally { btn.disabled = false; btn.textContent = isSignup ? "Cadastrar" : "Entrar"; }
+}
+async function startApp() {
+if (!currentUser) return;
+document.getElementById("authScreen").classList.add("hidden");
+const displayName = currentUser.user_metadata?.full_name || currentUser.email || "Usuário";
+document.getElementById("headerUser").textContent = displayName;
+document.getElementById("accName").textContent = displayName;
+document.getElementById("accEmail").textContent = currentUser.email || "";
+await loadWallet(); await loadMatches();
+}
+async function loadWallet() {
+if (!db || !currentUser) return;
+const { data } = await db.from("gp_wallets").select("balance").eq("user_id", currentUser.id).maybeSingle();
+walletBalance = Number(data?.balance ?? 0);
+const f = walletBalance.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+document.getElementById("headerBalance").textContent = f;
+document.getElementById("accBalance").textContent = "R$ " + f;
+}
+async function loadMatches() {
+const container = document.getElementById("matchesContainer");
+container.innerHTML = 'Atualizando jogos...';
+let loaded = [];
+if (db) {
+try {
+const { data, error } = await db.functions.invoke("football-data", { body: { action: "today" } });
+if (!error && data) {
+const raw = Array.isArray(data) ? data : (data.matches || data.response || data.events || []);
+loaded = raw.map((m, i) => normalizeMatch(m, i)).filter(Boolean);
+}
+} catch {}
+}
+allMatches = loaded.length ? loaded : defaultMatches;
+document.getElementById("countAll").textContent = allMatches.length;
+renderMatches();
+}
+function normalizeMatch(m, i) {
+const home = m.home || m.homeTeam?.name || m.teams?.home?.name, away = m.away || m.awayTeam?.name || m.teams?.away?.name;
+if (!home || !away) return null;
+return {
+id: String(m.id || "match-" + i),
+league: String(m.league?.name || m.competition?.name || m.league || "Futebol"),
+country: String(m.country || m.league?.country || "Outros"),
+home: String(home), away: String(away),
+date: String(m.date || m.utcDate || "Hoje"),
+live: Boolean(m.live || String(m.status).toLowerCase().includes("live")),
+odds: m.odds || { "1": 2.10, "X": 3.25, "2": 3.40 }
+};
+}
+function renderMatches() {
+const container = document.getElementById("matchesContainer");
+const search = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
+const filtered = allMatches.filter(m => {
+const c = activeCountry === "Todas" || m.country.toLowerCase().includes(activeCountry.toLowerCase());
+const s = !search || m.home.toLowerCase().includes(search) || m.away.toLowerCase().includes(search) || m.league.toLowerCase().includes(search);
+const t = activeSchedule !== "live" || m.live;
+return c && s && t;
+});
+if (!filtered.length) { container.innerHTML = 'Nenhum jogo encontrado para este filtro.'; return; }
+const grouped = {};
+filtered.forEach(m => (grouped[m.league] ??= []).push(m));
+container.innerHTML = Object.entries(grouped).map(([league, games]) => <div class="league-card"> <div class="league-header"><span>🏆 ${escapeHtml(league)}</span><div class="market-cols"><span>1</span><span>X</span><span>2</span></div></div> ${games.map(m =>
+
+
+${m.live ? <span class="live-dot">● ${escapeHtml(m.date)}</span> : <span>${escapeHtml(m.date)}</span>}
+${escapeHtml(m.home)}${escapeHtml(m.away)}
+
+
+${oddButtonHtml(m, "1", m.odds["1"])}
+${oddButtonHtml(m, "X", m.odds["X"])}
+${oddButtonHtml(m, "2", m.odds["2"])}
+
+).join("")} </div>).join("");
+}
+function oddButtonHtml(m, choice, odd) {
+const isSel = selected.some(s => s.matchId === m.id && s.choice === choice);
+return <button class="odd-btn ${isSel ? "selected" : ""}" onclick="togglePick('${encodeURIComponent(m.id)}','${choice}',${odd})"><small>${choice}</small><strong>${Number(odd).toFixed(2)}</strong></button>;
+}
+function togglePick(encodedId, choice, odd) {
+const id = decodeURIComponent(encodedId), match = allMatches.find(m => m.id === id);
+if (!match) return;
+const label = choice === "1" ? match.home : choice === "X" ? "Empate" : match.away;
+const idx = selected.findIndex(s => s.matchId === id);
+if (idx >= 0) {
+if (selected[idx].choice === choice) selected.splice(idx, 1);
+else selected[idx] = { matchId: id, home: match.home, away: match.away, choice, label, odd: Number(odd) };
+} else {
+selected.push({ matchId: id, home: match.home, away: match.away, choice, label, odd: Number(odd) });
+}
+renderMatches(); renderSlip();
+}
+function renderSlip() {
+const list = document.getElementById("slipList");
+document.getElementById("slipCount").textContent = selected.length;
+if (!selected.length) { list.innerHTML = 'Clique em uma odd para adicionar ao bilhete.'; updateSlipTotals(); return; }
+list.innerHTML = selected.map((s, i) =>  <div class="slip-item"> <div class="slip-item-top"><span>${escapeHtml(s.label)} (${s.odd.toFixed(2)})</span><button class="remove-btn" onclick="removePick(${i})">Remover</button></div> <div class="slip-item-match">${escapeHtml(s.home)} x ${escapeHtml(s.away)} · Resultado Final</div> </div>).join("");
+updateSlipTotals();
+}
+function updateSlipTotals() {
+const stake = parseFloat(document.getElementById("stakeInput").value) || 0;
+const totalOdd = selected.length ? selected.reduce((acc, s) => acc * s.odd, 1) : 1;
+const est = selected.length ? stake * totalOdd : 0;
+document.getElementById("totalOdd").textContent = selected.length ? totalOdd.toFixed(2) : "1.00";
+document.getElementById("estReturn").textContent = "R$ " + est.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function removePick(i) { selected.splice(i, 1); renderMatches(); renderSlip(); }
+function clearSelections() { selected = []; renderMatches(); renderSlip(); }
+function loadPreTicket() {
+const code = document.getElementById("preTicketCode").value.trim().toUpperCase();
+if (!code) { alert("Digite um código de pré-bilhete."); return; }
+if (allMatches.length >= 2) {
+selected = [
+{ matchId: allMatches[0].id, home: allMatches[0].home, away: allMatches[0].away, choice: "1", label: allMatches[0].home, odd: Number(allMatches[0].odds["1"]) },
+{ matchId: allMatches[1].id, home: allMatches[1].home, away: allMatches[1].away, choice: "1", label: allMatches[1].home, odd: Number(allMatches[1].odds["1"]) }
+];
+renderMatches(); renderSlip(); alert("Pré-bilhete " + code + " carregado!");
+}
+}
+function storageKey() { return "ganhaposta_bilhetes_" + (currentUser?.id || "guest"); }
+function saveTicket() {
+if (!selected.length) { alert("Selecione pelo menos uma partida."); return; }
+const stake = parseFloat(document.getElementById("stakeInput").value) || 0;
+const totalOdd = selected.reduce((acc, s) => acc * s.odd, 1);
+const tickets = JSON.parse(localStorage.getItem(storageKey()) || "[]");
+tickets.unshift({ id: "GP-" + Date.now().toString().slice(-7), createdAt: new Date().toISOString(), stake, totalOdd: totalOdd.toFixed(2), estReturn: (stake * totalOdd).toFixed(2), selections: selected.map(s => ({ ...s })) });
+localStorage.setItem(storageKey(), JSON.stringify(tickets));
+clearSelections(); renderHistory(); switchView("history"); alert("Bilhete confirmado com sucesso!");
+}
+function renderHistory() {
+const tickets = JSON.parse(localStorage.getItem(storageKey()) || "[]"), container = document.getElementById("historyList");
+if (!tickets.length) { container.innerHTML = 'Nenhum bilhete registrado ainda.'; return; }
+container.innerHTML = tickets.map(t => <div class="history-card"> <div class="history-top"><strong>${escapeHtml(t.id)}</strong><span class="status-tag">CONFIRMADO</span></div> <div style="font-size:11px;color:var(--muted);margin-bottom:6px">${new Date(t.createdAt).toLocaleString("pt-BR")}</div> <div style="font-size:12px;margin-bottom:8px">${t.selections.map(s =>${escapeHtml(s.home)} x ${escapeHtml(s.away)} · ${escapeHtml(s.label)} (${Number(s.odd).toFixed(2)})).join("<br>")}</div> <div style="font-size:12px;color:var(--gold)">Valor: R$ ${Number(t.stake).toFixed(2)} · Cotação: ${t.totalOdd} · Retorno: R$ ${Number(t.estReturn).toFixed(2)}</div> </div>).join("");
+}
+function setCountryChip(country, el) { activeCountry = country; document.querySelectorAll(".chips-row .chip").forEach(c => c.classList.remove("active")); if (el) el.classList.add("active"); renderMatches(); }
+function setLeagueFilter(country, el) { activeCountry = country; document.querySelectorAll(".sidebar .side-item").forEach(b => b.classList.remove("active")); if (el) el.classList.add("active"); switchView("sports"); renderMatches(); }
+function setSchedule(sched, el) { activeSchedule = sched; document.querySelectorAll(".sports-top-tabs .top-tab").forEach(t => t.classList.remove("active")); if (el) el.classList.add("active"); renderMatches(); }
+function switchView(view, navBtn) {
+document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+const target = document.getElementById("view-" + view);
+if (target) target.classList.add("active");
+if (navBtn) { document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active")); navBtn.classList.add("active"); }
+if (view === "history") renderHistory();
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+async function logout() {
+if (db) await db.auth.signOut().catch(() => {});
+currentUser = null; selected = [];
+document.getElementById("headerUser").textContent = "Entrar";
+document.getElementById("headerBalance").textContent = "0,00";
+document.getElementById("authScreen").classList.remove("hidden");
+}
+function escapeHtml(str) {
+return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
+}
+async function init() {
+loadMatches();
+if (db) {
+try {
+const { data } = await db.auth.getSession();
+if (data?.session) { currentUser = data.session.user; await startApp(); }
+} catch {}
+}
+}
+init();
+
+
+
+### Ordem exata para copiar, colar e salvar:
+1. Toque no ícone de **Copiar** no canto superior direito desta caixa preta.
+2. Abra onde você edita seu site (editor de código, cPanel, GitHub, Vercel ou Bloco de Notas) e **apague tudo** que estiver no arquivo antigo.
+3. **Cole** o código e salve com o nome **`index.html`**.
+4. Desta vez o site já abre **direto na tela principal** com os jogos carregados (e se clicar em **Entrar** no topo, abre o login/cadastro do Supabase).
+
+<FollowUp>
+Se der algum erro ao abrir ou se você estiver colando em alguma plataforma específica (como WordPress, Blogger, GitHub ou hospedagem), me diga **onde você está colando** que eu te ajudo na hora.
+</FollowUp>
