@@ -7,588 +7,94 @@
 <title>GANHAPOSTA · Esportes & Apostas</title>
 <script src="https://jsdelivr.net"></script>
 <style>
-:root {
-  --bg: #0b0f17;
-  --header: #121722;
-  --surface: #141a26;
-  --card: #1b2232;
-  --card-hover: #232c40;
-  --border: #263044;
-  --gold: #f2b705;
-  --gold-light: #ffcf33;
-  --gold-dark: #c99400;
-  --text: #ffffff;
-  --muted: #8e99ad;
-  --green: #00d084;
-  --red: #ff4d4f;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.4;
-  font-variant-numeric: tabular-nums;
-  padding-bottom: 76px;
-}
-
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* HEADER */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  height: 64px;
-  background: var(--header);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.hamburger {
-  background: none;
-  border: none;
-  color: var(--text);
-  font-size: 22px;
-  line-height: 1;
-  padding: 4px;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.5px;
-  color: var(--gold);
-  text-transform: uppercase;
-}
-
-.logo span {
-  color: #ffffff;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.deposit-wrap {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.pix-badge {
-  position: absolute;
-  top: -8px;
-  background: #232b3b;
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 800;
-  padding: 1px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  letter-spacing: 0.5px;
-}
-
-.btn-gold {
-  background: linear-gradient(180deg, #f7c316 0%, #dfa300 100%);
-  color: #111318;
-  border: none;
-  border-radius: 7px;
-  padding: 8px 14px;
-  font-weight: 800;
-  font-size: 13px;
-}
-
-.btn-gold:hover {
-  background: linear-gradient(180deg, #ffcf33 0%, #e6aa00 100%);
-}
-
-.btn-dark {
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 8px 12px;
-  font-weight: 700;
-  font-size: 12px;
-}
-
-.user-pill {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 5px 10px;
-  text-align: right;
-  cursor: pointer;
-}
-
-.user-pill .u-name {
-  font-size: 11px;
-  color: var(--muted);
-  max-width: 105px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.user-pill .u-bal {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--text);
-}
-
-/* SUBNAV TOPO (ABAS ESPORTIVAS) */
-.sports-top-tabs {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  gap: 8px;
-  padding: 10px 16px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.sports-top-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.top-tab {
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.top-tab.active {
-  background: var(--gold);
-  color: #111318;
-  border-color: var(--gold);
-}
-
-/* LAYOUT 3 COLUNAS DESKTOP */
-.layout {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 16px;
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 320px;
-  gap: 16px;
-}
-
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-/* SIDEBAR ESQUERDA */
-.sidebar {
-  padding: 14px;
-  height: fit-content;
-  position: sticky;
-  top: 80px;
-}
-
-.side-title {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--muted);
-  letter-spacing: 0.8px;
-  margin: 12px 0 8px;
-}
-
-.side-title:first-child {
-  margin-top: 0;
-}
-
-.side-item {
-  width: 100%;
-  background: transparent;
-  border: none;
-  color: var(--text);
-  padding: 9px 10px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 3px;
-  text-align: left;
-}
-
-.side-item:hover,
-.side-item.active {
-  background: var(--card);
-  color: var(--gold);
-}
-
-.side-count {
-  font-size: 11px;
-  color: var(--muted);
-  background: var(--bg);
-  padding: 2px 7px;
-  border-radius: 999px;
-}
-
-/* ÁREA CENTRAL */
-.main {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* BANNER PROMO */
-.hero-banner {
-  background: linear-gradient(120deg, #1b263b 0%, #101726 55%, #2a210c 100%);
-  border: 1px solid #3a3118;
-  border-radius: 14px;
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-tag {
-  display: inline-block;
-  background: var(--gold);
-  color: #111318;
-  font-size: 10px;
-  font-weight: 900;
-  padding: 3px 9px;
-  border-radius: 999px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.hero-banner h1 {
-  font-size: 22px;
-  font-weight: 900;
-  font-style: italic;
-  line-height: 1.2;
-}
-
-.hero-banner p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-
-.hero-ball {
-  font-size: 64px;
-  opacity: 0.22;
-  flex-shrink: 0;
-}
-
-/* BARRA DE BUSCA DE JOGOS */
-.search-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-}
-
-.search-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  height: 42px;
-}
-
-.search-box input {
-  background: transparent;
-  border: none;
-  color: var(--text);
-  width: 100%;
-  margin-left: 8px;
-  font-size: 13px;
-  outline: none;
-}
-
-/* CHIPS DE FILTRO */
-.chips-row {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: none;
-}
-
-.chips-row::-webkit-scrollbar {
-  display: none;
-}
-
-.chip {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.chip.active {
-  background: rgba(242, 183, 5, 0.14);
-  color: var(--gold);
-  border-color: var(--gold);
-}
-
-/* LISTA DE COMPETIÇÕES E JOGOS */
-.league-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-
-.league-header {
-  background: var(--card);
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.market-cols {
-  display: grid;
-  grid-template-columns: repeat(3, 68px);
-  gap: 6px;
-  text-align: center;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.match-row {
-  padding: 13px 14px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.match-row:last-child {
-  border-bottom: none;
-}
-
-.match-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.live-dot {
-  color: var(--red);
-  font-weight: 800;
-}
-
-.teams-list {
-  font-size: 14px;
-  font-weight: 700;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.odds-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 68px);
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.odd-btn {
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--text);
-  border-radius: 8px;
-  padding: 8px 4px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: 0.15s;
-}
-
-.odd-btn:hover {
-  background: var(--card-hover);
-  border-color: #3c4b68;
-}
-
-.odd-btn.selected {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #111318;
-}
-
-.odd-btn small {
-  font-size: 10px;
-  opacity: 0.75;
-  font-weight: 700;
-}
-
-.odd-btn strong {
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--gold);
-}
-
-.odd-btn.selected strong {
-  color: #111318;
-}
-
-/* COLUNA DIREITA — BOLETIM & PRÉ-BILHETE */
-.betslip {
-  padding: 14px;
-  height: fit-content;
-  position: sticky;
-  top: 80px;
-}
-
-.slip-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 12px;
-}
-
-.slip-head h3 {
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.slip-badge {
-  background: var(--gold);
-  color: #111318;
-  font-size: 11px;
-  font-weight: 900;
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-
-/* CARREGAR PRÉ-BILHETE */
-.pre-ticket-box {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 10px;
-  margin-bottom: 12px;
-}
-
-.pre-ticket-box label {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.pre-ticket-row {
-  display: flex;
-  gap: 6px;
-}
-
-.pre-ticket-row input {
-  flex: 1;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--text);
-  border-radius: 6px;
-  padding: 7px 9px;
-  font-size: 12px;
-  outline: none;
-}
-
-.slip-item {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px;
-  margin-bottom: 8px;
-  font-size: 12px;
-}
-
-.slip-item-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 800;
-  margin-bottom: 4px;
-}
-
-.slip-item-match {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.remove-btn {
-  background: none;
-  border: none;
-  color: var(--red);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.stake-area {
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.stake-input {
+:root{--bg:#0b0f17;--header:#121722;--surface:#141a26;--card:#1b2232;--hover:#232c40;--border:#263044;--gold:#f2b705;--text:#fff;--muted:#8e99ad;--red:#ff4d4f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.4;font-variant-numeric:tabular-nums;padding-bottom:76px}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.header{position:sticky;top:0;z-index:40;height:64px;background:var(--header);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.header-left{display:flex;align-items:center;gap:12px}
+.hamburger{background:none;border:0;color:var(--text);font-size:22px;padding:4px}
+.logo{font-size:22px;font-weight:900;font-style:italic;letter-spacing:-.5px;color:var(--gold);text-transform:uppercase}
+.logo span{color:#fff}
+.header-right{display:flex;align-items:center;gap:10px}
+.deposit-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.pix-badge{position:absolute;top:-8px;background:#232b3b;color:#fff;font-size:9px;font-weight:800;padding:1px 6px;border-radius:4px;border:1px solid var(--border)}
+.btn-gold{background:linear-gradient(180deg,#f7c316,#dfa300);color:#111318;border:0;border-radius:7px;padding:8px 14px;font-weight:800;font-size:13px}
+.btn-dark{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:8px 12px;font-weight:700;font-size:12px}
+.user-pill{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:5px 10px;text-align:right;cursor:pointer}
+.u-name{font-size:11px;color:var(--muted);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-bal{font-size:13px;font-weight:800}
+.sports-top-tabs{background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+.top-tab{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.top-tab.active{background:var(--gold);color:#111318;border-color:var(--gold)}
+.layout{max-width:1440px;margin:0 auto;padding:16px;display:grid;grid-template-columns:240px minmax(0,1fr) 320px;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.sidebar{padding:14px;height:fit-content;position:sticky;top:80px}
+.side-title{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.8px;margin:14px 0 8px}
+.side-title:first-child{margin-top:0}
+.side-item{width:100%;background:transparent;border:0;color:var(--text);padding:9px 10px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:3px;text-align:left}
+.side-item:hover,.side-item.active{background:var(--card);color:var(--gold)}
+.side-count{font-size:11px;color:var(--muted);background:var(--bg);padding:2px 7px;border-radius:999px}
+.main{min-width:0;display:flex;flex-direction:column;gap:14px}
+.hero-banner{background:linear-gradient(120deg,#1b263b,#101726 55%,#2a210c);border:1px solid #3a3118;border-radius:14px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hero-tag{display:inline-block;background:var(--gold);color:#111318;font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.hero-banner h1{font-size:22px;font-weight:900;font-style:italic}
+.hero-banner p{font-size:13px;color:var(--muted);margin-top:6px}
+.hero-ball{font-size:60px;opacity:.22}
+.search-row{display:grid;grid-template-columns:1fr auto;gap:10px}
+.search-box{background:var(--surface);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;padding:0 12px;height:42px}
+.search-box input{background:transparent;border:0;color:var(--text);width:100%;margin-left:8px;font-size:13px;outline:none}
+.chips-row{display:flex;gap:8px;overflow-x:auto}
+.chip{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.chip.active{background:rgba(242,183,5,.14);color:var(--gold);border-color:var(--gold)}
+.league-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.league-header{background:var(--card);padding:11px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800}
+.market-cols{display:grid;grid-template-columns:repeat(3,68px);gap:6px;text-align:center;font-size:11px;color:var(--muted)}
+.match-row{padding:13px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.match-row:last-child{border-bottom:0}
+.match-meta{font-size:11px;color:var(--muted);margin-bottom:6px}
+.live-dot{color:var(--red);font-weight:800}
+.teams-list{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:3px}
+.odds-grid{display:grid;grid-template-columns:repeat(3,68px);gap:6px;flex-shrink:0}
+.odd-btn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 4px;display:flex;flex-direction:column;align-items:center}
+.odd-btn:hover{background:var(--hover);border-color:#3c4b68}
+.odd-btn.selected{background:var(--gold);border-color:var(--gold);color:#111318}
+.odd-btn small{font-size:10px;opacity:.75;font-weight:700}
+.odd-btn strong{font-size:13px;font-weight:900;color:var(--gold)}
+.odd-btn.selected strong{color:#111318}
+.betslip{padding:14px;height:fit-content;position:sticky;top:80px}
+.slip-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.slip-badge{background:var(--gold);color:#111318;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px}
+.pre-ticket-box{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px;margin-bottom:12px}
+.pre-ticket-box label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.pre-ticket-row{display:flex;gap:6px}
+.pre-ticket-row input{flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 9px;font-size:12px;outline:none}
+.slip-item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;font-size:12px}
+.slip-item-top{display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px}
+.slip-item-match{color:var(--muted);font-size:11px}
+.remove-btn{background:none;border:0;color:var(--red);font-size:11px;font-weight:700}
+.stake-area{border-top:1px solid var(--border);padding-top:12px;margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.stake-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:10px;font-size:14px;font-weight:800}
+.summary-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.summary-line strong{color:var(--gold);font-size:14px}
+.page-view{display:none}.page-view.active{display:block}
+.card-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.history-card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:10px}
+.history-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.status-tag{font-size:10px;font-weight:800;color:var(--gold);border:1px solid var(--gold);padding:2px 8px;border-radius:999px}
+.empty-state{text-align:center;color:var(--muted);padding:24px 10px;font-size:13px}
+.footer{max-width:1440px;margin:20px auto 0;padding:20px 16px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:12px}
+.age-badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-weight:900;font-size:12px;margin-bottom:8px}
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:64px;background:var(--header);border-top:1px solid var(--border);grid-template-columns:repeat(4,1fr);z-index:50}
+.bottom-nav button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700}
+.bottom-nav button.active{color:var(--gold)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:60}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:270px;background:var(--header);border-right:1px solid var(--border);padding:16px;z-index:70;overflow-y:auto}
+.auth-overlay{position:fixed;inset:0;background:rgba(5,8,14,.92);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.auth-card{width:100%;max-width:400px;background:var(--header);border:1px solid var(--border);border-radius:14px;padding:24px}
+.auth-card .logo{text-align:center;margin-bottom:10px}
+.auth-card h2{text-align:center;font-size:19px;margin-bottom:4px}
+.auth-card p{text-align:center;font-size:12px;color:var(--muted);margin-bottom:16px}
+.field{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:11px 12px;margin-bottom:10px;font-size:13px}
+.auth-msg{font-size:12px;color:var(--gold);margin-top:8px;min-height:16px;text-align:center}
+.auth-toggle{text-align:center;margin-top:14px;font-size:13px;color:var(--gold);font-weight:700;cursor:pointer}
