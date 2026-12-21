@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -118,9 +117,9 @@ button{cursor:pointer}
     </nav>
     <div class="section-label" style="margin-top:22px">Sua carteira</div>
     <div class="card">
-      <div class="muted">Saldo demonstrativo</div>
+      <div class="muted">Saldo disponível</div>
       <div style="font-size:24px;color:var(--gold2);font-weight:bold;margin-top:5px"><span id="sideBalance">---</span> GP</div>
-      <div class="muted">Moedas virtuais</div>
+      <div class="muted">Saldo da carteira</div>
     </div>
   </aside>
 
@@ -128,10 +127,10 @@ button{cursor:pointer}
     <section class="hero">
       <small>CENTRAL ESPORTIVA</small>
       <h1>Futebol, análise e palpites</h1>
-      <p>Consulte partidas, selecione resultados e monte seus bilhetes demonstrativos em um ambiente de estudo.</p>
+      <p>Consulte partidas, selecione resultados e monte seus bilhetes na central esportiva.</p>
       <div class="hero-stats">
-        <span>Carteira: <strong>virtual</strong></span>
-        <span>Modo: <strong>demonstrativo</strong></span>
+        <span>Carteira: <strong>GP</strong></span>
+        <span>Modalidade: <strong>Futebol</strong></span>
       </div>
     </section>
 
@@ -150,327 +149,19 @@ button{cursor:pointer}
       <div id="matches">
         <div class="card empty">Carregando partidas...</div>
       </div>
-      <div class="notice">Os palpites são apenas demonstrativos. Os valores exibidos não representam odds reais nem oferecem prêmios.</div>
     </section>
 
     <section class="page" id="page-generator">
-      <div class="toolbar"><div><h2>Gerador de bilhetes</h2><div class="muted">Monte e salve suas seleções demonstrativas</div></div></div>
+      <div class="toolbar"><div><h2>Gerador de bilhetes</h2><div class="muted">Monte e salve suas seleções</div></div></div>
       <div class="card">
         <h3>Suas seleções</h3>
         <div id="generatorSelections"><div class="empty">Você ainda não selecionou partidas.</div></div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin:15px 0">
           <span class="muted">Total de seleções</span><strong id="selectionCount">0</strong>
         </div>
-        <button class="btn btn-gold" style="width:100%" onclick="saveTicket()">Gerar bilhete demonstrativo</button>
+        <button class="btn btn-gold" style="width:100%" onclick="saveTicket()">Gerar bilhete</button>
         <button class="btn btn-dark" style="width:100%;margin-top:8px" onclick="clearSelections()">Limpar seleções</button>
       </div>
-      <div class="notice">Este gerador não realiza apostas, não movimenta dinheiro e não paga prêmios.</div>
     </section>
 
     <section class="page" id="page-history">
-      <div class="toolbar"><div><h2>Histórico de bilhetes</h2><div class="muted">Bilhetes demonstrativos salvos neste dispositivo</div></div><button class="btn btn-dark" onclick="renderHistory()">Atualizar</button></div>
-      <div class="card">
-        <div id="historyList"><div class="empty">Nenhum bilhete gerado ainda.</div></div>
-      </div>
-    </section>
-
-    <section class="page" id="page-account">
-      <div class="card">
-        <h2>Minha conta</h2>
-        <p class="muted" style="margin:8px 0 15px">Dados da sua sessão GANHAPOSTA.</p>
-        <div class="muted">Nome</div><strong id="accountName">---</strong>
-        <div class="muted" style="margin-top:12px">E-mail</div><strong id="accountEmail">---</strong>
-        <div class="muted" style="margin-top:12px">Saldo virtual</div><strong style="color:var(--gold2)" id="accountBalance">---</strong>
-        <button class="btn btn-dark" style="width:100%;margin-top:20px" onclick="logout()">Sair da conta</button>
-      </div>
-    </section>
-  </main>
-
-  <aside class="right-panel panel">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3>Meu gerador</h3><span class="tag" id="slipCount">0 seleções</span>
-    </div>
-    <div id="slipList"><div class="empty">Selecione resultados nas partidas para montar seu bilhete.</div></div>
-    <button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="showPage('generator')">Abrir gerador</button>
-    <div class="notice">Ambiente de demonstração. Nenhuma aposta real é realizada.</div>
-  </aside>
-</div>
-
-<nav class="mobile-nav">
-  <button class="active" data-page="sports">⚽<br>Futebol</button>
-  <button data-page="generator">🎟️<br>Gerador</button>
-  <button data-page="history">📋<br>Histórico</button>
-  <button data-page="account">👤<br>Conta</button>
-</nav>
-
-<div class="footer">GANHAPOSTA © 2026 · Plataforma demonstrativa de estudos esportivos.</div>
-
-<div class="auth-screen" id="authScreen">
-  <div class="auth-box">
-    <div class="logo">GANHA<span>POSTA</span></div>
-    <h2 id="authTitle">Bem-vindo!</h2>
-    <p id="authDescription">Entre na sua conta para continuar.</p>
-    <div id="signupFields" class="hidden">
-      <input class="field" id="fullName" placeholder="Nome completo">
-      <input class="field" id="cpf" placeholder="CPF (somente números)" inputmode="numeric" maxlength="14">
-    </div>
-    <input class="field" id="email" type="email" placeholder="E-mail">
-    <input class="field" id="password" type="password" placeholder="Senha">
-    <button class="btn btn-gold" id="authSubmit" onclick="submitAuth()">Entrar</button>
-    <div class="message" id="authMessage"></div>
-    <div class="auth-switch" id="authSwitch" onclick="toggleAuth()">Criar uma conta</div>
-  </div>
-</div>
-
-<script>
-const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
-
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-let currentUser = null;
-let isSignup = false;
-let walletBalance = null;
-let selected = [];
-let allMatches = [];
-let activeFilter = "Todas";
-
-const demoMatches = [
-  {id:"demo-1",league:"Brasileirão · Brasil",country:"Brasil",home:"Flamengo",away:"Palmeiras",date:"Partida demonstrativa",status:"DEMO"},
-  {id:"demo-2",league:"Premier League · Inglaterra",country:"Inglaterra",home:"Arsenal",away:"Liverpool",date:"Partida demonstrativa",status:"DEMO"},
-  {id:"demo-3",league:"La Liga · Espanha",country:"Espanha",home:"Real Madrid",away:"Barcelona",date:"Partida demonstrativa",status:"DEMO"},
-  {id:"demo-4",league:"Champions League · Europa",country:"Europa",home:"Bayern de Munique",away:"PSG",date:"Partida demonstrativa",status:"DEMO"}
-];
-
-function message(id,text){document.getElementById(id).textContent=text}
-
-function toggleAuth(){
-  isSignup=!isSignup;
-  document.getElementById("signupFields").classList.toggle("hidden",!isSignup);
-  document.getElementById("authTitle").textContent=isSignup?"Criar conta":"Bem-vindo!";
-  document.getElementById("authDescription").textContent=isSignup?"Preencha os dados para criar seu acesso.":"Entre na sua conta para continuar.";
-  document.getElementById("authSubmit").textContent=isSignup?"Criar conta":"Entrar";
-  document.getElementById("authSwitch").textContent=isSignup?"Já tenho uma conta":"Criar uma conta";
-  message("authMessage","");
-}
-
-async function submitAuth(){
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const button=document.getElementById("authSubmit");
-  if(!email||!password){message("authMessage","Informe e-mail e senha.");return}
-  button.disabled=true;
-  button.textContent="Aguarde...";
-  try{
-    if(isSignup){
-      const name=document.getElementById("fullName").value.trim();
-      const cpf=document.getElementById("cpf").value.replace(/\D/g,"");
-      if(!name||cpf.length!==11){throw new Error("Informe seu nome e um CPF com 11 números.")}
-      const {data,error}=await db.auth.signUp({
-        email,password,
-        options:{data:{full_name:name,cpf:cpf}}
-      });
-      if(error)throw error;
-      if(data.user){
-        const {error:cpfError}=await db.functions.invoke("cadastrar-cpf",{body:{cpf:cpf,user_id:data.user.id}});
-        if(cpfError)console.warn("A função cadastrar-cpf retornou:",cpfError.message);
-      }
-      message("authMessage","Cadastro enviado. Se a confirmação de e-mail estiver ativa, confirme seu e-mail para entrar.");
-      if(data.session){currentUser=data.user;await startApp()}
-    }else{
-      const {data,error}=await db.auth.signInWithPassword({email,password});
-      if(error)throw error;
-      currentUser=data.user;
-      await startApp();
-    }
-  }catch(e){message("authMessage",e.message||"Não foi possível concluir.")}
-  finally{button.disabled=false;button.textContent=isSignup?"Criar conta":"Entrar"}
-}
-
-async function startApp(){
-  if(!currentUser)return;
-  document.getElementById("authScreen").classList.add("hidden");
-  document.getElementById("userButton").textContent="Sair";
-  document.getElementById("accountEmail").textContent=currentUser.email||"";
-  document.getElementById("accountName").textContent=currentUser.user_metadata?.full_name||"Usuário";
-  await loadWallet();
-  await loadMatches();
-}
-
-async function loadWallet(){
-  const {data,error}=await db.from("gp_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
-  if(error){console.warn("Carteira:",error.message);walletBalance=null}
-  else{walletBalance=data?.balance??null}
-  const value=walletBalance===null?"Indisponível":Number(walletBalance).toLocaleString("pt-BR");
-  document.getElementById("balance").textContent=value;
-  document.getElementById("sideBalance").textContent=value;
-  document.getElementById("accountBalance").textContent=value+" GP";
-}
-
-async function loadMatches(){
-  const container=document.getElementById("matches");
-  container.innerHTML='<div class="card empty">Consultando partidas...</div>';
-  let matches=[];
-  try{
-    const {data,error}=await db.functions.invoke("football-data",{body:{action:"today"}});
-    if(error)throw error;
-    const raw=Array.isArray(data)?data:(data?.matches||data?.response||data?.events||[]);
-    matches=raw.map((m,i)=>normalizeMatch(m,i)).filter(Boolean);
-  }catch(e){console.warn("Não foi possível consultar a função football-data:",e.message)}
-  allMatches=matches.length?matches:demoMatches;
-  renderMatches();
-}
-
-function normalizeMatch(m,i){
-  const home=m.home||m.homeTeam?.name||m.homeTeam||m.teams?.home?.name||m.event?.homeTeam?.name;
-  const away=m.away||m.awayTeam?.name||m.awayTeam||m.teams?.away?.name||m.event?.awayTeam?.name;
-  if(!home||!away)return null;
-  const league=m.league?.name||m.tournament?.name||m.competition?.name||m.league||"Futebol";
-  const country=m.country||m.league?.country||m.tournament?.category?.name||"Outros";
-  const date=m.date||m.startTime||m.utcDate||m.event?.startTime||"Horário não informado";
-  return {id:String(m.id||m.event?.id||"match-"+i),league:String(league),country:String(country),home:String(home),away:String(away),date:String(date),status:m.status?.description||m.status||"Programado"};
-}
-
-function renderMatches(){
-  const container=document.getElementById("matches");
-  const list=allMatches.filter(m=>activeFilter==="Todas"||m.country.toLowerCase().includes(activeFilter.toLowerCase()));
-  if(!list.length){container.innerHTML='<div class="card empty">Nenhuma partida encontrada neste filtro.</div>';return}
-  const groups={};
-  list.forEach(m=>(groups[m.league]??=[]).push(m));
-  container.innerHTML=Object.entries(groups).map(([league,items])=>`
-    <div class="league panel">
-      <div class="league-head"><span>🏆 ${escapeHtml(league)}</span><span class="muted">${items.length} partida(s)</span></div>
-      ${items.map(m=>`
-        <div class="match">
-          <div class="match-top"><span>${escapeHtml(m.date)}</span><span class="badge">${escapeHtml(m.status)}</span></div>
-          <div class="match-teams"><div>${escapeHtml(m.home)}</div><div>${escapeHtml(m.away)}</div></div>
-          <div class="match-actions">
-            ${pickButton(m,"Casa","1")}
-            ${pickButton(m,"Empate","X")}
-            ${pickButton(m,"Fora","2")}
-          </div>
-        </div>`).join("")}
-    </div>`).join("");
-}
-
-function pickButton(m,label,choice){
-  const active=selected.some(s=>s.matchId===m.id&&s.choice===choice);
-  return `<button class="pick ${active?"selected":""}" onclick="togglePick('${encodeURIComponent(m.id)}','${choice}')">${label}<strong>${choice}</strong></button>`;
-}
-
-function togglePick(encodedId,choice){
-  const id=decodeURIComponent(encodedId);
-  const match=allMatches.find(m=>m.id===id);
-  if(!match)return;
-  const existing=selected.findIndex(s=>s.matchId===id);
-  if(existing>=0){
-    if(selected[existing].choice===choice)selected.splice(existing,1);
-    else selected[existing]={matchId:id,home:match.home,away:match.away,league:match.league,choice:choice,label:choice==="1"?"Casa":choice==="X"?"Empate":"Fora"};
-  }else{
-    selected.push({matchId:id,home:match.home,away:match.away,league:match.league,choice:choice,label:choice==="1"?"Casa":choice==="X"?"Empate":"Fora"});
-  }
-  renderMatches();renderSelections();
-}
-
-function renderSelections(){
-  const html=selected.length?selected.map((s,i)=>`
-    <div class="selection">
-      <strong>${escapeHtml(s.home)} x ${escapeHtml(s.away)}</strong>
-      <small>${escapeHtml(s.league)} · Palpite: ${escapeHtml(s.label)}</small>
-      <button class="btn btn-dark" style="float:right;padding:4px 8px;margin-top:-4px" onclick="removePick(${i})">Remover</button>
-    </div>`).join(""):'<div class="empty">Você ainda não selecionou partidas.</div>';
-  document.getElementById("slipList").innerHTML=html;
-  document.getElementById("generatorSelections").innerHTML=html;
-  document.getElementById("selectionCount").textContent=selected.length;
-  document.getElementById("slipCount").textContent=selected.length+" seleções";
-}
-
-function removePick(i){selected.splice(i,1);renderMatches();renderSelections()}
-function clearSelections(){selected=[];renderMatches();renderSelections()}
-
-function ticketStorageKey(){return "ganhaposta_tickets_"+currentUser.id}
-
-function saveTicket(){
-  if(!selected.length){alert("Selecione pelo menos uma partida.");return}
-  const tickets=JSON.parse(localStorage.getItem(ticketStorageKey())||"[]");
-  const ticket={
-    id:"GP-"+Date.now().toString().slice(-8),
-    createdAt:new Date().toISOString(),
-    status:"Demonstrativo",
-    selections:selected.map(s=>({...s}))
-  };
-  tickets.unshift(ticket);
-  localStorage.setItem(ticketStorageKey(),JSON.stringify(tickets));
-  clearSelections();
-  renderHistory();
-  showPage("history");
-  alert("Bilhete demonstrativo gerado e salvo neste dispositivo!");
-}
-
-function renderHistory(){
-  const tickets=JSON.parse(localStorage.getItem(ticketStorageKey())||"[]");
-  const container=document.getElementById("historyList");
-  if(!tickets.length){container.innerHTML='<div class="empty">Nenhum bilhete gerado ainda.</div>';return}
-  container.innerHTML=tickets.map(t=>`
-    <div class="history-item">
-      <div class="history-head"><strong>${escapeHtml(t.id)}</strong><span class="tag">DEMONSTRATIVO</span></div>
-      <p>${new Date(t.createdAt).toLocaleString("pt-BR")}</p>
-      <p>${t.selections.map(s=>escapeHtml(s.home)+" x "+escapeHtml(s.away)+" · "+escapeHtml(s.label)).join("<br>")}</p>
-      <button class="btn btn-dark" style="margin-top:10px;padding:7px 10px" onclick="deleteTicket('${t.id}')">Excluir do histórico</button>
-    </div>`).join("");
-}
-
-function deleteTicket(id){
-  const tickets=JSON.parse(localStorage.getItem(ticketStorageKey())||"[]").filter(t=>t.id!==id);
-  localStorage.setItem(ticketStorageKey(),JSON.stringify(tickets));
-  renderHistory();
-}
-
-function setFilter(filter,button){
-  activeFilter=filter;
-  document.querySelectorAll(".filters .chip").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  renderMatches();
-}
-
-function showPage(name){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  const page=document.getElementById("page-"+name);
-  if(page)page.classList.add("active");
-  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
-  if(name==="history")renderHistory();
-  if(name==="generator")renderSelections();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.querySelectorAll("[data-page]").forEach(button=>{
-  button.addEventListener("click",()=>showPage(button.dataset.page));
-});
-
-async function logout(){
-  await db.auth.signOut();
-  currentUser=null;
-  selected=[];
-  document.getElementById("authScreen").classList.remove("hidden");
-  document.getElementById("password").value="";
-  message("authMessage","");
-}
-
-function escapeHtml(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-async function init(){
-  const {data}=await db.auth.getSession();
-  if(data.session){
-    currentUser=data.session.user;
-    await startApp();
-  }else{
-    document.getElementById("authScreen").classList.remove("hidden");
-  }
-  renderSelections();
-}
-init();
-</script>
-</body>
-</html>
