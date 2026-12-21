@@ -41,9 +41,11 @@ button{
 border:0;border-radius:9px;padding:12px 16px;
 font-weight:bold;cursor:pointer;
 }
+button:disabled{opacity:.5;cursor:not-allowed}
 .gold-btn{background:linear-gradient(135deg,#f0ce7c,#a87928);color:#171109}
 .dark-btn{background:#29251e;color:#f0d99f;border:1px solid var(--border)}
 .red-btn{background:#762e2e;color:white}
+.green-btn{background:#285b39;color:white}
 .layout{display:flex;min-height:calc(100vh - 68px)}
 .sidebar{
 width:225px;background:#101010;border-right:1px solid var(--border);
@@ -67,35 +69,20 @@ border:1px solid var(--border);border-radius:16px;
 padding:20px;margin-bottom:18px;
 box-shadow:0 10px 30px #0007;
 }
-
 .welcome{
-  position:relative;
-  overflow:hidden;
-  padding:45px 32px;
-  border-radius:20px;
-  background:
-    background:
-  linear-gradient(90deg,rgba(0,0,0,.90),rgba(0,0,0,.40)),
-  url("IMG_1172_Original.jpeg") center 55%/cover no-repeat;
-  border:1px solid #80632d;
-  margin-bottom:20px;
-  min-height:260px;
-}
-.welcome h1{
-  font-size:30px;
-  margin:8px 0;
-  color:#fff8e9;
-}
-.welcome p{
-  color:#f1e4c8;
-}
-
-padding:32px;border-radius:20px;
-background:radial-gradient(circle at 90% 15%,#c69b4230,transparent 35%),linear-gradient(115deg,#292116,#17140f 65%,#302313);
-border:1px solid #80632d;margin-bottom:20px;
+position:relative;
+overflow:hidden;
+padding:45px 32px;
+border-radius:20px;
+background:
+linear-gradient(90deg,rgba(0,0,0,.90),rgba(0,0,0,.40)),
+url("IMG_1172_Original.jpeg") center 55%/cover no-repeat;
+border:1px solid #80632d;
+margin-bottom:20px;
+min-height:260px;
 }
 .welcome h1{font-size:30px;margin:8px 0;color:#fff8e9}
-.welcome p{color:#d0c3a8}
+.welcome p{color:#f1e4c8}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 .summary-card{
 background:linear-gradient(145deg,#211f1a,#121212);
@@ -129,10 +116,6 @@ background:#302b20;padding:12px;border-radius:7px;
 cursor:pointer;color:#eee2c5;
 }
 .bingo-table td.marked{background:var(--gold);color:#171109}
-.number-ball{
-display:inline-block;padding:9px;margin:4px;
-background:#302b20;border-radius:50%;color:var(--gold2);
-}
 .slot-machine{
 display:flex;justify-content:center;gap:12px;
 padding:25px;background:#090909;border:2px solid #9a7534;
@@ -147,6 +130,15 @@ footer{text-align:center;padding:25px;color:#918675;border-top:1px solid var(--b
 .mobile-nav{display:none}
 #authSection{max-width:440px;margin:35px auto}
 small{color:var(--muted)}
+.admin-row{
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap;padding:15px 0;
+border-bottom:1px solid #45371f;
+}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.status-active{color:#8ddd9b;font-weight:bold}
+.status-blocked{color:#ff9292;font-weight:bold}
+.admin-message{display:none}
 @media(max-width:700px){
 .sidebar{display:none}
 main{padding:15px 12px 100px}
@@ -158,11 +150,11 @@ header{padding:0 12px}
 display:flex;position:fixed;bottom:0;left:0;right:0;
 background:#101010;border-top:1px solid #6b5127;
 justify-content:space-around;padding:9px 2px;
-z-index:20;
+z-index:20;overflow-x:auto;
 }
 .mobile-nav button{
 background:transparent;color:#a99d86;
-padding:8px 4px;font-size:11px;
+padding:8px 4px;font-size:11px;white-space:nowrap;
 }
 .mobile-nav button.active{color:var(--gold2)}
 .match{flex-wrap:wrap}
@@ -197,6 +189,7 @@ padding:8px 4px;font-size:11px;
 
 <div id="app" style="display:none">
 <div class="layout">
+
 <aside class="sidebar">
 <div class="side-label">MENU PRINCIPAL</div>
 <button class="nav-item active" onclick="showPage('home',this)">⌂ Início</button>
@@ -205,6 +198,7 @@ padding:8px 4px;font-size:11px;
 <button class="nav-item" onclick="showPage('cassino',this)">🎰 Cassino demo</button>
 <button class="nav-item" onclick="showPage('perfil',this)">♙ Meu perfil</button>
 <button class="nav-item" onclick="showPage('sobre',this)">ⓘ Sobre</button>
+<button class="nav-item" id="adminMenu" style="display:none" onclick="showPage('admin',this)">⚙ Administração</button>
 </aside>
 
 <main>
@@ -287,6 +281,7 @@ padding:8px 4px;font-size:11px;
 <div class="panel">
 <h2>Meu perfil</h2>
 <p id="profileEmail"></p>
+<p id="profileRole"></p>
 <div class="summary-card">
 <div class="summary-label">Saldo virtual</div>
 <div class="summary-value" id="profileBalance">1.000 GP</div>
@@ -307,6 +302,39 @@ Todas as moedas e créditos são virtuais, sem conversão em dinheiro, depósito
 </div>
 </section>
 
+<section class="page" id="admin">
+<div class="panel">
+<h2>⚙ Painel administrativo</h2>
+<p>Gerenciamento de contas de cambistas.</p>
+<div class="notice">Área restrita ao administrador. As contas criadas aqui terão o perfil de cambista.</div>
+
+<h3>Cadastrar novo cambista</h3>
+<div id="adminMessage" class="notice admin-message"></div>
+
+<label>Nome do cambista</label>
+<input id="newCambistaName" type="text" placeholder="Nome completo">
+
+<label>E-mail</label>
+<input id="newCambistaEmail" type="email" placeholder="E-mail do cambista">
+
+<label>Senha inicial</label>
+<input id="newCambistaPassword" type="password" placeholder="Mínimo de 6 caracteres">
+
+<button class="gold-btn" id="createCambistaBtn" onclick="createCambista()">CRIAR CAMBISTA</button>
+
+<hr style="border-color:#45371f;margin:25px 0">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<h3>Cambistas cadastrados</h3>
+<button class="dark-btn" onclick="loadCambistas()">ATUALIZAR LISTA</button>
+</div>
+
+<div id="cambistaList">
+<p><small>Toque em atualizar lista para consultar os cambistas.</small></p>
+</div>
+</div>
+</section>
+
 </main>
 </div>
 
@@ -316,216 +344,516 @@ Todas as moedas e créditos são virtuais, sem conversão em dinheiro, depósito
 <button onclick="showPage('bingo',this)">▦<br>Bingo</button>
 <button onclick="showPage('cassino',this)">🎰<br>Cassino</button>
 <button onclick="showPage('perfil',this)">♙<br>Perfil</button>
+<button id="adminMobileMenu" style="display:none" onclick="showPage('admin',this)">⚙<br>Admin</button>
 </nav>
 </div>
 
 <footer>GANHAPOSTA PREMIUM © 2026 — Moedas exclusivamente virtuais.</footer>
 
 <script>
-/* CONFIGURAÇÃO SUPABASE */
 const SUPABASE_URL = "https://dollhcannmgyjvidkjen.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK";
 
 const supabaseClient = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
 let currentUser = null;
+let currentRole = null;
 let selectedCard = 0;
 let balance = 1000;
 let slotCredits = 1000;
 
 function localKey(){
-return currentUser ? "gp_wallet_" + currentUser.id : "gp_guest";
+  return currentUser ? "gp_wallet_" + currentUser.id : "gp_guest";
 }
 
 function loadWallet(){
-balance = Number(localStorage.getItem(localKey()));
-if(!Number.isFinite(balance) || balance < 0){
-balance = 1000;
-localStorage.setItem(localKey(),balance);
-}
-updateBalance();
+  balance = Number(localStorage.getItem(localKey()));
+  if(!Number.isFinite(balance) || balance < 0){
+    balance = 1000;
+    localStorage.setItem(localKey(),balance);
+  }
+  updateBalance();
 }
 
 function saveWallet(){
-localStorage.setItem(localKey(),balance);
-updateBalance();
+  localStorage.setItem(localKey(),balance);
+  updateBalance();
 }
 
 function updateBalance(){
-document.getElementById("headerBalance").textContent="GP "+balance.toLocaleString("pt-BR");
-document.getElementById("homeBalance").textContent=balance.toLocaleString("pt-BR")+" GP";
-document.getElementById("bingoBalance").textContent=balance.toLocaleString("pt-BR")+" GP";
-document.getElementById("profileBalance").textContent=balance.toLocaleString("pt-BR")+" GP";
-document.getElementById("slotBalance").textContent=slotCredits.toLocaleString("pt-BR");
+  document.getElementById("headerBalance").textContent =
+    "GP " + balance.toLocaleString("pt-BR");
+  document.getElementById("homeBalance").textContent =
+    balance.toLocaleString("pt-BR") + " GP";
+  document.getElementById("bingoBalance").textContent =
+    balance.toLocaleString("pt-BR") + " GP";
+  document.getElementById("profileBalance").textContent =
+    balance.toLocaleString("pt-BR") + " GP";
+  document.getElementById("slotBalance").textContent =
+    slotCredits.toLocaleString("pt-BR");
 }
 
 function showMessage(message){
-const box=document.getElementById("authMessage");
-box.textContent=message;
-box.style.display="block";
+  const box = document.getElementById("authMessage");
+  box.textContent = message;
+  box.style.display = "block";
+}
+
+function showAdminMessage(message){
+  const box = document.getElementById("adminMessage");
+  box.textContent = message;
+  box.style.display = "block";
 }
 
 async function login(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-if(!email || !password){showMessage("Informe seu e-mail e sua senha.");return;}
-const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-if(error){showMessage(error.message);return;}
-currentUser=data.user;
-enterApp();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+    showMessage("Informe seu e-mail e sua senha.");
+    return;
+  }
+
+  const {data,error} = await supabaseClient.auth.signInWithPassword({
+    email,password
+  });
+
+  if(error){
+    showMessage(error.message);
+    return;
+  }
+
+  await enterApp(data.user);
 }
 
 async function register(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-if(!email || !password){showMessage("Informe seu e-mail e sua senha.");return;}
-if(password.length<6){showMessage("A senha precisa ter pelo menos 6 caracteres.");return;}
-const {data,error}=await supabaseClient.auth.signUp({email,password});
-if(error){showMessage(error.message);return;}
-if(data.session){
-currentUser=data.user;
-enterApp();
-}else{
-showMessage("Cadastro realizado! Verifique seu e-mail para confirmar a conta.");
-}
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+    showMessage("Informe seu e-mail e sua senha.");
+    return;
+  }
+
+  if(password.length < 6){
+    showMessage("A senha precisa ter pelo menos 6 caracteres.");
+    return;
+  }
+
+  const {data,error} = await supabaseClient.auth.signUp({
+    email,password
+  });
+
+  if(error){
+    showMessage(error.message);
+    return;
+  }
+
+  if(data.session && data.user){
+    await enterApp(data.user);
+  }else{
+    showMessage("Cadastro realizado! Verifique seu e-mail para confirmar a conta.");
+  }
 }
 
 async function logout(){
-await supabaseClient.auth.signOut();
-currentUser=null;
-document.getElementById("app").style.display="none";
-document.getElementById("authSection").style.display="block";
-document.getElementById("logoutBtn").style.display="none";
+  await supabaseClient.auth.signOut();
+  currentUser = null;
+  currentRole = null;
+
+  document.getElementById("app").style.display = "none";
+  document.getElementById("authSection").style.display = "block";
+  document.getElementById("logoutBtn").style.display = "none";
+  document.getElementById("adminMenu").style.display = "none";
+  document.getElementById("adminMobileMenu").style.display = "none";
 }
 
-function enterApp(){
-document.getElementById("authSection").style.display="none";
-document.getElementById("app").style.display="block";
-document.getElementById("logoutBtn").style.display="block";
-document.getElementById("profileEmail").textContent=currentUser.email;
-loadWallet();
+async function enterApp(user){
+  currentUser = user;
+
+  const {data:profile,error} = await supabaseClient
+    .from("profiles")
+    .select("role, active")
+    .eq("id",user.id)
+    .maybeSingle();
+
+  if(error || !profile){
+    await supabaseClient.auth.signOut();
+    currentUser = null;
+    showMessage("Não foi possível verificar seu perfil. Tente novamente.");
+    return;
+  }
+
+  if(profile.active !== true){
+    await supabaseClient.auth.signOut();
+    currentUser = null;
+    showMessage("Sua conta está bloqueada. Entre em contato com o administrador.");
+    return;
+  }
+
+  currentRole = profile.role;
+
+  document.getElementById("authSection").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("logoutBtn").style.display = "block";
+  document.getElementById("profileEmail").textContent = user.email || "";
+  document.getElementById("profileRole").textContent =
+    "Tipo de conta: " + currentRole;
+
+  const isAdmin = currentRole === "admin";
+
+  document.getElementById("adminMenu").style.display =
+    isAdmin ? "block" : "none";
+
+  document.getElementById("adminMobileMenu").style.display =
+    isAdmin ? "block" : "none";
+
+  loadWallet();
 }
 
 function showPage(page,button){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(page).classList.add("active");
-document.querySelectorAll(".nav-item,.mobile-nav button").forEach(b=>b.classList.remove("active"));
-if(button)button.classList.add("active");
+  if(page === "admin" && currentRole !== "admin"){
+    alert("Acesso permitido somente ao administrador.");
+    return;
+  }
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
+  });
+
+  const target = document.getElementById(page);
+  if(!target) return;
+
+  target.classList.add("active");
+
+  document.querySelectorAll(".nav-item,.mobile-nav button").forEach(b=>{
+    b.classList.remove("active");
+  });
+
+  if(button){
+    button.classList.add("active");
+  }else{
+    const matching = document.querySelectorAll(
+      '[onclick*="showPage(\\'' + page + '\\'"]'
+    );
+    matching.forEach(b=>b.classList.add("active"));
+  }
+
+  if(page === "admin"){
+    loadCambistas();
+  }
+}
+
+/* CHAMADAS SEGURAS À EDGE FUNCTION */
+async function adminRequest(payload){
+  if(!currentUser || currentRole !== "admin"){
+    throw new Error("Somente o administrador pode realizar esta operação.");
+  }
+
+  const {data,error} = await supabaseClient.functions.invoke(
+    "admin-cambistas",
+    {body:payload}
+  );
+
+  if(error){
+    let details = error.message || "Erro ao chamar a função.";
+    try{
+      const context = error.context;
+      if(context && typeof context.json === "function"){
+        const body = await context.json();
+        if(body && body.error) details = body.error;
+      }
+    }catch(e){}
+    throw new Error(details);
+  }
+
+  if(data && data.error){
+    throw new Error(data.error);
+  }
+
+  return data;
+}
+
+async function createCambista(){
+  const name = document.getElementById("newCambistaName").value.trim();
+  const email = document.getElementById("newCambistaEmail").value.trim();
+  const password = document.getElementById("newCambistaPassword").value;
+
+  if(!name || !email || !password){
+    showAdminMessage("Preencha nome, e-mail e senha.");
+    return;
+  }
+
+  if(password.length < 6){
+    showAdminMessage("A senha precisa ter pelo menos 6 caracteres.");
+    return;
+  }
+
+  const btn = document.getElementById("createCambistaBtn");
+  btn.disabled = true;
+  btn.textContent = "CRIANDO...";
+
+  try{
+    const result = await adminRequest({
+      action:"create",
+      nome:name,
+      email,
+      password
+    });
+
+    showAdminMessage(result.message || "Cambista criado com sucesso.");
+
+    document.getElementById("newCambistaName").value = "";
+    document.getElementById("newCambistaEmail").value = "";
+    document.getElementById("newCambistaPassword").value = "";
+
+    await loadCambistas();
+  }catch(error){
+    showAdminMessage("Erro: " + error.message);
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "CRIAR CAMBISTA";
+  }
+}
+
+async function loadCambistas(){
+  const list = document.getElementById("cambistaList");
+
+  if(currentRole !== "admin"){
+    list.textContent = "Acesso não autorizado.";
+    return;
+  }
+
+  list.textContent = "Carregando cambistas...";
+
+  try{
+    const result = await adminRequest({action:"list"});
+    const cambistas = result.cambistas || [];
+
+    list.innerHTML = "";
+
+    if(cambistas.length === 0){
+      list.textContent = "Nenhum cambista cadastrado.";
+      return;
+    }
+
+    cambistas.forEach(cambista=>{
+      const row = document.createElement("div");
+      row.className = "admin-row";
+
+      const info = document.createElement("div");
+
+      const name = document.createElement("strong");
+      name.textContent = cambista.nome || "Cambista";
+
+      const email = document.createElement("div");
+      email.textContent = cambista.email || "E-mail não disponível";
+
+      const status = document.createElement("div");
+      status.className = cambista.active
+        ? "status-active"
+        : "status-blocked";
+      status.textContent = cambista.active ? "ATIVO" : "BLOQUEADO";
+
+      info.append(name,email,status);
+
+      const actions = document.createElement("div");
+      actions.className = "admin-actions";
+
+      const button = document.createElement("button");
+      button.className = cambista.active ? "red-btn" : "green-btn";
+      button.textContent = cambista.active ? "BLOQUEAR" : "DESBLOQUEAR";
+      button.onclick = ()=>changeCambistaStatus(
+        cambista.id,
+        cambista.active
+      );
+
+      actions.appendChild(button);
+      row.append(info,actions);
+      list.appendChild(row);
+    });
+
+  }catch(error){
+    list.textContent = "Erro ao carregar cambistas: " + error.message;
+  }
+}
+
+async function changeCambistaStatus(userId,isActive){
+  const action = isActive ? "block" : "unblock";
+  const confirmation = isActive
+    ? "Deseja realmente bloquear este cambista?"
+    : "Deseja desbloquear este cambista?";
+
+  if(!confirm(confirmation)) return;
+
+  try{
+    const result = await adminRequest({
+      action,
+      userId
+    });
+
+    showAdminMessage(result.message || "Operação realizada.");
+    await loadCambistas();
+
+  }catch(error){
+    showAdminMessage("Erro: " + error.message);
+  }
 }
 
 async function loadFootball(){
-const status=document.getElementById("footballStatus");
-const container=document.getElementById("footballMatches");
-status.textContent="Consultando partidas...";
-container.innerHTML="";
-try{
-const {data,error}=await supabaseClient.functions.invoke("football-data");
-if(error)throw error;
-const matches=Array.isArray(data)?data:(data.matches||data.response||[]);
-if(!matches.length){
-status.textContent="Nenhuma partida encontrada no momento.";
-return;
-}
-status.textContent="Partidas disponíveis.";
-matches.forEach(match=>{
-const home=match.homeTeam?.name||match.teams?.home?.name||match.home||"Time da casa";
-const away=match.awayTeam?.name||match.teams?.away?.name||match.away||"Time visitante";
-const score=match.score?.fullTime||match.goals||{};
-const homeScore=score.home??"-";
-const awayScore=score.away??"-";
-const div=document.createElement("div");
-div.className="match";
-const left=document.createElement("strong");
-left.textContent=home;
-const middle=document.createElement("span");
-middle.className="score";
-middle.textContent=homeScore+" × "+awayScore;
-const right=document.createElement("strong");
-right.textContent=away;
-div.append(left,middle,right);
-container.appendChild(div);
-});
-}catch(error){
-status.textContent="Não foi possível carregar os jogos. Verifique a função football-data e sua API.";
-}
+  const status = document.getElementById("footballStatus");
+  const container = document.getElementById("footballMatches");
+
+  status.textContent = "Consultando partidas...";
+  container.innerHTML = "";
+
+  try{
+    const {data,error} = await supabaseClient.functions.invoke("football-data");
+    if(error) throw error;
+
+    const matches = Array.isArray(data)
+      ? data
+      : (data.matches || data.response || []);
+
+    if(!matches.length){
+      status.textContent = "Nenhuma partida encontrada no momento.";
+      return;
+    }
+
+    status.textContent = "Partidas disponíveis.";
+
+    matches.forEach(match=>{
+      const home = match.homeTeam?.name ||
+        match.teams?.home?.name || match.home || "Time da casa";
+
+      const away = match.awayTeam?.name ||
+        match.teams?.away?.name || match.away || "Time visitante";
+
+      const score = match.score?.fullTime || match.goals || {};
+      const homeScore = score.home ?? "-";
+      const awayScore = score.away ?? "-";
+
+      const div = document.createElement("div");
+      div.className = "match";
+
+      const left = document.createElement("strong");
+      left.textContent = home;
+
+      const middle = document.createElement("span");
+      middle.className = "score";
+      middle.textContent = homeScore + " × " + awayScore;
+
+      const right = document.createElement("strong");
+      right.textContent = away;
+
+      div.append(left,middle,right);
+      container.appendChild(div);
+    });
+
+  }catch(error){
+    status.textContent =
+      "Não foi possível carregar os jogos. Verifique a função football-data e sua API.";
+  }
 }
 
 function selectCard(number,element){
-selectedCard=number;
-document.querySelectorAll(".bingo-card").forEach(card=>card.classList.remove("selected"));
-element.classList.add("selected");
+  selectedCard = number;
+  document.querySelectorAll(".bingo-card").forEach(card=>{
+    card.classList.remove("selected");
+  });
+  element.classList.add("selected");
 }
 
 function buyCard(){
-if(!selectedCard){alert("Selecione uma cartela primeiro.");return;}
-if(balance<100){alert("Saldo virtual insuficiente.");return;}
-balance-=100;
-saveWallet();
-newBingo();
-document.getElementById("bingoGame").style.display="block";
+  if(!selectedCard){
+    alert("Selecione uma cartela primeiro.");
+    return;
+  }
+
+  if(balance < 100){
+    alert("Saldo virtual insuficiente.");
+    return;
+  }
+
+  balance -= 100;
+  saveWallet();
+  newBingo();
+  document.getElementById("bingoGame").style.display = "block";
 }
 
 function newBingo(){
-const table=document.getElementById("bingoTable");
-table.innerHTML="";
-const headers=["B","I","N","G","O"];
-const values=[];
-headers.forEach((letter,col)=>{
-const th=document.createElement("th");
-th.textContent=letter;
-const tr=document.createElement("tr");
-tr.appendChild(th);
-table.appendChild(tr);
-});
-for(let row=0;row<5;row++){
-const tr=document.createElement("tr");
-for(let col=0;col<5;col++){
-let number=col*15+1+Math.floor(Math.random()*15);
-const td=document.createElement("td");
-td.textContent=(row===2&&col===2)?"LIVRE":number;
-if(row===2&&col===2)td.classList.add("marked");
-td.onclick=()=>td.classList.toggle("marked");
-tr.appendChild(td);
-}
-table.appendChild(tr);
-}
+  const table = document.getElementById("bingoTable");
+  table.innerHTML = "";
+
+  const headers = ["B","I","N","G","O"];
+  headers.forEach(letter=>{
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.textContent = letter;
+    tr.appendChild(th);
+    table.appendChild(tr);
+  });
+
+  for(let row=0;row<5;row++){
+    const tr = document.createElement("tr");
+
+    for(let col=0;col<5;col++){
+      const number = col*15+1+Math.floor(Math.random()*15);
+      const td = document.createElement("td");
+
+      td.textContent = (row===2 && col===2) ? "LIVRE" : number;
+
+      if(row===2 && col===2) td.classList.add("marked");
+
+      td.onclick = ()=>td.classList.toggle("marked");
+      tr.appendChild(td);
+    }
+
+    table.appendChild(tr);
+  }
 }
 
 function spinSlot(){
-if(slotCredits<10){document.getElementById("slotMessage").textContent="Créditos demonstrativos insuficientes.";return;}
-slotCredits-=10;
-const symbols=["🍒","⭐","🍀","💎","🔔","7️⃣"];
-const result=[];
-for(let i=1;i<=3;i++){
-const symbol=symbols[Math.floor(Math.random()*symbols.length)];
-document.getElementById("reel"+i).textContent=symbol;
-result.push(symbol);
-}
-if(result[0]===result[1]&&result[1]===result[2]){
-slotCredits+=50;
-document.getElementById("slotMessage").textContent="Combinação demonstrativa! +50 créditos fictícios.";
-}else{
-document.getElementById("slotMessage").textContent="Tente novamente. Créditos apenas demonstrativos.";
-}
-updateBalance();
+  if(slotCredits < 10){
+    document.getElementById("slotMessage").textContent =
+      "Créditos demonstrativos insuficientes.";
+    return;
+  }
+
+  slotCredits -= 10;
+
+  const symbols = ["🍒","⭐","🍀","💎","🔔","7️⃣"];
+  const result = [];
+
+  for(let i=1;i<=3;i++){
+    const symbol = symbols[Math.floor(Math.random()*symbols.length)];
+    document.getElementById("reel"+i).textContent = symbol;
+    result.push(symbol);
+  }
+
+  if(result[0]===result[1] && result[1]===result[2]){
+    slotCredits += 50;
+    document.getElementById("slotMessage").textContent =
+      "Combinação demonstrativa! +50 créditos fictícios.";
+  }else{
+    document.getElementById("slotMessage").textContent =
+      "Tente novamente. Créditos apenas demonstrativos.";
+  }
+
+  updateBalance();
 }
 
 async function initialize(){
-const {data}=await supabaseClient.auth.getSession();
-if(data.session){
-currentUser=data.session.user;
-enterApp();
+  const {data,error} = await supabaseClient.auth.getSession();
+
+  if(!error && data.session){
+    await enterApp(data.session.user);
+  }
 }
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_OUT"){
-document.getElementById("app").style.display="none";
-document.getElementById("authSection").style.display="block";
-}
-});
-}
+
 initialize();
 </script>
 </body>
