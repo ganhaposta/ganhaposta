@@ -23,8 +23,7 @@
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-font-family:Arial,sans-serif;
+margin:0;font-family:Arial,sans-serif;
 background:radial-gradient(ellipse at top right,#292113,transparent 40%),var(--bg);
 color:var(--text);
 }
@@ -70,16 +69,12 @@ padding:20px;margin-bottom:18px;
 box-shadow:0 10px 30px #0007;
 }
 .welcome{
-position:relative;
-overflow:hidden;
-padding:45px 32px;
+position:relative;overflow:hidden;padding:45px 32px;
 border-radius:20px;
 background:
 linear-gradient(90deg,rgba(0,0,0,.90),rgba(0,0,0,.40)),
 url("IMG_1172_Original.jpeg") center 55%/cover no-repeat;
-border:1px solid #80632d;
-margin-bottom:20px;
-min-height:260px;
+border:1px solid #80632d;margin-bottom:20px;min-height:260px;
 }
 .welcome h1{font-size:30px;margin:8px 0;color:#fff8e9}
 .welcome p{color:#f1e4c8}
@@ -411,27 +406,37 @@ function showAdminMessage(message){
 async function login(){
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  const button = document.querySelector('#authSection button[onclick="login()"]');
 
   if(!email || !password){
     showMessage("Informe seu e-mail e sua senha.");
     return;
   }
 
-  const {data,error} = await supabaseClient.auth.signInWithPassword({
-    email,password
-  });
+  button.disabled = true;
+  button.textContent = "ENTRANDO...";
 
-  if(error){
-    showMessage(error.message);
-    return;
+  try{
+    const {data,error} = await supabaseClient.auth.signInWithPassword({
+      email,password
+    });
+
+    if(error) throw error;
+
+    await enterApp(data.user);
+
+  }catch(error){
+    showMessage("Erro ao entrar: " + (error.message || "Verifique sua conexão."));
+  }finally{
+    button.disabled = false;
+    button.textContent = "ENTRAR";
   }
-
-  await enterApp(data.user);
 }
 
 async function register(){
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  const button = document.querySelector('#authSection button[onclick="register()"]');
 
   if(!email || !password){
     showMessage("Informe seu e-mail e sua senha.");
@@ -443,24 +448,37 @@ async function register(){
     return;
   }
 
-  const {data,error} = await supabaseClient.auth.signUp({
-    email,password
-  });
+  button.disabled = true;
+  button.textContent = "CADASTRANDO...";
 
-  if(error){
-    showMessage(error.message);
-    return;
-  }
+  try{
+    const {data,error} = await supabaseClient.auth.signUp({
+      email,password
+    });
 
-  if(data.session && data.user){
-    await enterApp(data.user);
-  }else{
-    showMessage("Cadastro realizado! Verifique seu e-mail para confirmar a conta.");
+    if(error) throw error;
+
+    if(data.session && data.user){
+      await enterApp(data.user);
+    }else{
+      showMessage("Cadastro realizado! Verifique seu e-mail para confirmar a conta.");
+    }
+
+  }catch(error){
+    showMessage("Erro no cadastro: " + (error.message || "Verifique sua conexão."));
+  }finally{
+    button.disabled = false;
+    button.textContent = "CRIAR CONTA";
   }
 }
 
 async function logout(){
-  await supabaseClient.auth.signOut();
+  try{
+    await supabaseClient.auth.signOut();
+  }catch(error){
+    console.error("Erro ao sair:",error);
+  }
+
   currentUser = null;
   currentRole = null;
 
@@ -483,7 +501,7 @@ async function enterApp(user){
   if(error || !profile){
     await supabaseClient.auth.signOut();
     currentUser = null;
-    showMessage("Não foi possível verificar seu perfil. Tente novamente.");
+    showMessage("Não foi possível verificar seu perfil. Verifique o cadastro do usuário na tabela profiles.");
     return;
   }
 
@@ -542,34 +560,8 @@ function showPage(page,button){
   if(page === "admin") loadCambistas();
 }
 
-  document.querySelectorAll(".page").forEach(p=>{
-    p.classList.remove("active");
-  });
-
-  const target = document.getElementById(page);
-  if(!target) return;
-
-  target.classList.add("active");
-
-  document.querySelectorAll(".nav-item,.mobile-nav button").forEach(b=>{
-    b.classList.remove("active");
-  });
-
-  if(button){
-    button.classList.add("active");
-  }else{
-    const matching = document.querySelectorAll(
-      '[onclick*="showPage(\\'' + page + '\\'"]'
-    );
-    matching.forEach(b=>b.classList.add("active"));
-  }
-
-  if(page === "admin"){
-    loadCambistas();
-  }
-}
-
 /* CHAMADAS SEGURAS À EDGE FUNCTION */
+
 async function adminRequest(payload){
   if(!currentUser || currentRole !== "admin"){
     throw new Error("Somente o administrador pode realizar esta operação.");
@@ -633,6 +625,7 @@ async function createCambista(){
     document.getElementById("newCambistaPassword").value = "";
 
     await loadCambistas();
+
   }catch(error){
     showAdminMessage("Erro: " + error.message);
   }finally{
@@ -811,6 +804,7 @@ function newBingo(){
   table.innerHTML = "";
 
   const headers = ["B","I","N","G","O"];
+
   headers.forEach(letter=>{
     const tr = document.createElement("tr");
     const th = document.createElement("th");
@@ -869,10 +863,17 @@ function spinSlot(){
 }
 
 async function initialize(){
-  const {data,error} = await supabaseClient.auth.getSession();
+  try{
+    const {data,error} = await supabaseClient.auth.getSession();
 
-  if(!error && data.session){
-    await enterApp(data.session.user);
+    if(error) throw error;
+
+    if(data.session){
+      await enterApp(data.session.user);
+    }
+  }catch(error){
+    console.error("Erro ao inicializar o GANHAPOSTA:",error);
+    showMessage("Não foi possível conectar ao sistema. Atualize a página e tente novamente.");
   }
 }
 
