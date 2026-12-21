@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Layout de Apostas Esportivas</title>
+  <title>Prottu Style — Cassino & Esportes</title>
   <style>
     :root {
-      --bg-app: #0d1117;
-      --bg-surface: #161b22;
-      --bg-card: #1f2630;
-      --bg-hover: #293241;
-      --border: #30363d;
-      --text-main: #f0f6fc;
-      --text-muted: #8b949e;
-      --accent: #00d084;
-      --accent-dark: #009e63;
+      --bg-app: #0c1017;
+      --bg-header: #131822;
+      --bg-card: #1a212e;
+      --bg-input: #141923;
+      --border: #263042;
+      --gold: #f2b705;
+      --gold-hover: #ffca28;
+      --gold-dark: #c99400;
+      --text-main: #ffffff;
+      --text-muted: #9aa4b5;
       --live: #ff4d4f;
-      --odd-bg: #262f3d;
-      --odd-selected: #00d084;
     }
 
     * {
@@ -30,189 +29,363 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-app);
       color: var(--text-main);
-      line-height: 1.4;
       font-variant-numeric: tabular-nums;
+      padding-bottom: 84px; /* espaço para barra inferior mobile */
     }
 
-    /* HEADER */
+    /* HEADER ESTILO REFERÊNCIA */
     .header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 60px;
-      padding: 0 16px;
-      background: var(--bg-surface);
+      height: 64px;
+      padding: 0 14px;
+      background: var(--bg-header);
       border-bottom: 1px solid var(--border);
     }
 
-    .logo {
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.5px;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 20px;
-    }
-
-    .nav-tabs a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .nav-tabs a.active {
-      color: var(--text-main);
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 4px;
-    }
-
-    .user-actions {
+    .header-left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .balance {
-      background: var(--bg-card);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-    }
-
-    .btn-deposit {
-      background: var(--accent);
-      color: #06130c;
+    .menu-btn {
+      background: none;
       border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.85rem;
+      color: var(--text-main);
+      font-size: 1.4rem;
       cursor: pointer;
+      line-height: 1;
     }
 
-    /* GRID PRINCIPAL (3 COLUNAS NO DESKTOP) */
-    .layout {
-      display: grid;
-      grid-template-columns: 230px 1fr 310px;
-      gap: 16px;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 16px;
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: -0.5px;
     }
 
-    /* COLUNA ESQUERDA - ESPORTES */
-    .sidebar {
-      background: var(--bg-surface);
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deposit-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pix-tag {
+      position: absolute;
+      top: -8px;
+      background: #232b3a;
+      color: #ffffff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      height: fit-content;
-    }
-
-    .sidebar h3 {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
       letter-spacing: 0.5px;
     }
 
-    .sport-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .sport-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 10px;
+    .btn-deposit {
+      background: linear-gradient(180deg, #f7c316 0%, #dfa300 100%);
+      color: #111318;
+      border: none;
+      padding: 8px 14px;
       border-radius: 6px;
-      font-size: 0.9rem;
+      font-weight: 800;
+      font-size: 0.85rem;
       cursor: pointer;
     }
 
-    .sport-list li:hover,
-    .sport-list li.active {
+    .user-box {
       background: var(--bg-card);
-      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      text-align: right;
+      font-size: 0.75rem;
     }
 
-    .count {
+    .user-name {
       color: var(--text-muted);
-      font-size: 0.8rem;
+      max-width: 95px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* COLUNA CENTRAL - EVENTOS */
-    .main-feed {
+    .user-balance {
+      font-weight: 800;
+      color: var(--text-main);
+      font-size: 0.82rem;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
     }
 
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .chip {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .chip.active {
-      background: var(--accent);
-      color: #06130c;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    .league-block {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .league-header {
+    /* BANNER HERO */
+    .hero-banner {
+      background: radial-gradient(circle at 75% 40%, #ff4f9a 0%, #6b1d85 45%, #1d1538 100%);
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      background: var(--bg-card);
-      font-size: 0.85rem;
-      font-weight: 700;
-      border-bottom: 1px solid var(--border);
+      min-height: 155px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .market-labels {
-      display: grid;
-      grid-template-columns: repeat(3, 68px);
+    .hero-text h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.15;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-pill {
+      display: inline-block;
+      margin-top: 4px;
+      background: #ffffff;
+      color: #111;
+      font-weight: 900;
+      font-style: italic;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
+      margin-top: 12px;
+      background: linear-gradient(180deg, #2780ff 0%, #0d52bd 100%);
+      color: #fff;
+      border: 2px solid #72b0ff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .hero-badge {
+      text-align: right;
+    }
+
+    .hero-badge span {
+      display: inline-block;
+      background: var(--gold);
+      color: #111;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #ffdf5d;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ATALHOS CIRCULARES */
+    .quick-circles {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .quick-circles::-webkit-scrollbar {
+      display: none;
+    }
+
+    .circle-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 72px;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .circle-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #2c374b, #141a24);
+      border: 2px solid #354156;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .circle-item:hover .circle-icon {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .circle-item span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    /* BUSCA + PROVEDOR */
+    .search-bar-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 12px;
+      height: 42px;
+    }
+
+    .search-input-wrap input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      width: 100%;
+      margin-left: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .btn-provider {
+      background: var(--gold);
+      color: #111318;
+      border: none;
+      border-radius: 8px;
+      padding: 0 16px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* SEÇÃO TOP JOGOS */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-title span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .game-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #273248, #121722);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: 10px;
+      left: -26px;
+      background: #e53935;
+      color: #fff;
+      font-size: 0.55rem;
+      font-weight: 800;
+      padding: 2px 26px;
+      transform: rotate(-40deg);
+      text-transform: uppercase;
+    }
+
+    .game-emoji {
+      font-size: 2.3rem;
+      margin: auto;
+    }
+
+    .game-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    /* SEÇÃO ESPORTES INTEGRADA NO MESMO TEMA */
+    .sports-card {
+      background: var(--bg-header);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .sports-header {
+      background: var(--bg-card);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
     }
 
     .match-row {
@@ -228,253 +401,64 @@
       border-bottom: none;
     }
 
-    .match-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .match-time {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .badge-live {
-      background: rgba(255, 77, 79, 0.15);
+    .live-pill {
       color: var(--live);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 800;
     }
 
     .teams {
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .team-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .score {
-      color: var(--accent);
+      font-size: 0.88rem;
       font-weight: 700;
+      margin-top: 2px;
     }
 
-    .odds-group {
+    .odds-row {
       display: grid;
-      grid-template-columns: repeat(3, 68px);
+      grid-template-columns: repeat(3, 66px);
       gap: 6px;
-      flex-shrink: 0;
     }
 
     .odd-btn {
-      background: var(--odd-bg);
-      border: 1px solid transparent;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 8px 4px;
+      padding: 7px 4px;
       border-radius: 6px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: background 0.15s;
-    }
-
-    .odd-btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--border);
     }
 
     .odd-btn.selected {
-      background: var(--odd-selected);
-      color: #06130c;
-      font-weight: 700;
+      background: var(--gold);
+      color: #111318;
+      border-color: var(--gold);
+      font-weight: 800;
     }
 
-    .odd-label {
+    .odd-btn small {
       font-size: 0.65rem;
       opacity: 0.75;
     }
 
-    .odd-value {
+    .odd-btn strong {
       font-size: 0.85rem;
-      font-weight: 700;
     }
 
-    /* COLUNA DIREITA - BOLETIM DE APOSTAS */
-    .betslip {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      height: fit-content;
-      position: sticky;
-      top: 76px;
-    }
-
-    .betslip-header {
+    /* BOTÃO FLUTUANTE DE SUPORTE */
+    .support-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 78px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #4e1c24;
+      border: 2px solid #8c3442;
+      color: #fff;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .badge-count {
-      background: var(--accent);
-      color: #06130c;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-    }
-
-    .slip-item {
-      background: var(--bg-card);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-    }
-
-    .slip-top {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .slip-match {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-    }
-
-    .stake-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .stake-input {
-      width: 100%;
-      background: var(--bg-app);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 10px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .return-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .return-row strong {
-      color: var(--accent);
-    }
-
-    .btn-place {
-      width: 100%;
-      background: var(--accent);
-      color: #06130c;
-      border: none;
-      padding: 12px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    .btn-place:hover {
-      background: var(--accent-dark);
-    }
-
-    .footer-note {
-      margin-top: 12px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    /* RESPONSIVO (TABLET E MOBILE) */
-    @media (max-width: 1024px) {
-      .layout {
-        grid-template-columns: 1fr 290px;
-      }
-      .sidebar {
-        display: none;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav-tabs {
-        display: none;
-      }
-      .layout {
-        grid-template-columns: 1fr;
-        padding-bottom: 180px;
-      }
-      .match-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .odds-group {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .market-labels {
-        display: none;
-      }
-      .betslip {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        top: auto;
-        border-radius: 14px 14px 0 0;
-        border-bottom: none;
-        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
-        z-index: 30;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="header">
-    <div class="logo">ARENA<span>BET</span></div>
-    <nav class="nav-tabs">
-      <a href="#" class="active">Esportes</a>
-      <a href="#">Ao Vivo</a>
-      <a href="#">Super Odds</a>
-      <a href="#">Minhas Apostas</a>
-    </nav>
-    <div class="user-actions">
-      <div class="balance">R$ 250,00</div>
-      <button class="btn-deposit">Depositar</button>
-    </div>
-  </header>
-
-  <div class="layout">
-    <!-- Coluna 1: Modalidades -->
-    <aside class="sidebar">
-      <h3>Modalidades</h3>
-      <ul class="sport-list">
-        <li class="active"><span>⚽ Futebol</span><span class="count">142</span></li>
+      justify-content: center;
+      font-size: 1.25rem;
