@@ -432,16 +432,104 @@ function calc(){
   document.getElementById("eRet").textContent="R$ "+(sel.length?v*od:0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 function loadPre(){if(!document.getElementById("preC").value.trim())return;if(games.length>=2){sel=[{id:games[0].id,h:games[0].h,a:games[0].a,c:"1",lb:games[0].h,o:games[0].o["1"]},{id:games[1].id,h:games[1].h,a:games[1].a,c:"1",lb:games[1].h,o:games[1].o["1"]}];render();slip()}}
-function saveT(){
-  if(!sel.length)return alert("Selecione uma odd.");
-  const k="gp_t_"+(usr?.id||"g"),arr=JSON.parse(localStorage.getItem(k)||"[]"),v=parseFloat(document.getElementById("stk").value)||0,od=sel.reduce((a,b)=>a*b.o,1);
-  arr.unshift({id:"GP-"+Date.now().toString().slice(-6),dt:new Date().toLocaleString("pt-BR"),v,od:od.toFixed(2),ret:(v*od).toFixed(2),s:[...sel]});
-  localStorage.setItem(k,JSON.stringify(arr));sel=[];render();slip();go("history");
+async function saveT(){
+  if(!sel.length) return alert("Selecione pelo menos uma odd para apostar.");
+  if(!usr){
+    document.getElementById("aMsg").textContent = "Faça login ou cadastre-se para confirmar sua aposta.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
+  }
+
+  const v = parseFloat(document.getElementById("stk").value) || 0;
+  if(v < 1) return alert("O valor mínimo da aposta é R$ 1,00.");
+
+  const atual = parseFloat(document.getElementById("hBal").textContent.replace(/\./g, "").replace(",", ".")) || 0;
+  if(v > atual) return alert("Saldo insuficiente! Faça um depósito via PIX para continuar.");
+
+  const od = sel.reduce((a, b) => a * b.o, 1);
+  const ret = v * od;
+  const code = "GP-" + Date.now().toString().slice(-6);
+  const selecoes = [...sel];
+
+  // 1. Desconta o valor da aposta na tela
+  const novoSaldo = atual - v;
+  const saldoFmt = novoSaldo.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  document.getElementById("hBal").textContent = saldoFmt;
+  const n = usr.user_metadata?.full_name || usr.email;
+  document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${saldoFmt}`;
+
+  // 2. Atualiza a carteira e salva o bilhete no Supabase
+  if(db){
+    await db.from("gp_wallets").update({ balance: novoSaldo }).eq("user_id", usr.id).catch(()=>{});
+    await db.from("gp_tickets").insert({
+      ticket_code: code,
+      user_id: usr.id,
+      stake: v,
+      total_odd: Number(od.toFixed(2)),
+      potential_return: Number(ret.toFixed(2)),
+      selections: selecoes,
+      status: "open"
+    }).catch(()=>{});
+  }
+
+  // Mantém cópia local de segurança
+  const k = "gp_t_" + usr.id;
+  const arr = JSON.parse(localStorage.getItem(k) || "[]");
+  arr.unshift({ id: code, dt: new Date().toLocaleString("pt-BR"), v, od: od.toFixed(2), ret: ret.toFixed(2), s: selecoes, st: "open" });
+  localStorage.setItem(k, JSON.stringify(arr));
+
+  sel = [];
+  render();
+  slip();
+  alert(`✅ Bilhete ${code} confirmado! Novo saldo: R$ ${saldoFmt}`);
+  go("history");
 }
-function showH(){
-  const arr=JSON.parse(localStorage.getItem("gp_t_"+(usr?.id||"g"))||"[]");
-  document.getElementById("hist").innerHTML=arr.length?arr.map(t=>`<div class="slip-it"><div class="slip-top"><span>${t.id}</span><span style="color:var(--gd)">CONFIRMADO</span></div><small style="color:var(--mt)">${t.dt}</small><div style="margin:6px 0">${t.s.map(x=>`${x.h} x ${x.a} · <b>${x.lb} (${x.o})</b>`).join("<br>")}</div><small style="color:var(--gd)">Aposta: R$ ${t.v} · Retorno: R$ ${t.ret}</small></div>`).join(""):"Nenhum bilhete.";
+
+async function showH(){
+  const box = document.getElementById("hist");
+  if(!usr){
+    box.innerHTML = "Faça login para visualizar seus bilhetes.";
+    return;
+  }
+  box.innerHTML = "Carregando bilhetes...";
+
+  let lista = [];
+  if(db){
+    const { data } = await db.from("gp_tickets")
+      .select("*")
+      .eq("user_id", usr.id)
+      .order("created_at", { ascending: false })
+      .limit(30);
+
+    if(data && data.length){
+      lista = data.map(t => ({
+        id: t.ticket_code,
+        dt: new Date(t.created_at).toLocaleString("pt-BR"),
+        v: Number(t.stake).toFixed(2),
+        od: Number(t.total_odd).toFixed(2),
+        ret: Number(t.potential_return).toFixed(2),
+        s: t.selections || [],
+        st: t.status || "open"
+      }));
+    }
+  }
+
+  if(!lista.length){
+    lista = JSON.parse(localStorage.getItem("gp_t_" + usr.id) || "[]");
+  }
+
+  box.innerHTML = lista.length ? lista.map(t => {
+    const corSt = t.st === "won" ? "#52c41a" : (t.st === "lost" ? "var(--rd)" : "var(--gd)");
+    const txtSt = t.st === "won" ? "GANHOU" : (t.st === "lost" ? "PERDIDO" : "EM ABERTO");
+    return `<div class="slip-it">
+      <div class="slip-top"><span>${t.id}</span><span style="color:${corSt}">${txtSt}</span></div>
+      <small style="color:var(--mt)">${t.dt}</small>
+      <div style="margin:6px 0">${t.s.map(x => `${x.h} x ${x.a} · <b>${x.lb} (${Number(x.o).toFixed(2)})</b>`).join("<br>")}</div>
+      <small style="color:var(--gd)">Aposta: R$ ${t.v} · Cotação: ${t.od} · Retorno: R$ ${t.ret}</small>
+    </div>`;
+  }).join("") : "Nenhum bilhete registrado.";
 }
+
 function setCh(c,el){ct=c;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
 function setLg(c,el){ct=c;document.querySelectorAll(".side-btn").forEach(x=>x.classList.remove("active"));el.classList.add("active");go("sports");render()}
 function setSch(s,el){sc=s;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");render()}
