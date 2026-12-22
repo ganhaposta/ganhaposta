@@ -143,7 +143,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
     <p style="font-size:11px;color:var(--mt);text-align:center;margin-top:8px;cursor:pointer" onclick="document.getElementById('authM').classList.add('hidden')">Fechar</p>
   </div>
 </div>
-<script><div class="modal hidden" id="pixM">
+<div class="modal hidden" id="pixM">
   <div class="mcard">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
       <strong style="color:var(--gd)">Depósito via PIX</strong>
@@ -167,8 +167,91 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
     <p id="pMsg" style="font-size:12px;color:var(--gd);text-align:center;margin-top:8px"></p>
   </div>
 </div>
+<script>
 const db=window.supabase?window.supabase.createClient("https://dollhcannmgyjvidkjen.supabase.co","sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK"):null;
 let usr=null,sg=false,sel=[],games=[],ct="Todas",sc="all";
+const PIX_CHAVE_CPF = "71515972402";
+const PIX_NOME = "GANZALENGOBET";
+const PIX_CIDADE = "RECIFE";
+
+function openPix(){
+  if(!usr){
+    document.getElementById("aMsg").textContent="Faça login ou cadastre-se para depositar.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
+  }
+  document.getElementById("pArea").classList.add("hidden");
+  document.getElementById("pMsg").textContent="";
+  document.getElementById("pixM").classList.remove("hidden");
+}
+
+function crc16(str){
+  let crc=0xFFFF;
+  for(let i=0;i<str.length;i++){
+    crc^=str.charCodeAt(i)<<8;
+    for(let j=0;j<8;j++){
+      crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);
+    }
+  }
+  return (crc&0xFFFF).toString(16).toUpperCase().padStart(4,"0");
+}
+
+function montarPayloadPix(chave,nome,cidade,valor,txid){
+  const f=(id,val)=>id+String(val.length).padStart(2,"0")+val;
+  const gui=f("00","br.gov.bcb.pix")+f("01",chave);
+  const valStr=Number(valor).toFixed(2);
+  const info=f("00","01")+f("26",gui)+f("52","0000")+f("53","986")+f("54",valStr)+f("58","BR")+f("59",nome.slice(0,25))+f("60",cidade.slice(0,15))+f("62",f("05",txid.slice(0,25)))+"6304";
+  return info+crc16(info);
+}
+
+async function gerarPixCpf(){
+  const val=parseFloat(document.getElementById("pVal").value);
+  const msg=document.getElementById("pMsg");
+  if(!val||val<10){
+    msg.textContent="O valor mínimo para depósito é R$ 10,00.";
+    return;
+  }
+
+  msg.textContent="Gerando PIX...";
+
+  try{
+    const txid="GZ"+Date.now().toString().slice(-10);
+    let payload="";
+
+    if(db&&usr){
+      const{data,error}=await db.functions.invoke("criar-pix",{
+        body:{amount:val,user_id:usr.id,email:usr.email,txid}
+      }).catch(()=>({data:null,error:true}));
+
+      if(!error&&data?.qr_code){
+        payload=data.qr_code;
+      }else{
+        await db.from("gp_deposits").insert({
+          user_id:usr.id,amount:val,txid,status:"pending"
+        }).catch(()=>{});
+      }
+    }
+
+    if(!payload){
+      payload=montarPayloadPix(PIX_CHAVE_CPF,PIX_NOME,PIX_CIDADE,val,txid);
+    }
+
+    document.getElementById("pCode").value=payload;
+    document.getElementById("pQr").src=`https://qrserver.com{encodeURIComponent(payload)}`;
+    document.getElementById("pArea").classList.remove("hidden");
+    msg.textContent=`PIX de R$ ${val.toLocaleString("pt-BR",{minimumFractionDigits:2})} gerado! Aguardando pagamento.`;
+  }catch(e){
+    msg.textContent="Erro ao gerar PIX: "+e.message;
+  }
+}
+
+function copiarPix(){
+  const inp=document.getElementById("pCode");
+  inp.select();
+  inp.setSelectionRange(0,99999);
+  navigator.clipboard.writeText(inp.value);
+  document.getElementById("pMsg").textContent="✅ Código PIX copiado! Cole no app do seu banco.";
+}
 
 function swAuth(){sg=!sg;document.getElementById("sgBox").classList.toggle("hidden",!sg);document.getElementById("aBtn").textContent=sg?"Cadastrar":"Entrar";document.getElementById("aSw").textContent=sg?"Já tenho conta":"Criar conta"}
 async function doAuth(){
