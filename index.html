@@ -300,74 +300,65 @@ async function onLogin(){
   document.getElementById("hBal").textContent=b;
   document.getElementById("accInfo").textContent=`${n} (${usr.email}) · R$ ${b}`;
 }
+/* CARREGAMENTO DE JOGOS REAIS (THE ODDS API) */
+const ODDS_API_KEY = "c58acbba7f9b7f99ce877527874627e7";
 
-/* CARREGAMENTO CORRIGIDO DAS PARTIDAS */
-async function loadMatches(){
-  const list=document.getElementById("list");
+async function loadMatches() {
+  const list = document.getElementById("list");
+  list.innerHTML = '<div class="box" style="text-align:center">Carregando jogos reais...</div>';
 
-  list.innerHTML='<div class="box">Carregando partidas reais da API...</div>';
+  const ligas = [
+    { key: "soccer_brazil_campeonato", lg: "Brasileirão", ct: "Brasil" },
+    { key: "soccer_epl", lg: "Premier League", ct: "Inglaterra" },
+    { key: "soccer_spain_la_liga", lg: "La Liga", ct: "Espanha" },
+    { key: "soccer_uefa_champs_league", lg: "Champions", ct: "Europa" }
+  ];
 
-  if(!db){
-    games=[];
-    document.getElementById("cntAll").textContent="0";
-    list.innerHTML='<div class="box">Erro: conexão com o Supabase não foi inicializada.</div>';
+  let carregados = [];
+
+  for (const liga of ligas) {
+    try {
+      const url = `https://the-odds-api.com{liga.key}/odds/?apiKey=${ODDS_API_KEY}&regions=eu&markets=h2h&oddsFormat=decimal`;
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const data = await res.json();
+
+      data.forEach((m, i) => {
+        const outcomes = m.bookmakers?.[0]?.markets?.[0]?.outcomes || [];
+        const odd1 = outcomes.find(o => o.name === m.home_team)?.price || 2.10;
+        const oddX = outcomes.find(o => o.name === "Draw")?.price || 3.20;
+        const odd2 = outcomes.find(o => o.name === m.away_team)?.price || 3.40;
+
+        const dtObj = new Date(m.commence_time);
+        const aoVivo = dtObj <= new Date();
+        const dtStr = aoVivo
+          ? "AO VIVO"
+          : dtObj.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+        carregados.push({
+          id: String(m.id || `${liga.key}_${i}`),
+          lg: liga.lg,
+          ct: liga.ct,
+          h: m.home_team,
+          a: m.away_team,
+          dt: dtStr,
+          lv: aoVivo,
+          o: { "1": odd1, "X": oddX, "2": odd2 }
+        });
+      });
+    } catch (e) {}
+  }
+
+  games = carregados;
+  const cnt = document.getElementById("cntAll");
+  if (cnt) cnt.textContent = games.length;
+
+  if (games.length === 0) {
+    list.innerHTML = '<div class="box">Nenhum jogo encontrado no momento.</div>';
     return;
   }
 
-  try{
-    const{data,error}=await db.functions.invoke(
-      "football-data",
-      {body:{action:"today"}}
-    );
-
-    if(error)throw error;
-
-    const arr=Array.isArray(data)
-      ?data
-      :(data?.matches||data?.events||[]);
-
-    games=arr.map((m,i)=>({
-      id:String(m.id||i),
-      lg:m.league?.name||m.league||"Futebol",
-      ct:m.country||"Outros",
-      h:m.home||m.homeTeam?.name||"",
-      a:m.away||m.awayTeam?.name||"",
-      dt:m.date||"Hoje",
-      lv:m.lv===true,
-      o:m.odds||{"1":2.1,"X":3.2,"2":3.4}
-    })).filter(m=>m.h&&m.a);
-
-    document.getElementById("cntAll").textContent=games.length;
-
-    if(games.length===0){
-      list.innerHTML='<div class="box">A API respondeu, mas não encontrou partidas para exibir.</div>';
-      return;
-    }
-
-    render();
-
-  }catch(e){
-    console.error("Erro ao carregar partidas:",e);
-    games=[];
-    document.getElementById("cntAll").textContent="0";
-
-    const mensagem=String(e.message||e)
-      .replace(/</g,"&lt;")
-      .replace(/>/g,"&gt;");
-
-    list.innerHTML=`
-      <div class="box">
-        <strong style="color:var(--rd)">Não foi possível carregar os jogos reais.</strong>
-        <p style="font-size:12px;color:var(--mt);margin-top:8px">
-          Erro retornado pelo Supabase:
-        </p>
-        <p style="font-size:12px;margin-top:6px;overflow-wrap:anywhere">
-          ${mensagem}
-        </p>
-        <button class="btn-gd" style="margin-top:12px" onclick="loadMatches()">Tentar novamente</button>
-      </div>
-    `;
-  }
+  render();
 }
 
 function render(){
