@@ -275,21 +275,48 @@ function copiarPix(){
 
 function swAuth(){sg=!sg;document.getElementById("sgBox").classList.toggle("hidden",!sg);document.getElementById("aBtn").textContent=sg?"Cadastrar":"Entrar";document.getElementById("aSw").textContent=sg?"Já tenho conta":"Criar conta"}
 async function doAuth(){
-  if(!db)return;
-  const email=document.getElementById("fMail").value.trim(),password=document.getElementById("fPass").value,msg=document.getElementById("aMsg");
+  if(!db){alert("Erro de conexão com o banco.");return;}
+  const email=document.getElementById("fMail").value.trim();
+  const password=document.getElementById("fPass").value;
+  const msg=document.getElementById("aMsg");
+  msg.textContent="Aguarde...";
+
   try{
+    if(!email||password.length<6)throw new Error("Informe um e-mail válido e senha com no mínimo 6 caracteres.");
+
     if(sg){
-      const name=document.getElementById("fName").value.trim(),cpf=document.getElementById("fCpf").value.replace(/\D/g,"");
-      if(!name||cpf.length!==11)throw new Error("Informe nome e CPF válido.");
-      const{data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,cpf}}});
+      const name=document.getElementById("fName").value.trim();
+      const cpf=document.getElementById("fCpf").value.replace(/\D/g,"");
+      if(!name||cpf.length!==11)throw new Error("Informe nome completo e CPF com 11 números.");
+
+      const{data,error}=await db.auth.signUp({
+        email,
+        password,
+        options:{data:{full_name:name,cpf}}
+      });
       if(error)throw error;
-      if(data.user)await db.functions.invoke("cadastrar-cpf",{body:{cpf,user_id:data.user.id}}).catch(()=>{});
-      msg.textContent="Cadastro enviado!";if(data.session){usr=data.user;onLogin()}
+
+      if(data.user){
+        await db.from("gp_wallets").upsert({user_id:data.user.id,balance:0}).catch(()=>{});
+        await db.functions.invoke("cadastrar-cpf",{body:{cpf,user_id:data.user.id}}).catch(()=>{});
+      }
+
+      if(data.session){
+        usr=data.user;
+        msg.textContent="✅ Conta criada com sucesso!";
+        await onLogin();
+      }else{
+        msg.textContent="Conta criada! Confirme seu e-mail ou desative 'Confirm email' no Supabase.";
+      }
     }else{
       const{data,error}=await db.auth.signInWithPassword({email,password});
-      if(error)throw error;usr=data.user;onLogin();
+      if(error)throw error;
+      usr=data.user;
+      await onLogin();
     }
-  }catch(e){msg.textContent=e.message}
+  }catch(e){
+    msg.textContent=e.message==="Invalid login credentials"?"E-mail ou senha incorretos.":e.message;
+  }
 }
 async function onLogin(){
   document.getElementById("authM").classList.add("hidden");
