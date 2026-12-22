@@ -123,6 +123,35 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
       <button class="btn-dk" style="width:100%" onclick="logout()">Sair</button>
     </section>
   </main>
+      <section id="v-slots" class="view box" style="text-align:center">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="color:var(--gd)">🎰 GANZA FORTUNE SLOTS</h3>
+        <span style="font-size:11px;color:var(--mt)">3 iguais na linha = Prêmio</span>
+      </div>
+
+      <div style="background:linear-gradient(180deg,#1b263b,#0e1420);border:2px solid var(--gd);border-radius:14px;padding:18px;max-width:340px;margin:0 auto 14px">
+        <div id="slotGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:34px;background:var(--bg);padding:12px;border-radius:10px;border:1px solid var(--bd)">
+          <div>🐯</div><div>💰</div><div>🍒</div>
+          <div>💎</div><div>🐯</div><div>🔔</div>
+          <div>🍒</div><div>💎</div><div>🐯</div>
+        </div>
+        <p id="slotMsg" style="font-size:13px;font-weight:800;color:var(--gd);margin-top:12px;min-height:20px">Escolha o valor e gire!</p>
+      </div>
+
+      <div style="max-width:340px;margin:0 auto">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+          <button class="btn-dk" onclick="document.getElementById('slotBet').value=2">R$ 2</button>
+          <button class="btn-dk" onclick="document.getElementById('slotBet').value=5">R$ 5</button>
+          <button class="btn-dk" onclick="document.getElementById('slotBet').value=10">R$ 10</button>
+          <button class="btn-dk" onclick="document.getElementById('slotBet').value=20">R$ 20</button>
+        </div>
+        <input type="number" class="stk" id="slotBet" value="5" min="1" style="text-align:center">
+        <button id="btnSpin" class="btn-gd" style="width:100%;padding:12px;font-size:15px" onclick="girarSlot()">GIRAR AGORA</button>
+        <p style="font-size:11px;color:var(--mt);margin-top:10px">
+          Tabela: 🍒 2x · 🔔 3x · 💰 5x · 💎 10x · 🐯 20x
+        </p>
+      </div>
+    </section>
   <aside class="box">
     <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>Boletim</strong><span id="sCnt" style="color:var(--gd);font-weight:800">0</span></div>
     <div class="srow"><input id="preC" placeholder="Pré-bilhete (ex: GP10)"><button class="btn-gd" onclick="loadPre()">Carregar</button></div>
