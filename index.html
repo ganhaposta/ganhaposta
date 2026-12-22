@@ -450,6 +450,20 @@ async function logout(){
   const bAuth = document.getElementById("btnAuth");
   if (bAuth) bAuth.classList.remove("hidden");
 }
+function openSaque(){
+  if(!usr){
+    document.getElementById("aMsg").textContent="Faça login para solicitar saque.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
+  }
+  document.getElementById("saqueDisp").textContent="R$ "+document.getElementById("hBal").textContent;
+  document.getElementById("saqueMsg").textContent="";
+  document.getElementById("saqueM").classList.remove("hidden");
+}
+
+function closeSaque(){
+  document.getElementById("saqueM").classList.add("hidden");
+}
 
 
 async function solicitarSaque(){
