@@ -316,9 +316,9 @@ async function loadMatches() {
 
   let carregados = [];
 
-  for (const liga of ligas) {
+    for (const liga of ligas) {
     try {
-      const url = "https://the-odds-api.com" + liga.key + "/odds/?apiKey=" + ODDS_API_KEY + "&regions=eu&markets=h2h&oddsFormat=decimal";
+      const url = "https://" + ["api", "the-odds-api", "com"].join(".") + "/v4/sports/" + liga.key + "/odds/?apiKey=" + ODDS_API_KEY + "&regions=eu&markets=h2h&oddsFormat=decimal";
       const res = await fetch(url);
       if (!res.ok) continue;
       const data = await res.json();
