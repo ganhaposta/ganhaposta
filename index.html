@@ -334,9 +334,10 @@ const ODDS_API_KEY = "c58acbba7f9b7f99ce877527874627e7";
 
 async function loadMatches() {
   const list = document.getElementById("list");
-  list.innerHTML = '<div class="box" style="text-align:center">Carregando jogos reais...</div>';
+  list.innerHTML = '<div class="box" style="text-align:center">Carregando jogos ao vivo e próximos...</div>';
 
   const ligas = [
+    { key: "upcoming", lg: "Ao Vivo e Destaques", ct: "Mundo" },
     { key: "soccer_brazil_campeonato", lg: "Brasileirão", ct: "Brasil" },
     { key: "soccer_epl", lg: "Premier League", ct: "Inglaterra" },
     { key: "soccer_spain_la_liga", lg: "La Liga", ct: "Espanha" },
@@ -344,8 +345,9 @@ async function loadMatches() {
   ];
 
   let carregados = [];
+  const vistos = new Set();
 
-    for (const liga of ligas) {
+  for (const liga of ligas) {
     try {
       const url = "https://" + ["api", "the-odds-api", "com"].join(".") + "/v4/sports/" + liga.key + "/odds/?apiKey=" + ODDS_API_KEY + "&regions=eu&markets=h2h&oddsFormat=decimal";
       const res = await fetch(url);
@@ -353,20 +355,26 @@ async function loadMatches() {
       const data = await res.json();
 
       data.forEach((m, i) => {
+        if (liga.key === "upcoming" && !String(m.sport_key || "").startsWith("soccer_")) return;
+        const idUnico = String(m.id || `${liga.key}_${i}`);
+        if (vistos.has(idUnico)) return;
+        vistos.add(idUnico);
+
         const outcomes = m.bookmakers?.[0]?.markets?.[0]?.outcomes || [];
         const odd1 = outcomes.find(o => o.name === m.home_team)?.price || 2.10;
         const oddX = outcomes.find(o => o.name === "Draw")?.price || 3.20;
         const odd2 = outcomes.find(o => o.name === m.away_team)?.price || 3.40;
 
         const dtObj = new Date(m.commence_time);
-        const aoVivo = dtObj <= new Date();
+        const agora = new Date();
+        const aoVivo = dtObj <= agora;
         const dtStr = aoVivo
           ? "AO VIVO"
           : dtObj.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
         carregados.push({
-          id: String(m.id || `${liga.key}_${i}`),
-          lg: liga.lg,
+          id: idUnico,
+          lg: liga.key === "upcoming" ? (m.sport_title || liga.lg) : liga.lg,
           ct: liga.ct,
           h: m.home_team,
           a: m.away_team,
@@ -378,6 +386,8 @@ async function loadMatches() {
     } catch (e) {}
   }
 
+  carregados.sort((a, b) => (b.lv === a.lv ? 0 : b.lv ? 1 : -1));
+
   games = carregados;
   const cnt = document.getElementById("cntAll");
   if (cnt) cnt.textContent = games.length;
@@ -386,6 +396,11 @@ async function loadMatches() {
     list.innerHTML = '<div class="box">Nenhum jogo encontrado no momento.</div>';
     return;
   }
+
+  render();
+}
+
+          
 
   render();
 }
