@@ -502,14 +502,11 @@ async function solicitarSaque(){
   msg.textContent=`✅ Saque de R$ ${val.toFixed(2)} solicitado para ${chave}!`;
   document.getElementById("saqueValor").value="";
 }
-
-
   if(db&&usr){
     await db.from("gp_wallets").update({balance:novo}).eq("user_id",usr.id).catch(()=>{});
   }
   msg.textContent=`✅ Saque de R$ ${val.toFixed(2)} solicitado para ${chave}!`;
-  document.getElementById("saqueValor").value="";
-}
+  document.getElementById("saqueValor").
 
 
 loadMatches();
