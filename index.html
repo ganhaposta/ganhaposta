@@ -80,7 +80,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 <div class="wrap">
   <aside class="box side">
     <div class="side-lbl">Competições</div>
-    <button class="side-btn active" onclick="setLg('Todas',this)"><span>🏆 Todas</span><span id="cntAll">5</span></button>
+    <button class="side-btn active" onclick="setLg('Todas',this)"><span>🏆 Todas</span><span id="cntAll">0</span></button>
     <button class="side-btn" onclick="setLg('Brasil',this)"><span>🇧🇷 Brasileirão</span></button>
     <button class="side-btn" onclick="setLg('Inglaterra',this)"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</span></button>
     <button class="side-btn" onclick="setLg('Espanha',this)"><span>🇪🇸 La Liga</span></button>
@@ -146,13 +146,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 <script>
 const db=window.supabase?window.supabase.createClient("https://dollhcannmgyjvidkjen.supabase.co","sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK"):null;
 let usr=null,sg=false,sel=[],games=[],ct="Todas",sc="all";
-const base=[
-  {id:"1",lg:"Brasileirão · Brasil",ct:"Brasil",h:"Flamengo",a:"Palmeiras",dt:"AO VIVO 64'",lv:true,o:{"1":1.85,"X":3.4,"2":4.2}},
-  {id:"2",lg:"Brasileirão · Brasil",ct:"Brasil",h:"Atlético-MG",a:"São Paulo",dt:"Hoje, 21:30",lv:false,o:{"1":2.15,"X":3.2,"2":3.45}},
-  {id:"3",lg:"Premier League · Inglaterra",ct:"Inglaterra",h:"Arsenal",a:"Liverpool",dt:"Hoje, 17:00",lv:false,o:{"1":2.3,"X":3.5,"2":2.95}},
-  {id:"4",lg:"La Liga · Espanha",ct:"Espanha",h:"Real Madrid",a:"Barcelona",dt:"Amanhã, 16:00",lv:false,o:{"1":2.05,"X":3.6,"2":3.35}},
-  {id:"5",lg:"Champions League · Europa",ct:"Europa",h:"Bayern",a:"PSG",dt:"Quarta, 17:00",lv:false,o:{"1":1.95,"X":3.75,"2":3.6}}
-];
+
 function swAuth(){sg=!sg;document.getElementById("sgBox").classList.toggle("hidden",!sg);document.getElementById("aBtn").textContent=sg?"Cadastrar":"Entrar";document.getElementById("aSw").textContent=sg?"Já tenho conta":"Criar conta"}
 async function doAuth(){
   if(!db)return;
@@ -180,11 +174,76 @@ async function onLogin(){
   document.getElementById("hBal").textContent=b;
   document.getElementById("accInfo").textContent=`${n} (${usr.email}) · R$ ${b}`;
 }
+
+/* CARREGAMENTO CORRIGIDO DAS PARTIDAS */
 async function loadMatches(){
-  let arr=[];
-  if(db){try{const{data}=await db.functions.invoke("football-data",{body:{action:"today"}});const r=Array.isArray(data)?data:(data?.matches||data?.events||[]);arr=r.map((m,i)=>({id:String(m.id||i),lg:m.league?.name||m.league||"Futebol",ct:m.country||"Outros",h:m.home||m.homeTeam?.name,a:m.away||m.awayTeam?.name,dt:m.date||"Hoje",lv:false,o:m.odds||{"1":2.1,"X":3.2,"2":3.4}})).filter(x=>x.h&&x.a)}catch{}}
-  games=arr.length?arr:base;document.getElementById("cntAll").textContent=games.length;render();
+  const list=document.getElementById("list");
+
+  list.innerHTML='<div class="box">Carregando partidas reais da API...</div>';
+
+  if(!db){
+    games=[];
+    document.getElementById("cntAll").textContent="0";
+    list.innerHTML='<div class="box">Erro: conexão com o Supabase não foi inicializada.</div>';
+    return;
+  }
+
+  try{
+    const{data,error}=await db.functions.invoke(
+      "football-data",
+      {body:{action:"today"}}
+    );
+
+    if(error)throw error;
+
+    const arr=Array.isArray(data)
+      ?data
+      :(data?.matches||data?.events||[]);
+
+    games=arr.map((m,i)=>({
+      id:String(m.id||i),
+      lg:m.league?.name||m.league||"Futebol",
+      ct:m.country||"Outros",
+      h:m.home||m.homeTeam?.name||"",
+      a:m.away||m.awayTeam?.name||"",
+      dt:m.date||"Hoje",
+      lv:m.lv===true,
+      o:m.odds||{"1":2.1,"X":3.2,"2":3.4}
+    })).filter(m=>m.h&&m.a);
+
+    document.getElementById("cntAll").textContent=games.length;
+
+    if(games.length===0){
+      list.innerHTML='<div class="box">A API respondeu, mas não encontrou partidas para exibir.</div>';
+      return;
+    }
+
+    render();
+
+  }catch(e){
+    console.error("Erro ao carregar partidas:",e);
+    games=[];
+    document.getElementById("cntAll").textContent="0";
+
+    const mensagem=String(e.message||e)
+      .replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;");
+
+    list.innerHTML=`
+      <div class="box">
+        <strong style="color:var(--rd)">Não foi possível carregar os jogos reais.</strong>
+        <p style="font-size:12px;color:var(--mt);margin-top:8px">
+          Erro retornado pelo Supabase:
+        </p>
+        <p style="font-size:12px;margin-top:6px;overflow-wrap:anywhere">
+          ${mensagem}
+        </p>
+        <button class="btn-gd" style="margin-top:12px" onclick="loadMatches()">Tentar novamente</button>
+      </div>
+    `;
+  }
 }
+
 function render(){
   const q=(document.getElementById("q").value||"").toLowerCase();
   const f=games.filter(m=>(ct==="Todas"||m.ct.includes(ct))&&(!q||m.h.toLowerCase().includes(q)||m.a.toLowerCase().includes(q))&&(sc!=="live"||m.lv));
@@ -223,7 +282,9 @@ function setLg(c,el){ct=c;document.querySelectorAll(".side-btn").forEach(x=>x.cl
 function setSch(s,el){sc=s;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");render()}
 function go(v,el){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById("v-"+v).classList.add("active");if(el){document.querySelectorAll(".bnav button").forEach(x=>x.classList.remove("active"));el.classList.add("active")}if(v==="history")showH()}
 async function logout(){if(db)await db.auth.signOut().catch(()=>{});usr=null;document.getElementById("hUsr").textContent="Entrar";document.getElementById("hBal").textContent="0,00"}
-loadMatches();if(db)db.auth.getSession().then(({data})=>{if(data?.session){usr=data.session.user;onLogin()}});
+
+loadMatches();
+if(db)db.auth.getSession().then(({data})=>{if(data?.session){usr=data.session.user;onLogin()}});
 </script>
 </body>
 </html>
