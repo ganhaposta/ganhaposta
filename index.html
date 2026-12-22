@@ -427,7 +427,53 @@ function setCh(c,el){ct=c;document.querySelectorAll(".chip").forEach(x=>x.classL
 function setLg(c,el){ct=c;document.querySelectorAll(".side-btn").forEach(x=>x.classList.remove("active"));el.classList.add("active");go("sports");render()}
 function setSch(s,el){sc=s;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");render()}
 function go(v,el){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById("v-"+v).classList.add("active");if(el){document.querySelectorAll(".bnav button").forEach(x=>x.classList.remove("active"));el.classList.add("active")}if(v==="history")showH()}
-async function logout(){if(db)await db.auth.signOut().catch(()=>{});usr=null;document.getElementById("hUsr").textContent="Entrar";document.getElementById("hBal").textContent="0,00"}
+async function logout(){
+  if(db) await db.auth.signOut().catch(()=>{});
+  usr = null;
+  document.getElementById("hUsr").textContent = "Entrar";
+  document.getElementById("hBal").textContent = "0,00";
+  document.getElementById("accInfo").textContent = "Visitante · R$ 0,00";
+  const bAuth = document.getElementById("btnAuth");
+  if (bAuth) bAuth.classList.remove("hidden");
+}
+
+function openSaque(){
+  if(!usr){
+    document.getElementById("aMsg").textContent="Faça login para solicitar saque.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
+  }
+  document.getElementById("saqueDisp").textContent="R$ "+document.getElementById("hBal").textContent;
+  document.getElementById("saqueMsg").textContent="";
+  document.getElementById("saqueM").classList.remove("hidden");
+}
+
+function closeSaque(){
+  document.getElementById("saqueM").classList.add("hidden");
+}
+
+async function solicitarSaque(){
+  const chave=document.getElementById("saqueChave").value.trim();
+  const val=parseFloat(document.getElementById("saqueValor").value);
+  const msg=document.getElementById("saqueMsg");
+  const atual=parseFloat(document.getElementById("hBal").textContent.replace(/\./g,"").replace(",","."))||0;
+
+  if(!chave){msg.textContent="Informe sua chave PIX.";return;}
+  if(!val||val<10){msg.textContent="O valor mínimo para saque é R$ 10,00.";return;}
+  if(val>atual){msg.textContent="Saldo insuficiente.";return;}
+
+  const novo=atual-val;
+  const f=novo.toLocaleString("pt-BR",{minimumFractionDigits:2});
+  document.getElementById("hBal").textContent=f;
+  document.getElementById("saqueDisp").textContent="R$ "+f;
+
+  if(db&&usr){
+    await db.from("gp_wallets").update({balance:novo}).eq("user_id",usr.id).catch(()=>{});
+  }
+  msg.textContent=`✅ Saque de R$ ${val.toFixed(2)} solicitado para ${chave}!`;
+  document.getElementById("saqueValor").value="";
+}
+
 
 loadMatches();
 if(db)db.auth.getSession().then(({data})=>{if(data?.session){usr=data.session.user;onLogin()}});
