@@ -146,6 +146,21 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
     <p style="font-size:11px;color:var(--mt);text-align:center;margin-top:8px;cursor:pointer" onclick="document.getElementById('authM').classList.add('hidden')">Fechar</p>
   </div>
 </div>
+  <div class="modal hidden" id="saqueM">
+  <div class="mcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong>Sacar via PIX</strong>
+      <button class="btn-dk" onclick="closeSaque()">✕</button>
+    </div>
+    <p style="font-size:12px;color:var(--mt);margin-bottom:10px">
+      Saldo disponível: <strong style="color:var(--gd)" id="saqueDisp">R$ 0,00</strong>
+    </p>
+    <input class="fld" id="saqueChave" placeholder="Sua chave PIX (CPF, e-mail, telefone ou aleatória)">
+    <input class="fld" id="saqueValor" type="number" min="10" placeholder="Valor do saque (mín. R$ 10,00)">
+    <button class="btn-gd" style="width:100%;padding:10px" onclick="solicitarSaque()">Confirmar Saque</button>
+    <div id="saqueMsg" style="font-size:12px;color:var(--gd);margin-top:8px;text-align:center"></div>
+  </div>
+</div>
 <div class="modal hidden" id="pixM">
   <div class="mcard">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
