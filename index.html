@@ -1,6 +1,172 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <body>
+<header class="hdr">
+  <div class="logo">GANHA<span>POSTA</span></div>
+  <div class="hdr-r">
+    <div class="pix-wrap"><span class="pix">PIX</span><button class="btn-gd" onclick="alert('Área PIX')">Depositar</button></div>
+    <div class="usr" onclick="go('account')"><small id="hUsr">Entrar</small><strong>R$ <span id="hBal">0,00</span></strong></div>
+  </div>
+  <script>
+const db=window.supabase?window.supabase.createClient("https://supabase.co","sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK"):null;
+let usr=null,sg=false,sel=[],games=[],ct="Todas",sc="all";
+const base=[
+  {id:"1",lg:"Brasileirão · Brasil",ct:"Brasil",h:"Flamengo",a:"Palmeiras",dt:"AO VIVO 64'",lv:true,o:{"1":1.85,"X":3.4,"2":4.2}},
+  {id:"2",lg:"Brasileirão · Brasil",ct:"Brasil",h:"Atlético-MG",a:"São Paulo",dt:"Hoje, 21:30",lv:false,o:{"1":2.15,"X":3.2,"2":3.45}},
+  {id:"3",lg:"Premier League · Inglaterra",ct:"Inglaterra",h:"Arsenal",a:"Liverpool",dt:"Hoje, 17:00",lv:false,o:{"1":2.3,"X":3.5,"2":2.95}},
+  {id:"4",lg:"La Liga · Espanha",ct:"Espanha",h:"Real Madrid",a:"Barcelona",dt:"Amanhã, 16:00",lv:false,o:{"1":2.05,"X":3.6,"2":3.35}},
+  {id:"5",lg:"Champions League · Europa",ct:"Europa",h:"Bayern",a:"PSG",dt:"Quarta, 17:00",lv:false,o:{"1":1.95,"X":3.75,"2":3.6}}
+];
+function swAuth(){sg=!sg;document.getElementById("sgBox").classList.toggle("hidden",!sg);document.getElementById("aBtn").textContent=sg?"Cadastrar":"Entrar";document.getElementById("aSw").textContent=sg?"Já tenho conta":"Criar conta"}
+async function doAuth(){
+  if(!db)return;
+  const email=document.getElementById("fMail").value.trim(),password=document.getElementById("fPass").value,msg=document.getElementById("aMsg");
+  try{
+    if(sg){
+      const name=document.getElementById("fName").value.trim(),cpf=document.getElementById("fCpf").value.replace(/\D/g,"");
+      if(!name||cpf.length!==11)throw new Error("Informe nome e CPF válido.");
+      const{data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,cpf}}});
+      if(error)throw error;
+      if(data.user)await db.functions.invoke("cadastrar-cpf",{body:{cpf,user_id:data.user.id}}).catch(()=>{});
+      msg.textContent="Cadastro enviado!";if(data.session){usr=data.user;onLogin()}
+    }else{
+      const{data,error}=await db.auth.signInWithPassword({email,password});
+      if(error)throw error;usr=data.user;onLogin();
+    }
+  }catch(e){msg.textContent=e.message}
+}
+async function onLogin(){
+  document.getElementById("authM").classList.add("hidden");
+  const n=usr.user_metadata?.full_name||usr.email;
+  document.getElementById("hUsr").textContent=n;
+  const{data}=await db.from("gp_wallets").select("balance").eq("user_id",usr.id).maybeSingle();
+  const b=Number(data?.balance??0).toLocaleString("pt-BR",{minimumFractionDigits:2});
+  document.getElementById("hBal").textContent=b;
+  document.getElementById("accInfo").textContent=`${n} (${usr.email}) · R$ ${b}`;
+}
+async function loadMatches(){
+  let arr=[];
+  if(db){try{const{data}=await db.functions.invoke("football-data",{body:{action:"today"}});const r=Array.isArray(data)?data:(data?.matches||data?.events||[]);arr=r.map((m,i)=>({id:String(m.id||i),lg:m.league?.name||m.league||"Futebol",ct:m.country||"Outros",h:m.home||m.homeTeam?.name,a:m.away||m.awayTeam?.name,dt:m.date||"Hoje",lv:false,o:m.odds||{"1":2.1,"X":3.2,"2":3.4}})).filter(x=>x.h&&x.a)}catch{}}
+  games=arr.length?arr:base;document.getElementById("cntAll").textContent=games.length;render();
+}
+function render(){
+  const q=(document.getElementById("q").value||"").toLowerCase();
+  const f=games.filter(m=>(ct==="Todas"||m.ct.includes(ct))&&(!q||m.h.toLowerCase().includes(q)||m.a.toLowerCase().includes(q))&&(sc!=="live"||m.lv));
+  const g={};f.forEach(m=>(g[m.lg]??=[]).push(m));
+  document.getElementById("list").innerHTML=Object.entries(g).map(([lg,ms])=>`<div class="lg"><div class="lg-h">🏆 ${lg}</div>${ms.map(m=>`<div class="m-row"><div><div class="m-dt ${m.lv?"live":""}">${m.lv?"● ":""}${m.dt}</div><div class="m-tm">${m.h}<br>${m.a}</div></div><div class="odds">${["1","X","2"].map(c=>`<button class="odd ${sel.some(s=>s.id===m.id&&s.c===c)?"sel":""}" onclick="pick('${m.id}','${c}',${m.o[c]})"><small>${c}</small><strong>${Number(m.o[c]).toFixed(2)}</strong></button>`).join("")}</div></div>`).join("")}</div>`).join("")||'<div class="box">Nenhum jogo encontrado.</div>';
+}
+function pick(id,c,o){
+  const m=games.find(x=>x.id===id);if(!m)return;
+  const lb=c==="1"?m.h:c==="X"?"Empate":m.a,i=sel.findIndex(s=>s.id===id);
+  if(i>=0){if(sel[i].c===c)sel.splice(i,1);else sel[i]={id,h:m.h,a:m.a,c,lb,o}}else sel.push({id,h:m.h,a:m.a,c,lb,o});
+  render();slip();
+}
+function slip(){
+  document.getElementById("sCnt").textContent=sel.length;
+  document.getElementById("sList").innerHTML=sel.length?sel.map((s,i)=>`<div class="slip-it"><div class="slip-top"><span>${s.lb} (${s.o.toFixed(2)})</span><span style="color:var(--rd);cursor:pointer" onclick="sel.splice(${i},1);render();slip()">✕</span></div><small style="color:var(--mt)">${s.h} x ${s.a}</small></div>`).join(""):"Selecione uma odd.";
+  calc();
+}
+function calc(){
+  const v=parseFloat(document.getElementById("stk").value)||0,od=sel.length?sel.reduce((a,b)=>a*b.o,1):1;
+  document.getElementById("tOdd").textContent=sel.length?od.toFixed(2):"1.00";
+  document.getElementById("eRet").textContent="R$ "+(sel.length?v*od:0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function loadPre(){if(!document.getElementById("preC").value.trim())return;if(games.length>=2){sel=[{id:games[0].id,h:games[0].h,a:games[0].a,c:"1",lb:games[0].h,o:games[0].o["1"]},{id:games[1].id,h:games[1].h,a:games[1].a,c:"1",lb:games[1].h,o:games[1].o["1"]}];render();slip()}}
+function saveT(){
+  if(!sel.length)return alert("Selecione uma odd.");
+  const k="gp_t_"+(usr?.id||"g"),arr=JSON.parse(localStorage.getItem(k)||"[]"),v=parseFloat(document.getElementById("stk").value)||0,od=sel.reduce((a,b)=>a*b.o,1);
+  arr.unshift({id:"GP-"+Date.now().toString().slice(-6),dt:new Date().toLocaleString("pt-BR"),v,od:od.toFixed(2),ret:(v*od).toFixed(2),s:[...sel]});
+  localStorage.setItem(k,JSON.stringify(arr));sel=[];render();slip();go("history");
+}
+function showH(){
+  const arr=JSON.parse(localStorage.getItem("gp_t_"+(usr?.id||"g"))||"[]");
+  document.getElementById("hist").innerHTML=arr.length?arr.map(t=>`<div class="slip-it"><div class="slip-top"><span>${t.id}</span><span style="color:var(--gd)">CONFIRMADO</span></div><small style="color:var(--mt)">${t.dt}</small><div style="margin:6px 0">${t.s.map(x=>`${x.h} x ${x.a} · <b>${x.lb} (${x.o})</b>`).join("<br>")}</div><small style="color:var(--gd)">Aposta: R$ ${t.v} · Retorno: R$ ${t.ret}</small></div>`).join(""):"Nenhum bilhete.";
+}
+function setCh(c,el){ct=c;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
+function setLg(c,el){ct=c;document.querySelectorAll(".side-btn").forEach(x=>x.classList.remove("active"));el.classList.add("active");go("sports");render()}
+function setSch(s,el){sc=s;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");render()}
+function go(v,el){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById("v-"+v).classList.add("active");if(el){document.querySelectorAll(".bnav button").forEach(x=>x.classList.remove("active"));el.classList.add("active")}if(v==="history")showH()}
+async function logout(){if(db)await db.auth.signOut().catch(()=>{});usr=null;document.getElementById("hUsr").textContent="Entrar";document.getElementById("hBal").textContent="0,00"}
+loadMatches();if(db)db.auth.getSession().then(({data})=>{if(data?.session){usr=data.session.user;onLogin()}});
+</script>
+</body>
+</html>
+
+</header>
+<nav class="tabs">
+  <button class="tab active" onclick="setSch('all',this)">⚽ Apostas</button>
+  <button class="tab" onclick="setSch('live',this)">🔴 Ao vivo agora</button>
+  <button class="tab" onclick="setSch('today',this)">📅 Jogos de hoje</button>
+  <button class="tab" onclick="setSch('week',this)">🗓️ 7 dias</button>
+</nav>
+<div class="wrap">
+  <aside class="box side">
+    <div class="side-lbl">Competições</div>
+    <button class="side-btn active" onclick="setLg('Todas',this)"><span>🏆 Todas</span><span id="cntAll">5</span></button>
+    <button class="side-btn" onclick="setLg('Brasil',this)"><span>🇧🇷 Brasileirão</span></button>
+    <button class="side-btn" onclick="setLg('Inglaterra',this)"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</span></button>
+    <button class="side-btn" onclick="setLg('Espanha',this)"><span>🇪🇸 La Liga</span></button>
+    <button class="side-btn" onclick="setLg('Europa',this)"><span>🇪🇺 Champions</span></button>
+    <div class="side-lbl">Menu</div>
+    <button class="side-btn" onclick="go('sports')"><span>⚽ Futebol</span></button>
+    <button class="side-btn" onclick="go('history')"><span>🎟️ Bilhetes</span></button>
+    <button class="side-btn" onclick="go('account')"><span>👤 Conta</span></button>
+  </aside>
+  <main>
+    <section id="v-sports" class="view active">
+      <div class="hero"><span>SUPER COTAÇÕES</span><h1>GANHAPOSTA ESPORTES</h1><p>Monte seu bilhete e acompanhe os jogos em tempo real.</p></div>
+      <div class="srow"><input id="q" placeholder="Buscar jogos ou times..." oninput="render()"><button class="btn-dk" onclick="loadMatches()">↻</button></div>
+      <div class="chips">
+        <button class="chip active" onclick="setCh('Todas',this)">Todas</button>
+        <button class="chip" onclick="setCh('Brasil',this)">Brasil</button>
+        <button class="chip" onclick="setCh('Inglaterra',this)">Inglaterra</button>
+        <button class="chip" onclick="setCh('Espanha',this)">Espanha</button>
+        <button class="chip" onclick="setCh('Europa',this)">Europa</button>
+      </div>
+      <div id="list"></div>
+    </section>
+    <section id="v-history" class="view box">
+      <h3 style="margin-bottom:10px">Meus Bilhetes</h3>
+      <div id="hist"></div>
+    </section>
+    <section id="v-account" class="view box">
+      <h3>Minha Conta</h3>
+      <p style="font-size:12px;color:var(--mt);margin:6px 0 12px" id="accInfo">Visitante · R$ 0,00</p>
+      <button class="btn-gd" style="width:100%;margin-bottom:8px" onclick="document.getElementById('authM').classList.remove('hidden')">Entrar / Cadastrar</button>
+      <button class="btn-dk" style="width:100%" onclick="logout()">Sair</button>
+    </section>
+  </main>
+  <aside class="box">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>Boletim</strong><span id="sCnt" style="color:var(--gd);font-weight:800">0</span></div>
+    <div class="srow"><input id="preC" placeholder="Pré-bilhete (ex: GP10)"><button class="btn-gd" onclick="loadPre()">Carregar</button></div>
+    <div id="sList" style="font-size:12px;color:var(--mt);margin:8px 0">Selecione uma odd.</div>
+    <input type="number" class="stk" id="stk" value="20" min="1" oninput="calc()">
+    <div class="sum"><span>Cotação</span><strong id="tOdd">1.00</strong></div>
+    <div class="sum"><span>Retorno</span><strong id="eRet">R$ 0,00</strong></div>
+    <button class="btn-gd" style="width:100%;padding:10px" onclick="saveT()">Confirmar Bilhete</button>
+  </aside>
+</div>
+<footer class="ftr"><strong>+18 · GANHAPOSTA</strong> · Jogue com responsabilidade.</footer>
+<nav class="bnav">
+  <button class="active" onclick="go('sports',this)">🏠<br>Início</button>
+  <button onclick="setSch('live');go('sports',this)">🔴<br>Ao vivo</button>
+  <button onclick="go('history',this)">🎟️<br>Bilhetes</button>
+  <button onclick="go('account',this)">👤<br>Conta</button>
+</nav>
+<div class="modal hidden" id="authM">
+  <div class="mcard">
+    <div class="logo" style="text-align:center;margin-bottom:8px">GANHA<span>POSTA</span></div>
+    <div id="sgBox" class="hidden"><input class="fld" id="fName" placeholder="Nome completo"><input class="fld" id="fCpf" placeholder="CPF (11 números)" maxlength="14"></div>
+    <input class="fld" id="fMail" type="email" placeholder="E-mail">
+    <input class="fld" id="fPass" type="password" placeholder="Senha">
+    <button class="btn-gd" style="width:100%;padding:10px" id="aBtn" onclick="doAuth()">Entrar</button>
+    <p id="aMsg" style="font-size:12px;color:var(--gd);text-align:center;margin-top:8px"></p>
+    <p style="font-size:12px;color:var(--gd);text-align:center;margin-top:10px;cursor:pointer" id="aSw" onclick="swAuth()">Criar conta</p>
+    <p style="font-size:11px;color:var(--mt);text-align:center;margin-top:8px;cursor:pointer" onclick="document.getElementById('authM').classList.add('hidden')">Fechar</p>
+  </div>
+</div>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0f17">
