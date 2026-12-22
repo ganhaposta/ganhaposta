@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GANHAPOSTA · Esportes</title>
-<script src="https://jsdelivr.net"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0b0f17;--hd:#121722;--sf:#141a26;--cd:#1b2232;--bd:#263044;--gd:#f2b705;--tx:#fff;--mt:#8e99ad;--rd:#ff4d4f}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -143,7 +144,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
   </div>
 </div>
 <script>
-const db=window.supabase?window.supabase.createClient("https://supabase.co","sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK"):null;
+const db=window.supabase?window.supabase.createClient("https://dollhcannmgyjvidkjen.supabase.co","sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK"):null;
 let usr=null,sg=false,sel=[],games=[],ct="Todas",sc="all";
 const base=[
   {id:"1",lg:"Brasileirão · Brasil",ct:"Brasil",h:"Flamengo",a:"Palmeiras",dt:"AO VIVO 64'",lv:true,o:{"1":1.85,"X":3.4,"2":4.2}},
