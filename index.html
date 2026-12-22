@@ -504,10 +504,12 @@ async function solicitarSaque(){
   if(db&&usr){
     await db.from("gp_wallets").update({balance:novo}).eq("user_id",usr.id).catch(()=>{});
   }
-  msg.textContent=`✅ Saque de R$ ${val.toFixed(2)} solicitado para ${chave}!`;
-  document.getElementById("saqueValor").value="";
-}
+    msg.textContent=`✅ Saque enviado! Valor de R$ ${val.toFixed(2)} para a chave ${chave}.`;
+catch(()=>{});
 
+  catch(()=>{});
+  }
+  
 loadMatches();
 if(db)db.auth.getSession().then(({data})=>{if(data?.session){usr=data.session.user;onLogin()}});
 </script>
