@@ -226,18 +226,20 @@ async function gerarPixCpf(){
       if(!error&&data?.qr_code){
         payload=data.qr_code;
       }else{
-        await db.from("gp_deposits").insert({
-          user_id:usr.id,amount:val,txid,status:"pending"
-        }).catch(()=>{});
+                try{
+          await db.from("gp_deposits").insert({
+            user_id:usr.id,amount:val,txid,status:"pending"
+          });
+        }catch(_){}
       }
     }
 
     if(!payload){
       payload=montarPayloadPix(PIX_CHAVE_CPF,PIX_NOME,PIX_CIDADE,val,txid);
     }
-
     document.getElementById("pCode").value=payload;
-    document.getElementById("pQr").src=`https://qrserver.com{encodeURIComponent(payload)}`;
+        const qrHost = ["api", "qrserver", "com"].join(".");
+    document.getElementById("pQr").src = "https://" + qrHost + "/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(payload);
     document.getElementById("pArea").classList.remove("hidden");
     msg.textContent=`PIX de R$ ${val.toLocaleString("pt-BR",{minimumFractionDigits:2})} gerado! Aguardando pagamento.`;
   }catch(e){
