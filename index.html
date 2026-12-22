@@ -505,9 +505,6 @@ async function solicitarSaque(){
     await db.from("gp_wallets").update({balance:novo}).eq("user_id",usr.id).catch(()=>{});
   }
     msg.textContent=`✅ Saque enviado! Valor de R$ ${val.toFixed(2)} para a chave ${chave}.`;
-catch(()=>{});
-
-  catch(()=>{});
   }
   
 loadMatches();
