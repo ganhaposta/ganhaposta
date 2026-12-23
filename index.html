@@ -657,7 +657,78 @@ async function solicitarSaque(){
   }
     msg.textContent=`✅ Saque enviado! Valor de R$ ${val.toFixed(2)} para a chave ${chave}.`;
   }
-  
+ /* PAINEL ADMIN SECRETO */
+let cliquesLogo = 0;
+function toqueLogo() {
+  cliquesLogo++;
+  if (cliquesLogo >= 5) {
+    cliquesLogo = 0;
+    go("admin");
+  }
+  setTimeout(() => { cliquesLogo = 0; }, 3000);
+}
+
+async function carregarAdmin() {
+  const senha = document.getElementById("admPass").value;
+  const msg = document.getElementById("admMsg");
+  const area = document.getElementById("admArea");
+  const lista = document.getElementById("admPixList");
+  if (!senha) { msg.textContent = "Digite a senha de administrador."; return; }
+
+  msg.textContent = "Verificando acesso...";
+  const { data, error } = await db.rpc("admin_listar_pix", { p_senha: senha });
+
+  if (error) {
+    area.classList.add("hidden");
+    msg.textContent = "Senha incorreta ou erro: " + error.message;
+    return;
+  }
+
+  area.classList.remove("hidden");
+  msg.textContent = "✅ Painel liberado!";
+
+  lista.innerHTML = data.length ? data.map(d => `
+    <div class="slip-it" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div>
+        <strong>R$ ${Number(d.amount).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong>
+        <small style="display:block;color:var(--mt)">${d.email || "Usuário"} · TXID: ${d.txid}</small>
+      </div>
+      <button class="btn-gd" onclick="aprovarPixAdmin('${d.txid}')">Aprovar</button>
+    </div>
+  `).join("") : "Nenhum depósito pendente no momento.";
+}
+
+async function aprovarPixAdmin(txid) {
+  const senha = document.getElementById("admPass").value;
+  const msg = document.getElementById("admMsg");
+  msg.textContent = "Aprovando PIX...";
+
+  const { data, error } = await db.rpc("admin_aprovar_pix", { p_txid: txid, p_senha: senha });
+  if (error) { alert("Erro: " + error.message); return; }
+  alert(data);
+  carregarAdmin();
+}
+
+async function enviarBonusAdmin() {
+  const senha = document.getElementById("admPass").value;
+  const email = document.getElementById("admMail").value.trim();
+  const valor = parseFloat(document.getElementById("admBonusVal").value);
+
+  if (!email || !valor || valor <= 0) {
+    alert("Preencha o e-mail e um valor válido.");
+    return;
+  }
+
+  const { data, error } = await db.rpc("admin_dar_bonus", {
+    p_email: email,
+    p_valor: valor,
+    p_senha: senha
+  });
+
+  if (error) { alert("Erro: " + error.message); return; }
+  alert(data);
+  document.getElementById("admBonusVal").value = "";
+} 
 loadMatches();
 if(db)db.auth.getSession().then(({data})=>{if(data?.session){usr=data.session.user;onLogin()}});
 </script>
