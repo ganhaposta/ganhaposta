@@ -594,18 +594,31 @@ async function showH(){
 function setCh(c,el){ct=c;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
 function setLg(c,el){ct=c;document.querySelectorAll(".side-btn").forEach(x=>x.classList.remove("active"));el.classList.add("active");go("sports");render()}
 function setSch(s,el){sc=s;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");render()}
-function go(v,el){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById("v-"+v).classList.add("active");if(el){document.querySelectorAll(".bnav button").forEach(x=>x.classList.remove("active"));el.classList.add("active")}if(v==="history")showH()}
+function go(v,el){
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  document.getElementById("v-"+v).classList.add("active");
+  if(el){
+    document.querySelectorAll(".bnav button").forEach(x=>x.classList.remove("active"));
+    el.classList.add("active");
+  }
+  if(v==="history") showH();
+  if(v==="account") carregarTransacoes();
+}
+
 async function logout(){
   if(db) await db.auth.signOut().catch(()=>{});
   usr = null;
   document.getElementById("hUsr").textContent = "Entrar";
   document.getElementById("hBal").textContent = "0,00";
   document.getElementById("accInfo").textContent = "Visitante · R$ 0,00";
+  const tx = document.getElementById("txList");
+  if (tx) tx.innerHTML = "Faça login para ver suas transações.";
   const bAuth = document.getElementById("btnAuth");
   if (bAuth) bAuth.classList.remove("hidden");
-    const bAdm = document.getElementById("btnAdminMenu");
+  const bAdm = document.getElementById("btnAdminMenu");
   if (bAdm) bAdm.classList.add("hidden");
 }
+
 function openSaque(){
   if(!usr){
     document.getElementById("aMsg").textContent="Faça login para solicitar saque.";
@@ -620,7 +633,6 @@ function openSaque(){
 function closeSaque(){
   document.getElementById("saqueM").classList.add("hidden");
 }
-
 
 async function carregarTransacoes(){
   const box=document.getElementById("txList");
@@ -668,12 +680,6 @@ async function solicitarSaque(){
   const msg=document.getElementById("saqueMsg");
   const atual=parseFloat(document.getElementById("hBal").textContent.replace(/\./g,"").replace(",","."))||0;
 
-  async function solicitarSaque(){
-  const chave=document.getElementById("saqueChave").value.trim();
-  const val=parseFloat(document.getElementById("saqueValor").value);
-  const msg=document.getElementById("saqueMsg");
-  const atual=parseFloat(document.getElementById("hBal").textContent.replace(/\./g,"").replace(",","."))||0;
-
   if(!chave){msg.textContent="Informe sua chave PIX.";return;}
   if(!val||val<10){msg.textContent="O valor mínimo para saque é R$ 10,00.";return;}
   if(val>atual){msg.textContent="Saldo insuficiente.";return;}
@@ -706,46 +712,50 @@ async function solicitarSaque(){
   document.getElementById("saqueValor").value="";
 }
 
-  if(!chave){msg.textContent="Informe sua chave PIX.";return;}
-  if(!val||val<10){msg.textContent="O valor mínimo para saque é R$ 10,00.";return;}
-  if(val>atual){msg.textContent="Saldo insuficiente.";return;}
-
-  // Verifica se o usuário já possui depósito confirmado de pelo menos R$ 30,00
-  if(db&&usr){
-    const{data:deps}=await db
-      .from("gp_deposits")
-      .select("amount")
-      .eq("user_id",usr.id)
-      .eq("status","paid");
-
-    const totalDepositado=(deps||[]).reduce((s,d)=>s+Number(d.amount||0),0);
-    if(totalDepositado<30){
-      msg.textContent="⚠️ Para liberar o saque, é necessário realizar um depósito mínimo de R$ 30,00.";
-      return;
-    }
+/* SLOTS */
+async function girarSlot(){
+  if(!usr){
+    document.getElementById("aMsg").textContent="Faça login para jogar Slots.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
   }
+  const bet=parseFloat(document.getElementById("slotBet").value)||0;
+  const msg=document.getElementById("slotMsg");
+  const btn=document.getElementById("btnSpin");
+  if(bet<1){msg.textContent="Aposta mínima: R$ 1,00";return;}
 
-  const novo=atual-val;
+  const atual=parseFloat(document.getElementById("hBal").textContent.replace(/\./g,"").replace(",","."))||0;
+  if(bet>atual){msg.textContent="Saldo insuficiente!";return;}
+
+  btn.disabled=true;
+  msg.textContent="Girando...";
+
+  const itens=[
+    {s:"🍒",m:2},{s:"🍒",m:2},{s:"🍒",m:2},
+    {s:"🔔",m:3},{s:"🔔",m:3},
+    {s:"💰",m:5},{s:"💎",m:10},{s:"🐯",m:20}
+  ];
+  const sortear=()=>itens[Math.floor(Math.random()*itens.length)];
+  const g=Array.from({length:9},sortear);
+  document.getElementById("slotGrid").innerHTML=g.map(x=>`<div>${x.s}</div>`).join("");
+
+  let premio=0;
+  [[0,1,2],[3,4,5],[6,7,8]].forEach(([a,b,c])=>{
+    if(g[a].s===g[b].s && g[b].s===g[c].s) premio+=bet*g[a].m;
+  });
+
+  const novo=atual-bet+premio;
   const f=novo.toLocaleString("pt-BR",{minimumFractionDigits:2});
   document.getElementById("hBal").textContent=f;
-  document.getElementById("saqueDisp").textContent="R$ "+f;
+  const n=usr.user_metadata?.full_name||usr.email;
+  document.getElementById("accInfo").textContent=`${n} (${usr.email}) · R$ ${f}`;
+  if(db) await db.from("gp_wallets").update({balance:novo}).eq("user_id",usr.id).catch(()=>{});
 
-  if(db&&usr){
-    await db.from("gp_wallets").update({balance:novo}).eq("user_id",usr.id).catch(()=>{});
-  }
-    msg.textContent=`✅ Saque enviado! Valor de R$ ${val.toFixed(2)} para a chave ${chave}.`;
-  }
- /* PAINEL ADMIN SECRETO */
-let cliquesLogo = 0;
-function toqueLogo() {
-  cliquesLogo++;
-  if (cliquesLogo >= 5) {
-    cliquesLogo = 0;
-    go("admin");
-  }
-  setTimeout(() => { cliquesLogo = 0; }, 3000);
+  msg.textContent=premio>0?`🎉 GANHOU R$ ${premio.toFixed(2)}!`:`Não foi dessa vez. Tente novamente!`;
+  btn.disabled=false;
 }
- /* PAINEL ADMIN SECRETO */
+
+/* PAINEL ADMIN SECRETO */
 let cliquesLogo = 0;
 function toqueLogo() {
   cliquesLogo++;
@@ -816,7 +826,8 @@ async function enviarBonusAdmin() {
   if (error) { alert("Erro: " + error.message); return; }
   alert(data);
   document.getElementById("admBonusVal").value = "";
-} 
+}
+
 loadMatches();
 if(db)db.auth.getSession().then(({data})=>{if(data?.session){usr=data.session.user;onLogin()}});
 </script>
