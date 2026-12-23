@@ -603,6 +603,8 @@ async function logout(){
   document.getElementById("accInfo").textContent = "Visitante · R$ 0,00";
   const bAuth = document.getElementById("btnAuth");
   if (bAuth) bAuth.classList.remove("hidden");
+    const bAdm = document.getElementById("btnAdminMenu");
+  if (bAdm) bAdm.classList.add("hidden");
 }
 function openSaque(){
   if(!usr){
