@@ -623,11 +623,83 @@ function closeSaque(){
 }
 
 
+async function carregarTransacoes(){
+  const box=document.getElementById("txList");
+  if(!box)return;
+  if(!db||!usr){
+    box.innerHTML="Faça login para ver suas transações.";
+    return;
+  }
+  box.innerHTML="Carregando transações...";
+
+  const[{data:deps},{data:wds}]=await Promise.all([
+    db.from("gp_deposits").select("amount,status,created_at").eq("user_id",usr.id).order("created_at",{ascending:false}).limit(20),
+    db.from("gp_withdrawals").select("amount,pix_key,status,created_at").eq("user_id",usr.id).order("created_at",{ascending:false}).limit(20)
+  ]);
+
+  const todas=[
+    ...(deps||[]).map(d=>({tipo:"Depósito PIX",valor:Number(d.amount||0),status:d.status,dt:new Date(d.created_at),detalhe:""})),
+    ...(wds||[]).map(w=>({tipo:"Saque PIX",valor:Number(w.amount||0),status:w.status,dt:new Date(w.created_at),detalhe:w.pix_key}))
+  ].sort((a,b)=>b.dt-a.dt);
+
+  if(!todas.length){
+    box.innerHTML="Nenhuma transação registrada ainda.";
+    return;
+  }
+
+  box.innerHTML=todas.map(t=>{
+    const isDep=t.tipo==="Depósito PIX";
+    const pago=t.status==="paid";
+    const cor=(pago||!isDep)?"#52c41a":"var(--gd)";
+    const lblStatus=pago?"Concluído":(isDep?"Aguardando PIX":"Saque enviado");
+    const dataFmt=t.dt.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    return `<div class="slip-it" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <strong style="color:${isDep?"#fff":"var(--rd)"}">${isDep?"+":"-"} R$ ${t.valor.toLocaleString("pt-BR",{minimumFractionDigits:2})}</strong>
+        <small style="display:block;color:var(--mt)">${t.tipo}${t.detalhe?" · "+t.detalhe:""} · ${dataFmt}</small>
+      </div>
+      <span style="font-size:11px;font-weight:800;color:${cor}">${lblStatus}</span>
+    </div>`;
+  }).join("");
+}
+
 async function solicitarSaque(){
   const chave=document.getElementById("saqueChave").value.trim();
   const val=parseFloat(document.getElementById("saqueValor").value);
   const msg=document.getElementById("saqueMsg");
   const atual=parseFloat(document.getElementById("hBal").textContent.replace(/\./g,"").replace(",","."))||0;
+
+  if(!chave){msg.textContent="Informe sua chave PIX.";return;}
+  if(!val||val<10){msg.textContent="O valor mínimo para saque é R$ 10,00.";return;}
+  if(val>atual){msg.textContent="Saldo insuficiente.";return;}
+
+  if(db&&usr){
+    const{data:deps}=await db
+      .from("gp_deposits")
+      .select("amount")
+      .eq("user_id",usr.id)
+      .eq("status","paid");
+
+    const totalDepositado=(deps||[]).reduce((s,d)=>s+Number(d.amount||0),0);
+    if(totalDepositado<30){
+      msg.textContent="⚠️ Para liberar o saque, é necessário realizar um depósito mínimo de R$ 30,00.";
+      return;
+    }
+  }
+
+  const novo=atual-val;
+  const f=novo.toLocaleString("pt-BR",{minimumFractionDigits:2});
+  document.getElementById("hBal").textContent=f;
+  document.getElementById("saqueDisp").textContent="R$ "+f;
+
+  if(db&&usr){
+    await db.from("gp_wallets").update({balance:novo}).eq("user_id",usr.id).catch(()=>{});
+    await db.from("gp_withdrawals").insert({user_id:usr.id,amount:val,pix_key:chave,status:"pending"}).catch(()=>{});
+    carregarTransacoes();
+  }
+  msg.textContent=`✅ Saque enviado! Valor de R$ ${val.toFixed(2)} para a chave ${chave}.`;
+  document.getElementById("saqueValor").value="";
+}
 
   if(!chave){msg.textContent="Informe sua chave PIX.";return;}
   if(!val||val<10){msg.textContent="O valor mínimo para saque é R$ 10,00.";return;}
