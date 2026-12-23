@@ -115,6 +115,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
       <p style="font-size:12px;color:var(--mt);margin:6px 0 12px" id="accInfo">Visitante · R$ 0,00</p>
                   <button id="btnAuth" class="btn-gd" style="width:100%;margin-bottom:8px" onclick="document.getElementById('authM').classList.remove('hidden')">Entrar / Cadastrar</button>
           <button class="btn-gd" style="width:100%;margin-bottom:8px" onclick="openSaque()">Sacar via PIX</button>
+            <button id="btnAdminMenu" class="btn-dk hidden" style="width:100%;margin-bottom:8px;border-color:var(--gd);color:var(--gd)" onclick="go('admin')">⚙️ Painel Admin</button>
             <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--bd)">
         <strong style="font-size:13px">Histórico de Transações</strong>
         <button class="btn-dk" style="padding:4px 9px;font-size:11px" onclick="carregarTransacoes()">↻</button>
