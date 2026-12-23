@@ -386,6 +386,7 @@ async function onLogin(){
   document.getElementById("authM").classList.add("hidden");
     const bAuth = document.getElementById("btnAuth");
   if (bAuth) bAuth.classList.add("hidden");
+    carregarTransacoes();
     const bAdm = document.getElementById("btnAdminMenu");
   if (bAdm) bAdm.classList.toggle("hidden", usr.email.toLowerCase() !== "danilogeh14@gmail.com");
   const n=usr.user_metadata?.full_name||usr.email;
