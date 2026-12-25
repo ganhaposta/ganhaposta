@@ -57,6 +57,23 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .fld{width:100%;background:var(--bg);border:1px solid var(--bd);color:#fff;border-radius:7px;padding:10px;margin:8px 0;font-size:13px}
 @media(max-width:960px){.wrap{grid-template-columns:1fr}.side{display:none}}
 @media(max-width:700px){.m-row{flex-direction:column;align-items:stretch}.odds{grid-template-columns:repeat(3,1fr)}.bnav{display:grid}}
+  .banners{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.bn-card{border-radius:12px;padding:16px;position:relative;overflow:hidden;border:1px solid #3a3118;background:linear-gradient(135deg,#1b263b 0%,#121826 60%,#2d230a 100%);cursor:pointer;transition:transform .15s}
+.bn-card:hover{transform:translateY(-2px);border-color:var(--gd)}
+.bn-card.alt{background:linear-gradient(135deg,#132a24 0%,#101726 60%,#1c3b2b 100%);border-color:#244b38}
+.bn-tag{display:inline-block;background:var(--gd);color:#111;font-size:9px;font-weight:900;padding:2px 8px;border-radius:99px;text-transform:uppercase}
+.bn-card.alt .bn-tag{background:#10b981;color:#fff}
+.bn-card h2{font-size:17px;font-weight:900;font-style:italic;margin:6px 0 4px;line-height:1.2}
+.bn-card p{font-size:11px;color:var(--mt)}
+.m-row.is-live{border-left:3px solid var(--rd);background:linear-gradient(90deg,rgba(255,77,79,.07),transparent 45%)}
+.live-dot{display:inline-block;width:7px;height:7px;background:var(--rd);border-radius:50%;margin-right:4px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.3)}}
+.tm-line{display:flex;align-items:center;gap:8px;margin:3px 0}
+.crest{width:20px;height:20px;border-radius:50%;background:var(--cd);border:1px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:var(--gd);flex-shrink:0;overflow:hidden}
+.crest img{width:100%;height:100%;object-fit:contain}
+.odd{transition:all .15s}
+.odd:hover{border-color:var(--gd);transform:translateY(-1px)}
+@media(max-width:700px){.banners{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
