@@ -1100,7 +1100,82 @@ async function liquidarBilheteAdmin(code, resultado) {
   alert(data);
   carregarBilhetesAdmin();
 }
+function badge(name,img){
+  if(img)return `<span class="crest"><img src="${img}" onerror="this.remove()"></span>`;
+  return `<span class="crest">${(name||"?").slice(0,2).toUpperCase()}</span>`;
+}
 
+async function loadMatches(){
+  const list=document.getElementById("list");
+  list.innerHTML='<div class="box">Carregando partidas reais da API...</div>';
+  if(!db){
+    games=[];
+    document.getElementById("cntAll").textContent="0";
+    list.innerHTML='<div class="box">Erro: conexão com o Supabase não foi inicializada.</div>';
+    return;
+  }
+  try{
+    const{data,error}=await db.functions.invoke("football-data",{body:{action:"today"}});
+    if(error)throw error;
+    const arr=Array.isArray(data)?data:(data?.matches||data?.events||[]);
+    games=arr.map((m,i)=>({
+      id:String(m.id||i),
+      lg:m.league?.name||m.league||"Futebol",
+      ct:m.country||"Outros",
+      h:m.home||m.homeTeam?.name||"",
+      a:m.away||m.awayTeam?.name||"",
+      hc:m.homeCrest||m.homeTeam?.crest||"",
+      ac:m.awayCrest||m.awayTeam?.crest||"",
+      dt:m.date||"Hoje",
+      lv:m.lv===true,
+      o:m.odds||{"1":2.1,"X":3.2,"2":3.4}
+    })).filter(m=>m.h&&m.a);
+    document.getElementById("cntAll").textContent=games.length;
+    if(games.length===0){
+      list.innerHTML='<div class="box">A API respondeu, mas não encontrou partidas para exibir.</div>';
+      return;
+    }
+    render();
+  }catch(e){
+    console.error("Erro ao carregar partidas:",e);
+    games=[];
+    document.getElementById("cntAll").textContent="0";
+    const mensagem=String(e.message||e).replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    list.innerHTML=`
+      <div class="box">
+        <strong style="color:var(--rd)">Não foi possível carregar os jogos reais.</strong>
+        <p style="font-size:12px;color:var(--mt);margin-top:8px">Erro retornado pelo Supabase:</p>
+        <p style="font-size:12px;margin-top:6px;overflow-wrap:anywhere">${mensagem}</p>
+        <button class="btn-gd" style="margin-top:12px" onclick="loadMatches()">Tentar novamente</button>
+      </div>
+    `;
+  }
+}
+
+function render(){
+  const q=(document.getElementById("q").value||"").toLowerCase();
+  const f=games.filter(m=>(ct==="Todas"||m.ct.includes(ct))&&(!q||m.h.toLowerCase().includes(q)||m.a.toLowerCase().includes(q))&&(sc!=="live"||m.lv));
+  const g={};f.forEach(m=>(g[m.lg]??=[]).push(m));
+  document.getElementById("list").innerHTML=Object.entries(g).map(([lg,ms])=>`
+    <div class="lg">
+      <div class="lg-h">🏆 ${lg}</div>
+      ${ms.map(m=>`
+        <div class="m-row ${m.lv?"is-live":""}">
+          <div>
+            <div class="m-dt ${m.lv?"live":""}">${m.lv?'<span class="live-dot"></span>':""}${m.dt}</div>
+            <div class="m-tm">
+              <div class="tm-line">${badge(m.h,m.hc)}<span>${m.h}</span></div>
+              <div class="tm-line">${badge(m.a,m.ac)}<span>${m.a}</span></div>
+            </div>
+          </div>
+          <div class="odds">
+            ${["1","X","2"].map(c=>`<button class="odd ${sel.some(s=>s.id===m.id&&s.c===c)?"sel":""}" onclick="pick('${m.id}','${c}',${m.o[c]})"><small>${c}</small><strong>${Number(m.o[c]).toFixed(2)}</strong></button>`).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `).join("")||'<div class="box">Nenhum jogo encontrado.</div>';
+}
 loadMatches();
 if(db)db.auth.getSession().then(({data})=>{if(data?.session){usr=data.session.user;onLogin()}});
 </script>
