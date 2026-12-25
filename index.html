@@ -1176,6 +1176,60 @@ function render(){
     </div>
   `).join("")||'<div class="box">Nenhum jogo encontrado.</div>';
 }
+  async function openSaque(){
+  if(!usr){
+    document.getElementById("aMsg").textContent="Faça login para solicitar um saque.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
+  }
+  document.getElementById("saqueMsg").textContent="";
+  document.getElementById("saqueValor").value="";
+  document.getElementById("saqueM").classList.remove("hidden");
+
+  if(db){
+    const{data}=await db.from("gp_wallets").select("balance").eq("user_id",usr.id).maybeSingle();
+    const saldo=Number(data?.balance??0).toLocaleString("pt-BR",{minimumFractionDigits:2});
+    document.getElementById("saqueDisp").textContent="R$ "+saldo;
+  }
+}
+
+function closeSaque(){
+  document.getElementById("saqueM").classList.add("hidden");
+}
+
+async function solicitarSaque(){
+  if(!db||!usr)return;
+  const chave=document.getElementById("saqueChave").value.trim();
+  const valor=parseFloat(document.getElementById("saqueValor").value);
+  const msg=document.getElementById("saqueMsg");
+
+  if(!chave){
+    msg.textContent="Informe sua chave PIX.";
+    return;
+  }
+  if(!valor||valor<10){
+    msg.textContent="O valor mínimo para saque é R$ 10,00.";
+    return;
+  }
+
+  msg.textContent="Processando solicitação...";
+
+  const{data,error}=await db.rpc("solicitar_saque_pix",{
+    p_pix_key:chave,
+    p_amount:valor
+  });
+
+  if(error){
+    msg.textContent="❌ "+error.message;
+    return;
+  }
+
+  msg.textContent="✅ "+data;
+  if(typeof onLogin==="function")await onLogin();
+  if(typeof carregarTransacoes==="function")await carregarTransacoes();
+  setTimeout(closeSaque,1500);
+}
+
 loadMatches();
 if(db)db.auth.getSession().then(({data})=>{if(data?.session){usr=data.session.user;onLogin()}});
 </script>
