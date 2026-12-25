@@ -626,12 +626,54 @@ function loadPre(){
 }
 
 async function saveT(){
-  if(!sel.length) return alert("Selecione pelo menos uma odd para apostar.");
+  if(!sel.length) return alert("Selecione pelo menos uma odd.");
   if(!usr){
-    document.getElementById("aMsg").textContent = "Faça login ou cadastre-se para confirmar sua aposta.";
+    document.getElementById("aMsg").textContent="Entre na sua conta para confirmar a aposta.";
     document.getElementById("authM").classList.remove("hidden");
     return;
   }
+
+  const v = parseFloat(document.getElementById("stk").value) || 0;
+  if(v < 1) return alert("O valor mínimo da aposta é R$ 1,00.");
+
+  // Busca saldo atual no Supabase
+  const {data: wallet} = await db.from("gp_wallets").select("balance").eq("user_id", usr.id).maybeSingle();
+  const saldoAtual = Number(wallet?.balance ?? 0);
+
+  if(saldoAtual < v){
+    alert(`Saldo insuficiente (R$ ${saldoAtual.toLocaleString("pt-BR",{minimumFractionDigits:2})}). Faça um depósito PIX!`);
+    openPix();
+    return;
+  }
+
+  const novoSaldo = Number((saldoAtual - v).toFixed(2));
+  const {error} = await db.from("gp_wallets").update({balance: novoSaldo}).eq("user_id", usr.id);
+  if(error) return alert("Erro ao debitar saldo: " + error.message);
+
+  // Atualiza saldo na tela
+  const fmt = novoSaldo.toLocaleString("pt-BR",{minimumFractionDigits:2});
+  document.getElementById("hBal").textContent = fmt;
+  document.getElementById("accInfo").textContent = `${usr.user_metadata?.full_name||usr.email} (${usr.email}) · R$ ${fmt}`;
+
+  // Salva o bilhete
+  const k = "gp_t_" + usr.id;
+  const arr = JSON.parse(localStorage.getItem(k) || "[]");
+  const od = sel.reduce((a,b)=>a*b.o, 1);
+  arr.unshift({
+    id: "GP-" + Date.now().toString().slice(-6),
+    dt: new Date().toLocaleString("pt-BR"),
+    v,
+    od: od.toFixed(2),
+    ret: (v*od).toFixed(2),
+    status: "ABERTO",
+    s: [...sel]
+  });
+  localStorage.setItem(k, JSON.stringify(arr));
+  sel = [];
+  render();
+  slip();
+  go("history");
+}
 
   const v = parseFloat(document.getElementById("stk").value) || 0;
   if(v < 1) return alert("O valor mínimo da aposta é R$ 1,00.");
