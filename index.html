@@ -135,7 +135,10 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
     </section>
 
     <section id="v-history" class="view box">
-      <h3 style="margin-bottom:10px">Meus Bilhetes</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3>Meus Bilhetes</h3>
+        <button class="btn-dk" style="padding:5px 10px;font-size:11px" onclick="conferirMeusBilhetes(true)">↻ Conferir Resultados</button>
+      </div>
       <div id="hist"></div>
     </section>
 
