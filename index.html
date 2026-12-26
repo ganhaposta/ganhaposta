@@ -1065,13 +1065,18 @@ window.addEventListener("load", () => {
   getDb();
   loadMatches();
   if (db) {
-    db.auth.getSession().then(({ data }) => {
+    db.auth.getSession().then(async ({ data }) => {
       if (data?.session) {
         usr = data.session.user;
-        onLogin();
+        await onLogin();
+        conferirMeusBilhetes(false);
       }
     });
   }
+  setInterval(() => {
+    loadMatches(true);
+    if (usr) conferirMeusBilhetes(false);
+  }, 45000);
 });
 </script>
 </body>
