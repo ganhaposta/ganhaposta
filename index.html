@@ -534,7 +534,7 @@ async function loadMatches(silencioso = false) {
     return;
   }
   try {
-    const { data, error } = await db.functions.invoke("football-data", { body: { action: "today" } });
+    const { data, error } = await db.functions.invoke("football-v2", { body: { action: "today" } });
     if (error) throw error;
     const arr = Array.isArray(data) ? data : (data?.matches || data?.events || []);
     games = arr.map((m, i) => ({
