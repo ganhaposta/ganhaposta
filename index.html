@@ -538,8 +538,10 @@ async function loadMatches() {
       a: m.away || m.awayTeam?.name || "",
       hc: m.homeCrest || m.homeTeam?.crest || "",
       ac: m.awayCrest || m.awayTeam?.crest || "",
-      dt: m.date || "Hoje",
+            dt: m.date || "Hoje",
       lv: m.lv === true,
+      hs: m.hs ?? null,
+      as: m.as ?? null,
       o: m.odds || { "1": 2.1, "X": 3.2, "2": 3.4 }
     })).filter(m => m.h && m.a);
 
