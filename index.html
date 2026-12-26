@@ -519,10 +519,12 @@ function badge(name, img) {
   return `<span class="crest">${(name || "?").slice(0, 2).toUpperCase()}</span>`;
 }
 
-async function loadMatches() {
+async function loadMatches(silencioso = false) {
   const list = document.getElementById("list");
-  list.innerHTML = '<div class="box">Carregando partidas reais da API...</div>';
-  if (!db) {
+  if (!silencioso) {
+    list.innerHTML = '<div class="box">Carregando partidas reais da API...</div>';
+  }
+  if (!getDb()) {
     games = [];
     document.getElementById("cntAll").textContent = "0";
     list.innerHTML = '<div class="box">Erro: conexão com o Supabase não foi inicializada.</div>';
@@ -540,7 +542,7 @@ async function loadMatches() {
       a: m.away || m.awayTeam?.name || "",
       hc: m.homeCrest || m.homeTeam?.crest || "",
       ac: m.awayCrest || m.awayTeam?.crest || "",
-            dt: m.date || "Hoje",
+      dt: m.date || "Hoje",
       lv: m.lv === true,
       hs: m.hs ?? null,
       as: m.as ?? null,
@@ -549,11 +551,24 @@ async function loadMatches() {
 
     document.getElementById("cntAll").textContent = games.length;
     if (games.length === 0) {
-      list.innerHTML = '<div class="box">A API respondeu, mas não encontrou partidas para exibir.</div>';
+      if (!silencioso) list.innerHTML = '<div class="box">A API respondeu, mas não encontrou partidas para exibir.</div>';
       return;
     }
+
+    // Atualiza odds no boletim se algum jogo selecionado mudou de cotação ou travou
+    sel = sel.filter(s => {
+      const gAtual = games.find(x => x.id === s.id);
+      if (!gAtual) return true;
+      const novaOdd = gAtual.o[s.c];
+      if (!novaOdd) return false; // Remove do boletim se o mercado travou com cadeado
+      s.o = novaOdd;
+      return true;
+    });
+
     render();
+    slip();
   } catch (e) {
+    if (silencioso) return;
     console.error("Erro ao carregar partidas:", e);
     games = [];
     document.getElementById("cntAll").textContent = "0";
@@ -585,9 +600,13 @@ function render() {
 
   const cols = mk === "1X2"
     ? [{ c: "1", lbl: "1" }, { c: "X", lbl: "X" }, { c: "2", lbl: "2" }]
-    : mk === "GOLS"
-      ? [{ c: "O2.5", lbl: "+2.5" }, { c: "U2.5", lbl: "-2.5" }]
-      : [{ c: "GG", lbl: "Sim" }, { c: "NG", lbl: "Não" }];
+    : mk === "DC"
+      ? [{ c: "1X", lbl: "1X" }, { c: "12", lbl: "12" }, { c: "X2", lbl: "X2" }]
+      : mk === "GOLS25"
+        ? [{ c: "O2.5", lbl: "+2.5" }, { c: "U2.5", lbl: "-2.5" }]
+        : mk === "GOLS15"
+          ? [{ c: "O1.5", lbl: "+1.5" }, { c: "U1.5", lbl: "-1.5" }]
+          : [{ c: "GG", lbl: "Sim" }, { c: "NG", lbl: "Não" }];
 
   document.getElementById("list").innerHTML = Object.entries(g).map(([lg, ms]) => `
     <div class="lg">
@@ -609,17 +628,46 @@ function render() {
           </div>
           <div class="odds" style="grid-template-columns:repeat(${cols.length},1fr)">
             ${cols.map(x => {
-  const val = m.o[x.c];
-  if (!val) {
-    return `<button class="odd" disabled style="opacity:.4;cursor:not-allowed"><small>${x.lbl}</small><strong>🔒</strong></button>`;
-  }
-  return `<button class="odd ${sel.some(s => s.id === m.id && s.c === x.c) ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${val})"><small>${x.lbl}</small><strong>${Number(val).toFixed(2)}</strong></button>`;
-}).join("")}
+              const val = m.o[x.c];
+              if (!val) {
+                return `<button class="odd" disabled style="opacity:.4;cursor:not-allowed"><small>${x.lbl}</small><strong>🔒</strong></button>`;
+              }
+              return `<button class="odd ${sel.some(s => s.id === m.id && s.c === x.c) ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${val})"><small>${x.lbl}</small><strong>${Number(val).toFixed(2)}</strong></button>`;
+            }).join("")}
           </div>
         </div>
       `).join("")}
     </div>
   `).join("") || '<div class="box">Nenhum jogo encontrado.</div>';
+}
+
+function pick(id, c, o) {
+  const m = games.find(x => x.id === id);
+  if (!m) return;
+  const nomes = {
+    "1": m.h,
+    "X": "Empate",
+    "2": m.a,
+    "1X": `${m.h} ou Empate`,
+    "12": `${m.h} ou ${m.a}`,
+    "X2": `Empate ou ${m.a}`,
+    "O2.5": "Mais de 2.5 Gols",
+    "U2.5": "Menos de 2.5 Gols",
+    "O1.5": "Mais de 1.5 Gols",
+    "U1.5": "Menos de 1.5 Gols",
+    "GG": "Ambas Marcam: Sim",
+    "NG": "Ambas Marcam: Não"
+  };
+  const lb = nomes[c] || c;
+  const i = sel.findIndex(s => s.id === id);
+  if (i >= 0) {
+    if (sel[i].c === c) sel.splice(i, 1);
+    else sel[i] = { id, h: m.h, a: m.a, c, lb, o };
+  } else {
+    sel.push({ id, h: m.h, a: m.a, c, lb, o });
+  }
+  render();
+  slip();
 }
 
 function pick(id, c, o) {
