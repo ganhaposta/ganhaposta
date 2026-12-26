@@ -440,6 +440,8 @@ async function onLogin() {
     document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${saldoFmt}`;
   }
   carregarTransacoes();
+  const bAdm = document.getElementById("btnAdminMenu");
+  if (bAdm && usr.email === "danilogeh14@gmail.com") bAdm.classList.remove("hidden");
 }
 
 /* JOGOS VIA EDGE FUNCTION */
@@ -675,7 +677,10 @@ async function conferirMeusBilhetes(avisar = false) {
     if (avisar) alert("Você não possui bilhetes em aberto.");
     return;
   }
-  const { data: resApi, error } = await db.functions.invoke("football-v3", { body: { action: "results" } });
+  const idsUnicos = [...new Set(abertos.flatMap(b => (b.selections || []).map(s => String(s.id))))];
+  const { data: resApi, error } = await db.functions.invoke("football-v3", {
+    body: { action: "results", ids: idsUnicos }
+  });
   if (error) {
     if (avisar) alert("Erro ao consultar placares: " + error.message);
     return;
