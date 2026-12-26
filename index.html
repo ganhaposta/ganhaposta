@@ -62,14 +62,6 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .modal{position:fixed;inset:0;background:rgba(5,8,14,.92);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
 .mcard{width:100%;max-width:380px;background:var(--hd);border:1px solid var(--bd);border-radius:12px;padding:20px}
 .fld{width:100%;background:var(--bg);border:1px solid var(--bd);color:#fff;border-radius:7px;padding:10px;margin:8px 0;font-size:13px}
-.banners{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.bn-card{border-radius:12px;padding:16px;position:relative;overflow:hidden;border:1px solid #3a3118;background:linear-gradient(135deg,#1b263b 0%,#121826 60%,#2d230a 100%);cursor:pointer;transition:transform .15s}
-.bn-card:hover{transform:translateY(-2px);border-color:var(--gd)}
-.bn-card.alt{background:linear-gradient(135deg,#132a24 0%,#101726 60%,#1c3b2b 100%);border-color:#244b38}
-.bn-tag{display:inline-block;background:var(--gd);color:#111;font-size:9px;font-weight:900;padding:2px 8px;border-radius:99px;text-transform:uppercase}
-.bn-card.alt .bn-tag{background:#10b981;color:#fff}
-.bn-card h2{font-size:17px;font-weight:900;font-style:italic;margin:6px 0 4px;line-height:1.2}
-.bn-card p{font-size:11px;color:var(--mt)}
 .m-row.is-live{border-left:3px solid var(--rd);background:linear-gradient(90deg,rgba(255,77,79,.07),transparent 45%)}
 .live-dot{display:inline-block;width:7px;height:7px;background:var(--rd);border-radius:50%;margin-right:4px;animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.3)}}
@@ -77,7 +69,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .crest{width:20px;height:20px;border-radius:50%;background:var(--cd);border:1px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:var(--gd);flex-shrink:0;overflow:hidden}
 .crest img{width:100%;height:100%;object-fit:contain}
 @media(max-width:960px){.wrap{grid-template-columns:1fr}.side{display:none}}
-@media(max-width:700px){.m-row{flex-direction:column;align-items:stretch}.odds{grid-template-columns:repeat(3,1fr)}.bnav{display:grid}.banners{grid-template-columns:1fr}}
+@media(max-width:700px){.m-row{flex-direction:column;align-items:stretch}.odds{grid-template-columns:repeat(3,1fr)}.bnav{display:grid}}
 </style>
 </head>
 <body>
@@ -115,7 +107,6 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
       <div class="hero" onclick="openPix()">
         <img src="IMG_4144.png" alt="Bônus de 100% no depósito" style="width:100%;display:block">
       </div>
-
       <div class="srow"><input id="q" placeholder="Buscar jogos ou times..." oninput="render()"><button class="btn-dk" onclick="loadMatches()">↻</button></div>
       <div class="chips">
         <button class="chip active" onclick="setCh('Todas',this)">Todas</button>
@@ -124,7 +115,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
         <button class="chip" onclick="setCh('Espanha',this)">Espanha</button>
         <button class="chip" onclick="setCh('Europa',this)">Europa</button>
       </div>
-                  <div class="chips" style="margin-bottom:10px">
+      <div class="chips" style="margin-bottom:10px">
         <button class="chip mk-flt active" onclick="setMk('1X2',this)">🏆 Vencedor</button>
         <button class="chip mk-flt" onclick="setMk('DC',this)">🛡️ Dupla Chance</button>
         <button class="chip mk-flt" onclick="setMk('GOLS25',this)">⚽ Gols 2.5</button>
@@ -135,17 +126,15 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
     </section>
 
     <section id="v-history" class="view box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <h3>Meus Bilhetes</h3>
         <button class="btn-dk" style="padding:5px 10px;font-size:11px" onclick="conferirMeusBilhetes(true)">↻ Conferir Resultados</button>
       </div>
       <div id="hist"></div>
     </section>
-
     <section id="v-account" class="view box">
       <h3>Minha Conta</h3>
       <p style="font-size:12px;color:var(--mt);margin:6px 0 12px" id="accInfo">Visitante · R$ 0,00</p>
-
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
         <div style="background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px">
           <small style="font-size:10px;color:var(--mt);display:block">TOTAL DEPOSITADO</small>
@@ -156,25 +145,22 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
           <strong style="font-size:14px;color:var(--gd)" id="totSaq">R$ 0,00</strong>
         </div>
       </div>
-
       <button id="btnAuth" class="btn-gd" style="width:100%;margin-bottom:8px" onclick="document.getElementById('authM').classList.remove('hidden')">Entrar / Cadastrar</button>
       <button class="btn-gd" style="width:100%;margin-bottom:8px" onclick="openSaque()">Sacar via PIX</button>
       <button id="btnAdminMenu" class="btn-dk hidden" style="width:100%;margin-bottom:8px;border-color:var(--gd);color:var(--gd)" onclick="go('admin')">⚙️ Painel Admin</button>
-
       <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--bd)">
         <strong style="font-size:13px">Histórico de Transações</strong>
         <button class="btn-dk" style="padding:4px 9px;font-size:11px" onclick="carregarTransacoes()">↻</button>
       </div>
-
       <div class="chips" style="margin-bottom:10px">
         <button class="chip tx-flt active" onclick="filtrarTx('all',this)">Todas</button>
         <button class="chip tx-flt" onclick="filtrarTx('dep',this)">Depósitos</button>
         <button class="chip tx-flt" onclick="filtrarTx('saq',this)">Saques</button>
       </div>
-
       <div id="txList" style="font-size:12px;color:var(--mt)">Faça login para ver suas transações.</div>
       <button class="btn-dk" style="width:100%;margin-top:12px" onclick="logout()">Sair</button>
     </section>
+
     <section id="v-slots" class="view box" style="text-align:center">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <h3 style="color:var(--gd)">🎰 GANZA FORTUNE SLOTS</h3>
@@ -200,7 +186,6 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
         <p style="font-size:11px;color:var(--mt);margin-top:10px">Tabela: 🍒 2x · 🔔 3x · 💰 5x · 💎 10x · 🐯 20x</p>
       </div>
     </section>
-
     <section id="v-admin" class="view box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <h3 style="color:var(--gd)">⚙️ Painel Admin</h3>
@@ -211,7 +196,6 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
         <button class="btn-gd" onclick="carregarAdmin()">Entrar</button>
       </div>
       <p id="admMsg" style="font-size:12px;color:var(--gd);margin-bottom:12px"></p>
-
       <div id="admArea" class="hidden">
         <div style="background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:14px">
           <strong style="font-size:13px;display:block;margin-bottom:8px">🎁 Enviar Bônus / Saldo</strong>
@@ -223,10 +207,8 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
         </div>
         <strong style="font-size:13px;display:block;margin-bottom:8px">💸 Depósitos PIX Pendentes</strong>
         <div id="admPixList" style="font-size:12px;color:var(--mt)">Nenhum depósito pendente.</div>
-
         <strong style="font-size:13px;display:block;margin:14px 0 8px">🏧 Saques PIX Pendentes</strong>
         <div id="admSaquesList" style="font-size:12px;color:var(--mt)">Nenhum saque pendente.</div>
-
         <strong style="font-size:13px;display:block;margin:14px 0 8px">🎟️ Bilhetes em Aberto</strong>
         <div id="admTicketsList" style="font-size:12px;color:var(--mt)">Nenhum bilhete em aberto.</div>
       </div>
@@ -359,13 +341,10 @@ async function gerarPixCpf() {
     msg.textContent = "O valor mínimo para depósito é R$ 10,00.";
     return;
   }
-
   msg.textContent = "Gerando PIX...";
-
   try {
     const txid = "GZ" + Date.now().toString().slice(-10);
     let payload = "";
-
     if (db && usr) {
       try {
         const { data, error } = await db.functions.invoke("criar-pix", {
@@ -381,7 +360,6 @@ async function gerarPixCpf() {
       } catch (_) {}
       carregarTransacoes();
     }
-
     if (!payload) {
       payload = montarPayloadPix(PIX_CHAVE_CPF, PIX_NOME, PIX_CIDADE, val, txid);
     }
@@ -417,27 +395,20 @@ async function doAuth() {
   const password = document.getElementById("fPass").value;
   const msg = document.getElementById("aMsg");
   msg.textContent = "Aguarde...";
-
   try {
     if (!email || password.length < 6) throw new Error("Informe um e-mail válido e senha com no mínimo 6 caracteres.");
-
     if (sg) {
       const name = document.getElementById("fName").value.trim();
       const cpf = document.getElementById("fCpf").value.replace(/\D/g, "");
       if (!name || cpf.length !== 11) throw new Error("Informe nome completo e CPF com 11 números.");
-
       const { data, error } = await db.auth.signUp({
-        email,
-        password,
-        options: { data: { full_name: name, cpf } }
+        email, password, options: { data: { full_name: name, cpf } }
       });
       if (error) throw error;
-
       if (data.user) {
         try { await db.from("gp_wallets").upsert({ user_id: data.user.id, balance: 0 }); } catch (_) {}
         try { await db.functions.invoke("cadastrar-cpf", { body: { cpf, user_id: data.user.id } }); } catch (_) {}
       }
-
       if (data.session) {
         usr = data.user;
         msg.textContent = "✅ Conta criada com sucesso!";
@@ -460,63 +431,18 @@ async function onLogin() {
   document.getElementById("authM").classList.add("hidden");
   const bAuth = document.getElementById("btnAuth");
   if (bAuth) bAuth.classList.add("hidden");
-  carregarTransacoes();
-  const bAdm = document.getElementById("btnAdminMenu");
-  if (bAdm) bAdm.classList.toggle("hidden", usr.email.toLowerCase() !== "danilogeh14@gmail.com");
   const n = usr.user_metadata?.full_name || usr.email;
   document.getElementById("hUsr").textContent = n;
-  const { data } = await db.from("gp_wallets").select("balance").eq("user_id", usr.id).maybeSingle();
-  const b = Number(data?.balance ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
-  document.getElementById("hBal").textContent = b;
-  document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${b}`;
+  if (db) {
+    const { data: w } = await db.from("gp_wallets").select("balance").eq("user_id", usr.id).maybeSingle();
+    const saldoFmt = Number(w?.balance ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    document.getElementById("hBal").textContent = saldoFmt;
+    document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${saldoFmt}`;
+  }
+  carregarTransacoes();
 }
 
-/* SUPERODD */
-const SUPER_ODD = {
-  id: "superodd_1",
-  h: "Inter de Milão",
-  a: "Lazio",
-  c: "SO",
-  lb: "SuperOdd: +0.5 Gols 1ºT",
-  oldOdd: 1.26,
-  o: 12.00,
-  maxStake: 5,
-  expiraEm: Date.now() + (5 * 60 + 48) * 60 * 1000
-};
-
-function selecionarSuperOdd() {
-  if (Date.now() > SUPER_ODD.expiraEm) {
-    alert("Esta SuperOdd já encerrou!");
-    return;
-  }
-  const idx = sel.findIndex(s => s.id === SUPER_ODD.id);
-  const btn = document.getElementById("soBtn");
-
-  if (idx >= 0) {
-    sel.splice(idx, 1);
-    if (btn) { btn.style.borderColor = "var(--bd)"; btn.style.background = "var(--cd)"; }
-  } else {
-    sel.push({
-      id: SUPER_ODD.id,
-      h: SUPER_ODD.h,
-      a: SUPER_ODD.a,
-      c: SUPER_ODD.c,
-      lb: SUPER_ODD.lb,
-      o: SUPER_ODD.o
-    });
-    if (btn) { btn.style.borderColor = "var(--gd)"; btn.style.background = "rgba(242,183,5,.15)"; }
-
-    const stkInp = document.getElementById("stk");
-    if (parseFloat(stkInp.value) > SUPER_ODD.maxStake) {
-      stkInp.value = SUPER_ODD.maxStake;
-      alert(`⚡ SuperOdd adicionada! O valor máximo permitido nesta promoção é R$ ${SUPER_ODD.maxStake.toFixed(2)}.`);
-    }
-  }
-  render();
-  slip();
-}
-
-/* JOGOS VIA EDGE FUNCTION FOOTBALL-DATA */
+/* JOGOS VIA EDGE FUNCTION */
 function badge(name, img) {
   if (img) return `<span class="crest"><img src="${img}" onerror="this.remove()"></span>`;
   return `<span class="crest">${(name || "?").slice(0, 2).toUpperCase()}</span>`;
@@ -524,9 +450,7 @@ function badge(name, img) {
 
 async function loadMatches(silencioso = false) {
   const list = document.getElementById("list");
-  if (!silencioso) {
-    list.innerHTML = '<div class="box">Carregando partidas reais da API...</div>';
-  }
+  if (!silencioso) list.innerHTML = '<div class="box">Carregando partidas reais da API...</div>';
   if (!getDb()) {
     games = [];
     document.getElementById("cntAll").textContent = "0";
@@ -545,7 +469,7 @@ async function loadMatches(silencioso = false) {
       a: m.away || m.awayTeam?.name || "",
       hc: m.homeCrest || m.homeTeam?.crest || "",
       ac: m.awayCrest || m.awayTeam?.crest || "",
-      dt: m.date || "Hoje",
+      dt: m.date || m.dt || "Hoje",
       lv: m.lv === true,
       hs: m.hs ?? null,
       as: m.as ?? null,
@@ -554,39 +478,27 @@ async function loadMatches(silencioso = false) {
 
     document.getElementById("cntAll").textContent = games.length;
     if (games.length === 0) {
-      if (!silencioso) list.innerHTML = '<div class="box">A API respondeu, mas não encontrou partidas para exibir.</div>';
+      if (!silencioso) list.innerHTML = '<div class="box">' + (data?.error ? data.error : 'A API respondeu, mas não encontrou partidas para exibir.') + '</div>';
       return;
     }
-
-    // Atualiza odds no boletim se algum jogo selecionado mudou de cotação ou travou
     sel = sel.filter(s => {
       const gAtual = games.find(x => x.id === s.id);
       if (!gAtual) return true;
       const novaOdd = gAtual.o[s.c];
-      if (!novaOdd) return false; // Remove do boletim se o mercado travou com cadeado
+      if (!novaOdd) return false;
       s.o = novaOdd;
       return true;
     });
-
     render();
     slip();
   } catch (e) {
     if (silencioso) return;
-    console.error("Erro ao carregar partidas:", e);
     games = [];
     document.getElementById("cntAll").textContent = "0";
     const mensagem = String(e.message || e).replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    list.innerHTML = `
-      <div class="box">
-        <strong style="color:var(--rd)">Não foi possível carregar os jogos reais.</strong>
-        <p style="font-size:12px;color:var(--mt);margin-top:8px">Erro retornado pelo Supabase:</p>
-        <p style="font-size:12px;margin-top:6px;overflow-wrap:anywhere">${mensagem}</p>
-        <button class="btn-gd" style="margin-top:12px" onclick="loadMatches()">Tentar novamente</button>
-      </div>
-    `;
+    list.innerHTML = `<div class="box"><strong style="color:var(--rd)">Não foi possível carregar os jogos reais.</strong><p style="font-size:12px;color:var(--mt);margin-top:8px">${mensagem}</p><button class="btn-gd" style="margin-top:12px" onclick="loadMatches()">Tentar novamente</button></div>`;
   }
 }
-
 let mk = "1X2";
 function setMk(m, el) {
   mk = m;
@@ -632,9 +544,7 @@ function render() {
           <div class="odds" style="grid-template-columns:repeat(${cols.length},1fr)">
             ${cols.map(x => {
               const val = m.o[x.c];
-              if (!val) {
-                return `<button class="odd" disabled style="opacity:.4;cursor:not-allowed"><small>${x.lbl}</small><strong>🔒</strong></button>`;
-              }
+              if (!val) return `<button class="odd" disabled style="opacity:.4;cursor:not-allowed"><small>${x.lbl}</small><strong>🔒</strong></button>`;
               return `<button class="odd ${sel.some(s => s.id === m.id && s.c === x.c) ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${val})"><small>${x.lbl}</small><strong>${Number(val).toFixed(2)}</strong></button>`;
             }).join("")}
           </div>
@@ -648,59 +558,13 @@ function pick(id, c, o) {
   const m = games.find(x => x.id === id);
   if (!m) return;
   const nomes = {
-    "1": m.h,
-    "X": "Empate",
-    "2": m.a,
-    "1X": `${m.h} ou Empate`,
-    "12": `${m.h} ou ${m.a}`,
-    "X2": `Empate ou ${m.a}`,
-    "O2.5": "Mais de 2.5 Gols",
-    "U2.5": "Menos de 2.5 Gols",
-    "O1.5": "Mais de 1.5 Gols",
-    "U1.5": "Menos de 1.5 Gols",
-    "GG": "Ambas Marcam: Sim",
-    "NG": "Ambas Marcam: Não"
+    "1": m.h, "X": "Empate", "2": m.a,
+    "1X": `${m.h} ou Empate`, "12": `${m.h} ou ${m.a}`, "X2": `Empate ou ${m.a}`,
+    "O2.5": "Mais de 2.5 Gols", "U2.5": "Menos de 2.5 Gols",
+    "O1.5": "Mais de 1.5 Gols", "U1.5": "Menos de 1.5 Gols",
+    "GG": "Ambas Marcam: Sim", "NG": "Ambas Marcam: Não"
   };
   const lb = nomes[c] || c;
-  const i = sel.findIndex(s => s.id === id);
-  if (i >= 0) {
-    if (sel[i].c === c) sel.splice(i, 1);
-    else sel[i] = { id, h: m.h, a: m.a, c, lb, o };
-  } else {
-    sel.push({ id, h: m.h, a: m.a, c, lb, o });
-  }
-  render();
-  slip();
-}
-
-function pick(id, c, o) {
-  const m = games.find(x => x.id === id);
-  if (!m) return;
-  const nomes = {
-    "1": m.h,
-    "X": "Empate",
-    "2": m.a,
-    "O2.5": "Mais de 2.5 Gols",
-    "U2.5": "Menos de 2.5 Gols",
-    "GG": "Ambas Marcam: Sim",
-    "NG": "Ambas Marcam: Não"
-  };
-  const lb = nomes[c] || c;
-  const i = sel.findIndex(s => s.id === id);
-  if (i >= 0) {
-    if (sel[i].c === c) sel.splice(i, 1);
-    else sel[i] = { id, h: m.h, a: m.a, c, lb, o };
-  } else {
-    sel.push({ id, h: m.h, a: m.a, c, lb, o });
-  }
-  render();
-  slip();
-}
-/* BOLETIM E APOSTAS */
-function pick(id, c, o) {
-  const m = games.find(x => x.id === id);
-  if (!m) return;
-  const lb = c === "1" ? m.h : c === "X" ? "Empate" : m.a;
   const i = sel.findIndex(s => s.id === id);
   if (i >= 0) {
     if (sel[i].c === c) sel.splice(i, 1);
@@ -744,19 +608,11 @@ async function saveT() {
     document.getElementById("authM").classList.remove("hidden");
     return;
   }
-
   const v = parseFloat(document.getElementById("stk").value) || 0;
   if (v < 1) return alert("O valor mínimo da aposta é R$ 1,00.");
 
-  const temSuperOdd = sel.some(s => s.id === SUPER_ODD.id);
-  if (temSuperOdd) {
-    if (sel.length > 1) return alert("⚠️ A SuperOdd não pode ser combinada com outros jogos. Deixe apenas ela no boletim.");
-    if (v > SUPER_ODD.maxStake) return alert(`⚠️ O valor máximo para apostar na SuperOdd é R$ ${SUPER_ODD.maxStake.toFixed(2)}.`);
-  }
-
   const { data: wallet } = await db.from("gp_wallets").select("balance").eq("user_id", usr.id).maybeSingle();
   const atual = Number(wallet?.balance ?? 0);
-
   if (v > atual) {
     alert(`Saldo insuficiente (R$ ${atual.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}). Faça um depósito PIX!`);
     openPix();
@@ -778,35 +634,20 @@ async function saveT() {
   document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${saldoFmt}`;
 
   await db.from("gp_tickets").insert({
-    ticket_code: code,
-    user_id: usr.id,
-    stake: v,
-    total_odd: Number(od.toFixed(2)),
-    potential_return: Number(ret.toFixed(2)),
-    selections: selecoes,
-    status: "open"
+    ticket_code: code, user_id: usr.id, stake: v,
+    total_odd: Number(od.toFixed(2)), potential_return: Number(ret.toFixed(2)),
+    selections: selecoes, status: "open"
   });
 
   carregarTransacoes();
-
   sel = [];
-  const btnSo = document.getElementById("soBtn");
-  if (btnSo) { btnSo.style.borderColor = "var(--bd)"; btnSo.style.background = "var(--cd)"; }
   render();
   slip();
   alert(`✅ Bilhete ${code} confirmado! Novo saldo: R$ ${saldoFmt}`);
   go("history");
 }
 
-async function showH() {
-  const box = document.getElementById("hist");
-  if (!usr) {
-    box.innerHTML = "Faça login para visualizar seus bilhetes.";
-    return;
-  }
-  box.innerHTML = "Carregando bilhetes...";
-
-  /* CONFERÊNCIA AUTOMÁTICA DE BILHETES */
+/* CONFERÊNCIA AUTOMÁTICA DE BILHETES */
 function avaliarPalpite(selecao, jogo) {
   if (!jogo || jogo.status !== "FINISHED" || jogo.hs === null || jogo.as === null) return "pending";
   const h = Number(jogo.hs), a = Number(jogo.as), total = h + a;
@@ -865,6 +706,8 @@ async function conferirMeusBilhetes(avisar = false) {
     await db.from("gp_wallets").update({ balance: novoSaldo }).eq("user_id", usr.id);
     const fmt = novoSaldo.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
     document.getElementById("hBal").textContent = fmt;
+    const n = usr.user_metadata?.full_name || usr.email;
+    document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${fmt}`;
     carregarTransacoes();
   }
   if (atualizados > 0) {
@@ -874,6 +717,15 @@ async function conferirMeusBilhetes(avisar = false) {
     alert("Nenhum jogo dos seus bilhetes finalizou ainda.");
   }
 }
+async function showH() {
+  const box = document.getElementById("hist");
+  if (!usr) {
+    box.innerHTML = "Faça login para visualizar seus bilhetes.";
+    return;
+  }
+  box.innerHTML = "Carregando bilhetes...";
+  await conferirMeusBilhetes(false);
+
   let lista = [];
   if (db) {
     const { data } = await db.from("gp_tickets")
@@ -924,9 +776,7 @@ function go(v, el) {
 }
 
 async function logout() {
-  if (db) {
-    try { await db.auth.signOut(); } catch (_) {}
-  }
+  if (db) { try { await db.auth.signOut(); } catch (_) {} }
   usr = null;
   document.getElementById("hUsr").textContent = "Entrar";
   document.getElementById("hBal").textContent = "0,00";
@@ -940,6 +790,7 @@ async function logout() {
   const bAdm = document.getElementById("btnAdminMenu");
   if (bAdm) bAdm.classList.add("hidden");
 }
+
 /* HISTÓRICO DE TRANSAÇÕES */
 let txCache = [];
 let txFiltro = "all";
@@ -954,22 +805,17 @@ function filtrarTx(tipo, el) {
 function renderTransacoes() {
   const box = document.getElementById("txList");
   if (!box) return;
-
   const filtradas = txCache.filter(t => {
     if (txFiltro === "dep") return t.cat === "dep";
     if (txFiltro === "saq") return t.cat === "saq";
     return true;
   });
-
   if (!filtradas.length) {
     box.innerHTML = "Nenhuma transação encontrada neste filtro.";
     return;
   }
-
   box.innerHTML = filtradas.map(t => {
-    let cor = "var(--gd)";
-    let lblStatus = "Pendente";
-
+    let cor = "var(--gd)", lblStatus = "Pendente";
     if (t.cat === "dep") {
       cor = t.status === "paid" ? "#52c41a" : "var(--gd)";
       lblStatus = t.status === "paid" ? "Concluído" : "Aguardando PIX";
@@ -978,13 +824,11 @@ function renderTransacoes() {
       else if (t.status === "rejected" || t.status === "canceled") { cor = "var(--rd)"; lblStatus = "Recusado"; }
       else { cor = "var(--gd)"; lblStatus = "Em análise"; }
     } else if (t.cat === "win") {
-      cor = "#52c41a";
-      lblStatus = "Prêmio Pago";
+      cor = "#52c41a"; lblStatus = "Prêmio Pago";
     } else if (t.cat === "bet") {
       cor = t.status === "lost" ? "var(--rd)" : "var(--mt)";
       lblStatus = t.status === "won" ? "Ganhou" : (t.status === "lost" ? "Perdido" : "Em aberto");
     }
-
     const dataFmt = t.dt.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     return `<div class="slip-it" style="display:flex;justify-content:space-between;align-items:center">
       <div>
@@ -1005,32 +849,22 @@ async function carregarTransacoes() {
     document.getElementById("totSaq").textContent = "R$ 0,00";
     return;
   }
-
   box.innerHTML = "Carregando transações...";
-
   const [{ data: deps }, { data: wds }, { data: tks }] = await Promise.all([
     db.from("gp_deposits").select("amount,status,created_at").eq("user_id", usr.id).order("created_at", { ascending: false }).limit(50),
     db.from("gp_withdrawals").select("amount,pix_key,status,created_at").eq("user_id", usr.id).order("created_at", { ascending: false }).limit(50),
     db.from("gp_tickets").select("ticket_code,stake,potential_return,status,created_at").eq("user_id", usr.id).order("created_at", { ascending: false }).limit(50)
   ]);
-
   const totalDep = (deps || []).filter(d => d.status === "paid").reduce((s, d) => s + Number(d.amount || 0), 0);
   const totalSaq = (wds || []).filter(w => w.status === "paid" || w.status === "approved").reduce((s, w) => s + Number(w.amount || 0), 0);
-
   document.getElementById("totDep").textContent = "R$ " + totalDep.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
   document.getElementById("totSaq").textContent = "R$ " + totalSaq.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
 
   const movApostas = (tks || []).flatMap(t => {
     const dtBase = new Date(t.created_at);
-    const items = [{
-      cat: "bet", positivo: false, tipo: "Aposta Esportiva",
-      valor: Number(t.stake || 0), status: t.status, dt: dtBase, detalhe: t.ticket_code
-    }];
+    const items = [{ cat: "bet", positivo: false, tipo: "Aposta Esportiva", valor: Number(t.stake || 0), status: t.status, dt: dtBase, detalhe: t.ticket_code }];
     if (t.status === "won") {
-      items.push({
-        cat: "win", positivo: true, tipo: "Prêmio Bilhete",
-        valor: Number(t.potential_return || 0), status: "paid", dt: new Date(dtBase.getTime() + 1000), detalhe: t.ticket_code
-      });
+      items.push({ cat: "win", positivo: true, tipo: "Prêmio Bilhete", valor: Number(t.potential_return || 0), status: "paid", dt: new Date(dtBase.getTime() + 1000), detalhe: t.ticket_code });
     }
     return items;
   });
@@ -1045,10 +879,8 @@ async function carregarTransacoes() {
     box.innerHTML = "Nenhuma transação registrada ainda.";
     return;
   }
-
   renderTransacoes();
 }
-
 /* SAQUE VIA RPC */
 async function openSaque() {
   if (!usr) {
@@ -1059,7 +891,6 @@ async function openSaque() {
   document.getElementById("saqueMsg").textContent = "";
   document.getElementById("saqueValor").value = "";
   document.getElementById("saqueM").classList.remove("hidden");
-
   if (db) {
     const { data } = await db.from("gp_wallets").select("balance").eq("user_id", usr.id).maybeSingle();
     const saldo = Number(data?.balance ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
@@ -1067,42 +898,24 @@ async function openSaque() {
   }
 }
 
-function closeSaque() {
-  document.getElementById("saqueM").classList.add("hidden");
-}
+function closeSaque() { document.getElementById("saqueM").classList.add("hidden"); }
 
 async function solicitarSaque() {
   if (!db || !usr) return;
   const chave = document.getElementById("saqueChave").value.trim();
   const valor = parseFloat(document.getElementById("saqueValor").value);
   const msg = document.getElementById("saqueMsg");
-
-  if (!chave) {
-    msg.textContent = "Informe sua chave PIX.";
-    return;
-  }
-  if (!valor || valor < 10) {
-    msg.textContent = "O valor mínimo para saque é R$ 10,00.";
-    return;
-  }
-
+  if (!chave) { msg.textContent = "Informe sua chave PIX."; return; }
+  if (!valor || valor < 10) { msg.textContent = "O valor mínimo para saque é R$ 10,00."; return; }
   msg.textContent = "Processando solicitação...";
-
-  const { data, error } = await db.rpc("solicitar_saque_pix", {
-    p_pix_key: chave,
-    p_amount: valor
-  });
-
-  if (error) {
-    msg.textContent = "❌ " + error.message;
-    return;
-  }
-
+  const { data, error } = await db.rpc("solicitar_saque_pix", { p_pix_key: chave, p_amount: valor });
+  if (error) { msg.textContent = "❌ " + error.message; return; }
   msg.textContent = "✅ " + data;
   await onLogin();
   await carregarTransacoes();
   setTimeout(closeSaque, 1500);
 }
+
 /* SLOTS */
 async function girarSlot() {
   if (!usr) {
@@ -1114,13 +927,10 @@ async function girarSlot() {
   const msg = document.getElementById("slotMsg");
   const btn = document.getElementById("btnSpin");
   if (bet < 1) { msg.textContent = "Aposta mínima: R$ 1,00"; return; }
-
   const atual = parseFloat(document.getElementById("hBal").textContent.replace(/\./g, "").replace(",", ".")) || 0;
   if (bet > atual) { msg.textContent = "Saldo insuficiente!"; return; }
-
   btn.disabled = true;
   msg.textContent = "Girando...";
-
   const itens = [
     { s: "🍒", m: 2 }, { s: "🍒", m: 2 }, { s: "🍒", m: 2 },
     { s: "🔔", m: 3 }, { s: "🔔", m: 3 },
@@ -1129,21 +939,16 @@ async function girarSlot() {
   const sortear = () => itens[Math.floor(Math.random() * itens.length)];
   const g = Array.from({ length: 9 }, sortear);
   document.getElementById("slotGrid").innerHTML = g.map(x => `<div>${x.s}</div>`).join("");
-
   let premio = 0;
   [[0, 1, 2], [3, 4, 5], [6, 7, 8]].forEach(([a, b, c]) => {
     if (g[a].s === g[b].s && g[b].s === g[c].s) premio += bet * g[a].m;
   });
-
   const novo = Number((atual - bet + premio).toFixed(2));
   const f = novo.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
   document.getElementById("hBal").textContent = f;
   const n = usr.user_metadata?.full_name || usr.email;
   document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${f}`;
-  if (db) {
-    try { await db.from("gp_wallets").update({ balance: novo }).eq("user_id", usr.id); } catch (_) {}
-  }
-
+  if (db) { try { await db.from("gp_wallets").update({ balance: novo }).eq("user_id", usr.id); } catch (_) {} }
   msg.textContent = premio > 0 ? `🎉 GANHOU R$ ${premio.toFixed(2)}!` : `Não foi dessa vez. Tente novamente!`;
   btn.disabled = false;
 }
@@ -1152,10 +957,7 @@ async function girarSlot() {
 let cliquesLogo = 0;
 function toqueLogo() {
   cliquesLogo++;
-  if (cliquesLogo >= 5) {
-    cliquesLogo = 0;
-    go("admin");
-  }
+  if (cliquesLogo >= 5) { cliquesLogo = 0; go("admin"); }
   setTimeout(() => { cliquesLogo = 0; }, 3000);
 }
 
@@ -1165,29 +967,17 @@ async function carregarAdmin() {
   const area = document.getElementById("admArea");
   const lista = document.getElementById("admPixList");
   if (!senha) { msg.textContent = "Digite a senha de administrador."; return; }
-
   msg.textContent = "Verificando acesso...";
   const { data, error } = await db.rpc("admin_listar_pix", { p_senha: senha });
-
-  if (error) {
-    area.classList.add("hidden");
-    msg.textContent = "Senha incorreta ou erro: " + error.message;
-    return;
-  }
-
+  if (error) { area.classList.add("hidden"); msg.textContent = "Senha incorreta ou erro: " + error.message; return; }
   area.classList.remove("hidden");
   msg.textContent = "✅ Painel liberado!";
-
   lista.innerHTML = data.length ? data.map(d => `
     <div class="slip-it" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <div>
-        <strong>R$ ${Number(d.amount).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong>
-        <small style="display:block;color:var(--mt)">${d.email || "Usuário"} · TXID: ${d.txid}</small>
-      </div>
+      <div><strong>R$ ${Number(d.amount).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong><small style="display:block;color:var(--mt)">${d.email || "Usuário"} · TXID: ${d.txid}</small></div>
       <button class="btn-gd" onclick="aprovarPixAdmin('${d.txid}')">Aprovar</button>
     </div>
   `).join("") : "Nenhum depósito pendente no momento.";
-
   carregarSaquesAdmin();
   carregarBilhetesAdmin();
 }
@@ -1205,7 +995,6 @@ async function enviarBonusAdmin() {
   const email = document.getElementById("admMail").value.trim();
   const valor = parseFloat(document.getElementById("admBonusVal").value);
   if (!email || !valor || valor <= 0) { alert("Preencha o e-mail e um valor válido."); return; }
-
   const { data, error } = await db.rpc("admin_dar_bonus", { p_email: email, p_valor: valor, p_senha: senha });
   if (error) { alert("Erro: " + error.message); return; }
   alert(data);
@@ -1218,7 +1007,6 @@ async function carregarSaquesAdmin() {
   if (!lista) return;
   const { data, error } = await db.rpc("admin_listar_saques", { p_senha: senha });
   if (error) { lista.innerHTML = "Erro: " + error.message; return; }
-
   lista.innerHTML = data && data.length ? data.map(w => `
     <div class="slip-it">
       <div class="slip-top"><span>R$ ${Number(w.amount).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</span><span style="color:var(--gd)">${w.email || "Usuário"}</span></div>
@@ -1246,7 +1034,6 @@ async function carregarBilhetesAdmin() {
   if (!lista) return;
   const { data, error } = await db.rpc("admin_listar_bilhetes", { p_senha: senha });
   if (error) { lista.innerHTML = "Erro: " + error.message; return; }
-
   lista.innerHTML = data && data.length ? data.map(t => `
     <div class="slip-it">
       <div class="slip-top"><span>${t.ticket_code} · ${t.email || "Usuário"}</span><span style="color:var(--gd)">Retorno: R$ ${Number(t.potential_return).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</span></div>
