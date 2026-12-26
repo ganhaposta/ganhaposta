@@ -675,7 +675,7 @@ async function conferirMeusBilhetes(avisar = false) {
     if (avisar) alert("Você não possui bilhetes em aberto.");
     return;
   }
-  const { data: resApi, error } = await db.functions.invoke("football-v2", { body: { action: "results" } });
+  const { data: resApi, error } = await db.functions.invoke("football-v3", { body: { action: "results" } });
   if (error) {
     if (avisar) alert("Erro ao consultar placares: " + error.message);
     return;
