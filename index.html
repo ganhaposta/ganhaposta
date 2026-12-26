@@ -299,7 +299,9 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 let db = null;
 function getDb() {
   if (!db && window.supabase) {
-    db = window.supabase.createClient("https://supabase.co", "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK");
+    const idBanco = "dollhcannmgyjvidkjen";
+    const endereco = "https://" + idBanco + ".supabase.co";
+    db = window.supabase.createClient(endereco, "sb_publishable_Iifc8FeeLtaJv7yw_Yl9_w_n4VnrFRK");
   }
   return db;
 }
