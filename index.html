@@ -606,7 +606,13 @@ function render() {
             </div>
           </div>
           <div class="odds" style="grid-template-columns:repeat(${cols.length},1fr)">
-            ${cols.map(x => `<button class="odd ${sel.some(s => s.id === m.id && s.c === x.c) ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${m.o[x.c]})"><small>${x.lbl}</small><strong>${Number(m.o[x.c]).toFixed(2)}</strong></button>`).join("")}
+            ${cols.map(x => {
+  const val = m.o[x.c];
+  if (!val) {
+    return `<button class="odd" disabled style="opacity:.4;cursor:not-allowed"><small>${x.lbl}</small><strong>🔒</strong></button>`;
+  }
+  return `<button class="odd ${sel.some(s => s.id === m.id && s.c === x.c) ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${val})"><small>${x.lbl}</small><strong>${Number(val).toFixed(2)}</strong></button>`;
+}).join("")}
           </div>
         </div>
       `).join("")}
