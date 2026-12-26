@@ -806,6 +806,74 @@ async function showH() {
   }
   box.innerHTML = "Carregando bilhetes...";
 
+  /* CONFERÊNCIA AUTOMÁTICA DE BILHETES */
+function avaliarPalpite(selecao, jogo) {
+  if (!jogo || jogo.status !== "FINISHED" || jogo.hs === null || jogo.as === null) return "pending";
+  const h = Number(jogo.hs), a = Number(jogo.as), total = h + a;
+  switch (selecao.c) {
+    case "1": return h > a ? "won" : "lost";
+    case "X": return h === a ? "won" : "lost";
+    case "2": return a > h ? "won" : "lost";
+    case "1X": return h >= a ? "won" : "lost";
+    case "12": return h !== a ? "won" : "lost";
+    case "X2": return a >= h ? "won" : "lost";
+    case "O2.5": return total > 2.5 ? "won" : "lost";
+    case "U2.5": return total < 2.5 ? "won" : "lost";
+    case "O1.5": return total > 1.5 ? "won" : "lost";
+    case "U1.5": return total < 1.5 ? "won" : "lost";
+    case "GG": return (h > 0 && a > 0) ? "won" : "lost";
+    case "NG": return (h === 0 || a === 0) ? "won" : "lost";
+    default: return "pending";
+  }
+}
+
+async function conferirMeusBilhetes(avisar = false) {
+  if (!db || !usr) return;
+  const { data: abertos } = await db.from("gp_tickets").select("*").eq("user_id", usr.id).eq("status", "open");
+  if (!abertos || !abertos.length) {
+    if (avisar) alert("Você não possui bilhetes em aberto.");
+    return;
+  }
+  const { data: resApi, error } = await db.functions.invoke("football-v2", { body: { action: "results" } });
+  if (error) {
+    if (avisar) alert("Erro ao consultar placares: " + error.message);
+    return;
+  }
+  const mapa = {};
+  (resApi?.matches || []).forEach(m => { mapa[String(m.id)] = m; });
+
+  let atualizados = 0, premioTotal = 0;
+  for (const b of abertos) {
+    let perdeu = false, pendente = false;
+    for (const s of (b.selections || [])) {
+      const r = avaliarPalpite(s, mapa[String(s.id)]);
+      if (r === "lost") { perdeu = true; break; }
+      if (r === "pending") pendente = true;
+    }
+    const novoSt = perdeu ? "lost" : (!pendente && b.selections?.length ? "won" : null);
+    if (novoSt) {
+      const { error: errUpd } = await db.from("gp_tickets").update({ status: novoSt }).eq("ticket_code", b.ticket_code).eq("status", "open");
+      if (!errUpd) {
+        atualizados++;
+        if (novoSt === "won") premioTotal += Number(b.potential_return || 0);
+      }
+    }
+  }
+  if (premioTotal > 0) {
+    const { data: w } = await db.from("gp_wallets").select("balance").eq("user_id", usr.id).maybeSingle();
+    const novoSaldo = Number((Number(w?.balance || 0) + premioTotal).toFixed(2));
+    await db.from("gp_wallets").update({ balance: novoSaldo }).eq("user_id", usr.id);
+    const fmt = novoSaldo.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    document.getElementById("hBal").textContent = fmt;
+    carregarTransacoes();
+  }
+  if (atualizados > 0) {
+    showH();
+    if (avisar) alert(`✅ ${atualizados} bilhete(s) atualizado(s)!` + (premioTotal > 0 ? ` Prêmio de R$ ${premioTotal.toFixed(2)} pago!` : ""));
+  } else if (avisar) {
+    alert("Nenhum jogo dos seus bilhetes finalizou ainda.");
+  }
+}
   let lista = [];
   if (db) {
     const { data } = await db.from("gp_tickets")
