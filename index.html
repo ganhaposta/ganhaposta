@@ -567,25 +567,46 @@ async function loadMatches() {
   }
 }
 
+let mk = "1X2";
+function setMk(m, el) {
+  mk = m;
+  document.querySelectorAll(".mk-flt").forEach(x => x.classList.remove("active"));
+  if (el) el.classList.add("active");
+  render();
+}
+
 function render() {
   const q = (document.getElementById("q").value || "").toLowerCase();
   const f = games.filter(m => (ct === "Todas" || m.ct.includes(ct)) && (!q || m.h.toLowerCase().includes(q) || m.a.toLowerCase().includes(q)) && (sc !== "live" || m.lv));
   const g = {};
   f.forEach(m => (g[m.lg] ??= []).push(m));
+
+  const cols = mk === "1X2"
+    ? [{ c: "1", lbl: "1" }, { c: "X", lbl: "X" }, { c: "2", lbl: "2" }]
+    : mk === "GOLS"
+      ? [{ c: "O2.5", lbl: "+2.5" }, { c: "U2.5", lbl: "-2.5" }]
+      : [{ c: "GG", lbl: "Sim" }, { c: "NG", lbl: "Não" }];
+
   document.getElementById("list").innerHTML = Object.entries(g).map(([lg, ms]) => `
     <div class="lg">
       <div class="lg-h">🏆 ${lg}</div>
       ${ms.map(m => `
         <div class="m-row ${m.lv ? "is-live" : ""}">
-          <div>
+          <div style="flex:1">
             <div class="m-dt ${m.lv ? "live" : ""}">${m.lv ? '<span class="live-dot"></span>' : ""}${m.dt}</div>
             <div class="m-tm">
-              <div class="tm-line">${badge(m.h, m.hc)}<span>${m.h}</span></div>
-              <div class="tm-line">${badge(m.a, m.ac)}<span>${m.a}</span></div>
+              <div class="tm-line" style="justify-content:space-between">
+                <div style="display:flex;align-items:center;gap:8px">${badge(m.h, m.hc)}<span>${m.h}</span></div>
+                ${m.hs !== null ? `<strong style="color:var(--gd);font-size:14px">${m.hs}</strong>` : ""}
+              </div>
+              <div class="tm-line" style="justify-content:space-between">
+                <div style="display:flex;align-items:center;gap:8px">${badge(m.a, m.ac)}<span>${m.a}</span></div>
+                ${m.as !== null ? `<strong style="color:var(--gd);font-size:14px">${m.as}</strong>` : ""}
+              </div>
             </div>
           </div>
-          <div class="odds">
-            ${["1", "X", "2"].map(c => `<button class="odd ${sel.some(s => s.id === m.id && s.c === c) ? "sel" : ""}" onclick="pick('${m.id}','${c}',${m.o[c]})"><small>${c}</small><strong>${Number(m.o[c]).toFixed(2)}</strong></button>`).join("")}
+          <div class="odds" style="grid-template-columns:repeat(${cols.length},1fr)">
+            ${cols.map(x => `<button class="odd ${sel.some(s => s.id === m.id && s.c === x.c) ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${m.o[x.c]})"><small>${x.lbl}</small><strong>${Number(m.o[x.c]).toFixed(2)}</strong></button>`).join("")}
           </div>
         </div>
       `).join("")}
@@ -593,6 +614,29 @@ function render() {
   `).join("") || '<div class="box">Nenhum jogo encontrado.</div>';
 }
 
+function pick(id, c, o) {
+  const m = games.find(x => x.id === id);
+  if (!m) return;
+  const nomes = {
+    "1": m.h,
+    "X": "Empate",
+    "2": m.a,
+    "O2.5": "Mais de 2.5 Gols",
+    "U2.5": "Menos de 2.5 Gols",
+    "GG": "Ambas Marcam: Sim",
+    "NG": "Ambas Marcam: Não"
+  };
+  const lb = nomes[c] || c;
+  const i = sel.findIndex(s => s.id === id);
+  if (i >= 0) {
+    if (sel[i].c === c) sel.splice(i, 1);
+    else sel[i] = { id, h: m.h, a: m.a, c, lb, o };
+  } else {
+    sel.push({ id, h: m.h, a: m.a, c, lb, o });
+  }
+  render();
+  slip();
+}
 /* BOLETIM E APOSTAS */
 function pick(id, c, o) {
   const m = games.find(x => x.id === id);
