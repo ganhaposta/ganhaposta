@@ -97,6 +97,22 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .btn-dep-green{width:100%;background:#00a859;color:#fff;border:0;border-radius:10px;padding:13px;font-size:14px;font-weight:800}
 .slip-float{display:none;position:fixed;bottom:64px;left:12px;right:12px;background:linear-gradient(90deg,#f7c316,#dfa300);color:#111;border-radius:12px;padding:11px 15px;font-weight:800;font-size:12px;z-index:45;box-shadow:0 6px 20px rgba(0,0,0,.6);justify-content:space-between;align-items:center;cursor:pointer}
 @media(max-width:960px){.slip-float.show{display:flex}}
+  /* MICRO-ANIMAÇÕES PROFISSIONAIS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes btnShine{0%{left:-100%}20%{left:120%}100%{left:120%}}
+
+.lg,.slip-it,.bs-card{animation:fadeUp .24s ease-out both}
+.modal:not(.hidden) .mcard{animation:modalPop .2s cubic-bezier(.2,.9,.3,1) both}
+
+.odd{transition:transform .12s ease,background .18s ease,border-color .18s ease}
+.odd:active{transform:scale(.94)}
+
+.btn-gd{position:relative;overflow:hidden;transition:transform .12s ease,filter .15s ease}
+.btn-gd:active{transform:scale(.97)}
+.btn-gd::after{content:"";position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:btnShine 4.5s infinite}
+
+.tab,.chip,.side-btn,.bnav button{transition:all .16s ease}
 </style>
 </head>
 <body>
