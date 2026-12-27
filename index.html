@@ -623,6 +623,31 @@ function render() {
   `).join("") || '<div class="box">Nenhum jogo encontrado.</div>';
 }
 
+function toggleSlip(abrir) {
+  const box = document.getElementById("slipBox");
+  const bg = document.getElementById("slipBackdrop");
+  if (box) box.classList.toggle("open", abrir);
+  if (bg) bg.classList.toggle("open", abrir);
+}
+
+function setStake(val) {
+  document.getElementById("stk").value = Number(val).toFixed(2);
+  calc();
+}
+
+function tudoEm() {
+  const saldo = parseFloat(document.getElementById("hBal").textContent.replace(/\./g, "").replace(",", ".")) || 0;
+  document.getElementById("stk").value = saldo > 0 ? saldo.toFixed(2) : "1.00";
+  calc();
+}
+
+function limparBoletim() {
+  sel = [];
+  toggleSlip(false);
+  render();
+  slip();
+}
+
 function pick(id, c, o) {
   const m = games.find(x => x.id === id);
   if (!m) return;
@@ -635,61 +660,97 @@ function pick(id, c, o) {
   };
   const lb = nomes[c] || c;
   const i = sel.findIndex(s => s.id === id);
+  let adicionou = false;
+
   if (i >= 0) {
-    if (sel[i].c === c) sel.splice(i, 1);
-    else sel[i] = { id, h: m.h, a: m.a, c, lb, o };
+    if (sel[i].c === c) {
+      sel.splice(i, 1);
+    } else {
+      sel[i] = { id, h: m.h, a: m.a, c, lb, o, lv: m.lv, dt: m.dt };
+      adicionou = true;
+    }
   } else {
-    sel.push({ id, h: m.h, a: m.a, c, lb, o });
+    sel.push({ id, h: m.h, a: m.a, c, lb, o, lv: m.lv, dt: m.dt });
+    adicionou = true;
   }
+
   render();
   slip();
-}
-
-function setStake(val) {
-  document.getElementById("stk").value = val;
-  calc();
-}
-
-function limparBoletim() {
-  sel = [];
-  render();
-  slip();
+  if (adicionou && sel.length > 0) toggleSlip(true);
+  if (sel.length === 0) toggleSlip(false);
 }
 
 function slip() {
   const cnt = sel.length;
   document.getElementById("sCnt").textContent = cnt;
 
-  const badgeType = document.getElementById("sType");
-  const btnClear = document.getElementById("btnClearSlip");
-  if (badgeType) {
-    badgeType.classList.toggle("hidden", cnt === 0);
-    badgeType.textContent = cnt > 1 ? `Múltipla (${cnt})` : "Simples";
+  const pSimp = document.getElementById("pillSimples");
+  const pMult = document.getElementById("pillMultipla");
+  const btnClr = document.getElementById("btnClearSlip");
+  const bonusTxt = document.getElementById("bsBonusTxt");
+
+  if (pSimp) pSimp.classList.toggle("active", cnt <= 1);
+  if (pMult) pMult.classList.toggle("active", cnt > 1);
+  if (btnClr) btnClr.classList.toggle("hidden", cnt === 0);
+  if (bonusTxt) {
+    bonusTxt.innerHTML = cnt >= 2
+      ? `<b>Bônus de Múltipla ativado!</b> (${cnt} seleções)`
+      : `Adicione 2 resultados para ativar o <b>Bônus de Vitória</b>`;
   }
-  if (btnClear) btnClear.classList.toggle("hidden", cnt === 0);
 
   document.getElementById("sList").innerHTML = cnt
     ? sel.map((s, i) => `
-      <div class="slip-card">
-        <div class="slip-top" style="margin-bottom:3px">
-          <span style="color:#fff">${s.lb}</span>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="background:rgba(242,183,5,.15);color:var(--gd);padding:1px 6px;border-radius:5px">${Number(s.o).toFixed(2)}</span>
-            <span style="color:var(--rd);cursor:pointer;font-size:13px" onclick="sel.splice(${i},1);render();slip()">✕</span>
+      <div class="bs-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#9aa3b2">
+            ${s.lv ? `<span class="bs-live-tag">Ao vivo</span>` : ""}
+            <span>${s.h} - ${s.a}</span>
           </div>
+          <span style="color:#8e99ad;cursor:pointer;font-size:15px;line-height:1" onclick="sel.splice(${i},1);render();slip()">✕</span>
         </div>
-        <small style="color:var(--mt);display:block">${s.h} x ${s.a}</small>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <small style="display:block;font-size:10px;color:#8e99ad">Palpite selecionado</small>
+            <strong style="font-size:14px;color:#fff">${s.lb}</strong>
+          </div>
+          <strong style="font-size:16px;color:#38bdf8">${Number(s.o).toFixed(2)}</strong>
+        </div>
       </div>`).join("")
-    : '<div style="text-align:center;padding:14px 8px;border:1px dashed var(--bd);border-radius:8px;color:var(--mt)">Toque em uma odd nos jogos para montar seu bilhete.</div>';
+    : '<div style="text-align:center;padding:16px;color:#8e99ad;font-size:12px">Toque em uma odd para começar.</div>';
 
   calc();
 }
 
+let semSaldoBoletim = false;
 function calc() {
   const v = parseFloat(document.getElementById("stk").value) || 0;
   const od = sel.length ? sel.reduce((a, b) => a * b.o, 1) : 1;
   document.getElementById("tOdd").textContent = sel.length ? od.toFixed(2) : "1.00";
   document.getElementById("eRet").textContent = "R$ " + (sel.length ? v * od : 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const saldo = parseFloat(document.getElementById("hBal").textContent.replace(/\./g, "").replace(",", ".")) || 0;
+  const inpBox = document.getElementById("bsInpBox");
+  const errTxt = document.getElementById("bsErrTxt");
+  const btnAct = document.getElementById("btnConfirmSlip");
+
+  semSaldoBoletim = v > saldo;
+  if (inpBox) inpBox.classList.toggle("err", semSaldoBoletim);
+  if (errTxt) {
+    errTxt.textContent = semSaldoBoletim
+      ? `Dinheiro insuficiente na conta. Valor disponível ${saldo.toFixed(2)} BRL`
+      : "";
+  }
+  if (btnAct) {
+    if (semSaldoBoletim) {
+      btnAct.className = "btn-dep-green";
+      btnAct.textContent = "+ Faça um depósito";
+    } else {
+      btnAct.className = "btn-gd";
+      btnAct.style.width = "100%";
+      btnAct.style.padding = "13px";
+      btnAct.textContent = sel.length ? `Apostar · Retorno R$ ${(v * od).toFixed(2)}` : "Confirmar Bilhete";
+    }
+  }
 
   const flt = document.getElementById("slipFloat");
   if (flt) {
@@ -698,6 +759,14 @@ function calc() {
   }
 }
 
+function acaoBotaoBoletim() {
+  if (semSaldoBoletim) {
+    toggleSlip(false);
+    openPix();
+  } else {
+    saveT();
+  }
+}
 function loadPre() {
   if (!document.getElementById("preC").value.trim()) return;
   if (games.length >= 2) {
