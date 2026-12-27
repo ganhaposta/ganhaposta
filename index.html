@@ -625,6 +625,109 @@ function setMk(m, el) {
   render();
 }
 
+let matchDetalheId = null;
+let matchDetalheFiltro = "ALL";
+
+function abrirJogo(id) {
+  matchDetalheId = id;
+  matchDetalheFiltro = "ALL";
+  document.querySelectorAll(".md-flt").forEach((b, i) => b.classList.toggle("active", i === 0));
+  renderDetalheJogo();
+  go("match");
+}
+
+function filtrarMercadoJogo(tipo, el) {
+  matchDetalheFiltro = tipo;
+  document.querySelectorAll(".md-flt").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  renderDetalheJogo();
+}
+
+function renderDetalheJogo() {
+  const m = games.find(x => x.id === matchDetalheId);
+  if (!m) return go("sports");
+
+  document.getElementById("mdLeague").textContent = m.lg;
+  const dtEl = document.getElementById("mdDt");
+  dtEl.innerHTML = m.lv ? `<span class="live-dot"></span>${m.dt}` : m.dt;
+  dtEl.style.color = m.lv ? "var(--rd)" : "var(--mt)";
+
+  document.getElementById("mdTeams").innerHTML = `
+    <div class="tm-line" style="justify-content:space-between;margin-bottom:6px">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px">${badge(m.h, m.hc)}<span>${m.h}</span></div>
+      ${m.hs !== null ? `<strong style="color:var(--gd);font-size:16px">${m.hs}</strong>` : ""}
+    </div>
+    <div class="tm-line" style="justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px">${badge(m.a, m.ac)}<span>${m.a}</span></div>
+      ${m.as !== null ? `<strong style="color:var(--gd);font-size:16px">${m.as}</strong>` : ""}
+    </div>
+  `;
+
+  const grupos = [
+    {
+      cat: "MAIN",
+      titulo: "Resultado da partida",
+      opcoes: [
+        { c: "1", lbl: `1 · ${m.h}` },
+        { c: "X", lbl: "X · Empate" },
+        { c: "2", lbl: `2 · ${m.a}` }
+      ]
+    },
+    {
+      cat: "MAIN",
+      titulo: "Dupla chance",
+      opcoes: [
+        { c: "1X", lbl: "1X" },
+        { c: "12", lbl: "1 ou 2" },
+        { c: "X2", lbl: "X2" }
+      ]
+    },
+    {
+      cat: "GOALS",
+      titulo: "Total de Gols (2.5)",
+      opcoes: [
+        { c: "O2.5", lbl: "Mais de 2.5" },
+        { c: "U2.5", lbl: "Menos de 2.5" }
+      ]
+    },
+    {
+      cat: "GOALS",
+      titulo: "Total de Gols (1.5)",
+      opcoes: [
+        { c: "O1.5", lbl: "Mais de 1.5" },
+        { c: "U1.5", lbl: "Menos de 1.5" }
+      ]
+    },
+    {
+      cat: "GOALS",
+      titulo: "Ambas as equipes marcam",
+      opcoes: [
+        { c: "GG", lbl: "Sim" },
+        { c: "NG", lbl: "Não" }
+      ]
+    }
+  ];
+
+  const visiveis = grupos.filter(gr => matchDetalheFiltro === "ALL" || gr.cat === matchDetalheFiltro);
+
+  document.getElementById("mdMarkets").innerHTML = visiveis.map(gr => `
+    <div class="lg" style="margin-bottom:10px">
+      <div class="lg-h" style="display:flex;justify-content:space-between;align-items:center">
+        <span>⭐ ${gr.titulo}</span>
+        <span style="color:var(--mt)">^</span>
+      </div>
+      <div style="padding:10px;display:grid;grid-template-columns:repeat(${gr.opcoes.length},1fr);gap:6px">
+        ${gr.opcoes.map(x => {
+          const val = m.o[x.c];
+          if (!val) return `<button class="odd" disabled style="opacity:.4;cursor:not-allowed"><small>${x.lbl}</small><strong>🔒</strong></button>`;
+          const isSel = sel.some(s => s.id === m.id && s.c === x.c);
+          return `<button class="odd ${isSel ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${val})"><small>${x.lbl}</small><strong>${Number(val).toFixed(2)}</strong></button>`;
+        }).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
 function render() {
   const q = (document.getElementById("q").value || "").toLowerCase();
   const f = games.filter(m => (ct === "Todas" || m.ct.includes(ct)) && (!q || m.h.toLowerCase().includes(q) || m.a.toLowerCase().includes(q)) && (sc !== "live" || m.lv));
@@ -647,8 +750,11 @@ function render() {
       ${ms.map(m => `
         <div class="m-row ${m.lv ? "is-live" : ""}">
           <div style="flex:1">
-            <div class="m-dt ${m.lv ? "live" : ""}">${m.lv ? '<span class="live-dot"></span>' : ""}${m.dt}</div>
-            <div class="m-tm">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div class="m-dt ${m.lv ? "live" : ""}" style="margin-bottom:0">${m.lv ? '<span class="live-dot"></span>' : ""}${m.dt}</div>
+              <span style="font-size:11px;font-weight:800;color:var(--gd);cursor:pointer;padding:2px 6px;border-radius:6px;background:rgba(242,183,5,.1)" onclick="abrirJogo('${m.id}')">+9 mercados ›</span>
+            </div>
+            <div class="m-tm" style="cursor:pointer" onclick="abrirJogo('${m.id}')">
               <div class="tm-line" style="justify-content:space-between">
                 <div style="display:flex;align-items:center;gap:8px">${badge(m.h, m.hc)}<span>${m.h}</span></div>
                 ${m.hs !== null ? `<strong style="color:var(--gd);font-size:14px">${m.hs}</strong>` : ""}
@@ -670,6 +776,10 @@ function render() {
       `).join("")}
     </div>
   `).join("") || '<div class="box">Nenhum jogo encontrado.</div>';
+
+  if (document.getElementById("v-match")?.classList.contains("active")) {
+    renderDetalheJogo();
+  }
 }
 
 function toggleSlip(abrir) {
