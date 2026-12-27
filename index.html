@@ -1142,46 +1142,58 @@ async function showH() {
 }
 
 function abrirDetalhesBilhete(idx) {
-  const t = ticketsCache[idx];
+  const t = listaTicketsAtuais[idx];
   if (!t) return;
   ticketAtual = t;
 
-  document.getElementById("tmCode").textContent = t.id;
-  document.getElementById("tmDate").textContent = t.dt;
+  document.getElementById("tkCode").textContent = t.id;
+  document.getElementById("tkDate").textContent = t.dt;
 
-  const stEl = document.getElementById("tmStatus");
+  const badge = document.getElementById("tkBadge");
   if (t.st === "won") {
-    stEl.textContent = "GANHOU";
-    stEl.style.color = "#52c41a";
-    stEl.style.background = "rgba(82,196,26,.15)";
+    badge.textContent = "GANHOU";
+    badge.style.background = "rgba(82,196,26,.15)";
+    badge.style.color = "#52c41a";
   } else if (t.st === "lost") {
-    stEl.textContent = "PERDIDO";
-    stEl.style.color = "#ff5c5e";
-    stEl.style.background = "rgba(255,77,79,.15)";
+    badge.textContent = "PERDIDO";
+    badge.style.background = "rgba(255,77,79,.15)";
+    badge.style.color = "#ff4d4f";
   } else {
-    stEl.textContent = "EM ABERTO";
-    stEl.style.color = "var(--gd)";
-    stEl.style.background = "rgba(242,183,5,.15)";
+    badge.textContent = "EM ABERTO";
+    badge.style.background = "rgba(242,183,5,.15)";
+    badge.style.color = "#f2b705";
   }
 
-  document.getElementById("tmType").textContent = t.s.length > 1 ? `Múltipla (${t.s.length})` : "Simples";
-  document.getElementById("tmStake").textContent = "R$ " + Number(t.v).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
-  document.getElementById("tmOdd").textContent = t.od;
-  document.getElementById("tmReturn").textContent = "R$ " + Number(t.ret).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  document.getElementById("tkJogos").innerHTML = t.s.map(x => {
+    const stJ = t.st === "won" ? "won" : (x.res || "pending");
+    const corBorda = stJ === "won" ? "#52c41a" : (stJ === "lost" ? "#ff4d4f" : "#263044");
+    const selo = stJ === "won"
+      ? `<span style="color:#52c41a;font-size:11px;font-weight:800">✅ Acertou${x.placar ? " (" + x.placar + ")" : ""}</span>`
+      : (stJ === "lost"
+        ? `<span style="color:#ff4d4f;font-size:11px;font-weight:800">❌ Errou${x.placar ? " (" + x.placar + ")" : ""}</span>`
+        : `<span style="color:#f2b705;font-size:11px;font-weight:800">⏳ Aguardando</span>`);
 
-  document.getElementById("tmSelections").innerHTML = t.s.map(x => `
-    <div style="background:#21252f;border-radius:9px;padding:9px 11px;margin-bottom:7px;border:1px solid #2c3240">
-      <small style="display:block;font-size:11px;color:#9aa3b2;margin-bottom:3px">${x.h} x ${x.a}</small>
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong style="font-size:13px;color:#fff">${x.lb}</strong>
-        <strong style="font-size:14px;color:#38bdf8">${Number(x.o).toFixed(2)}</strong>
+    return `
+      <div style="background:#19202e;border:1px solid #263044;border-left:4px solid ${corBorda};border-radius:9px;padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <div style="font-size:11px;color:#9aa3b2">${x.h} x ${x.a}</div>
+          ${selo}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px">
+          <strong style="font-size:13px;color:#fff">${x.lb}</strong>
+          <strong style="font-size:14px;color:#38bdf8">${Number(x.o).toFixed(2)}</strong>
+        </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
+
+  document.getElementById("tkTipo").textContent = t.s.length > 1 ? `Múltipla (${t.s.length})` : "Simples";
+  document.getElementById("tkStake").textContent = "R$ " + Number(t.v).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  document.getElementById("tkOdd").textContent = Number(t.od).toFixed(2);
+  document.getElementById("tkRet").textContent = "R$ " + Number(t.ret).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
 
   document.getElementById("ticketM").classList.remove("hidden");
 }
-
 async function compartilharBilhete() {
   if (!ticketAtual) return;
 
