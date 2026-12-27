@@ -1819,6 +1819,29 @@ function mudarBanner(idx) {
   }
 }
 setInterval(() => mudarBanner(bannerIdx + 1), 4000);
+  function apostarSuperOddChelsea() {
+  const jogoApi = games.find(g =>
+    (g.h || "").toLowerCase().includes("chelsea") ||
+    (g.a || "").toLowerCase().includes("chelsea")
+  );
+  const matchId = jogoApi ? jogoApi.id : "sr:match:chelsea_3012";
+
+  sel = [{
+    id: matchId,
+    h: jogoApi ? jogoApi.h : "Ipswich Town",
+    a: jogoApi ? jogoApi.a : "Chelsea",
+    c: "SUPER_CHELSEA",
+    lb: "🔥 Super Odd: Chelsea marca 1+ Gol",
+    o: 12.00,
+    lv: false,
+    dt: "30/12 · 17:15"
+  }];
+
+  document.getElementById("stk").value = "5.00";
+  render();
+  slip();
+  toggleSlip(true);
+}
 /* INICIALIZAÇÃO */
 window.addEventListener("load", () => {
   getDb();
