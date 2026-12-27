@@ -1142,7 +1142,7 @@ async function showH() {
 }
 
 function abrirDetalhesBilhete(idx) {
-  const t = listaTicketsAtuais[idx];
+  const t = ticketsCache[idx];
   if (!t) return;
   ticketAtual = t;
 
