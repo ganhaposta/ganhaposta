@@ -1626,6 +1626,23 @@ async function responderSuporteAdmin(userId, email, idx) {
   alert("✅ " + data);
   carregarSuporteAdmin();
 }
+  /* CARROSSEL DE BANNERS */
+let bannerIdx = 0;
+function mudarBanner(idx) {
+  const track = document.getElementById("heroTrack");
+  const dots = document.getElementById("heroDots")?.children;
+  if (!track) return;
+  const total = track.children.length;
+  bannerIdx = (idx + total) % total;
+  track.style.transform = `translateX(-${bannerIdx * 100}%)`;
+  if (dots) {
+    Array.from(dots).forEach((d, i) => {
+      d.style.width = i === bannerIdx ? "18px" : "6px";
+      d.style.background = i === bannerIdx ? "var(--gd)" : "rgba(255,255,255,.45)";
+    });
+  }
+}
+setInterval(() => mudarBanner(bannerIdx + 1), 4000);
 /* INICIALIZAÇÃO */
 window.addEventListener("load", () => {
   getDb();
