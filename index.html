@@ -1008,7 +1008,12 @@ async function saveT() {
   }
   const v = parseFloat(document.getElementById("stk").value) || 0;
   if (v < 1) return alert("O valor mínimo da aposta é R$ 1,00.");
-
+  if (sel.some(s => s.c === "SUPER_CHELSEA")) {
+    if (v > 5) return alert("⚠️ O limite máximo para esta Super Odd é R$ 5,00!");
+    const { data: jaApostou } = await db.from("gp_tickets").select("selections").eq("user_id", usr.id);
+    const repetiu = (jaApostou || []).some(t => (t.selections || []).some(x => x.c === "SUPER_CHELSEA"));
+    if (repetiu) return alert("⚠️ Você já aproveitou esta Super Odd! Limite de 1 aposta por conta.");
+  }
   const { data: wallet } = await db.from("gp_wallets").select("balance").eq("user_id", usr.id).maybeSingle();
   const atual = Number(wallet?.balance ?? 0);
   if (v > atual) {
