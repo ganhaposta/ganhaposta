@@ -147,8 +147,15 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 
   <main>
     <section id="v-sports" class="view active">
-      <div class="hero" onclick="openPix()">
-        <img src="IMG_4144.png" alt="Bônus de 100% no depósito" style="width:100%;display:block">
+            <div class="hero" style="position:relative">
+        <div id="heroTrack" style="display:flex;transition:transform .45s ease;width:100%">
+          <img src="IMG_4144.png" onclick="openPix()" alt="Banner 1" style="width:100%;flex-shrink:0;display:block">
+          <img src="IMG_4375.png" onclick="openPix()" alt="Banner 2" style="width:100%;flex-shrink:0;display:block">
+        </div>
+        <div id="heroDots" style="position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px">
+          <span onclick="mudarBanner(0)" style="width:18px;height:5px;border-radius:99px;background:var(--gd);cursor:pointer;transition:all .2s"></span>
+          <span onclick="mudarBanner(1)" style="width:6px;height:5px;border-radius:99px;background:rgba(255,255,255,.45);cursor:pointer;transition:all .2s"></span>
+        </div>
       </div>
       <div class="srow"><input id="q" placeholder="Buscar jogos ou times..." oninput="render()"><button class="btn-dk" onclick="loadMatches()">↻</button></div>
       <div class="chips">
