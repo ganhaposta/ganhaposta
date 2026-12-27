@@ -70,6 +70,14 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .crest img{width:100%;height:100%;object-fit:contain}
 @media(max-width:960px){.wrap{grid-template-columns:1fr}.side{display:none}}
 @media(max-width:700px){.m-row{flex-direction:column;align-items:stretch}.odds{grid-template-columns:repeat(3,1fr)}.bnav{display:grid}}
+  /* MELHORIAS VISUAIS DO BOLETIM */
+.slip-card{background:linear-gradient(180deg,var(--cd),#151c29);border:1px solid var(--bd);border-left:3px solid var(--gd);border-radius:9px;padding:10px;margin-bottom:8px;font-size:12px}
+.slip-badge{background:rgba(242,183,5,.15);color:var(--gd);border:1px solid rgba(242,183,5,.35);font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;text-transform:uppercase}
+.stk-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0}
+.stk-presets button{background:var(--cd);border:1px solid var(--bd);color:#fff;border-radius:6px;padding:5px 0;font-size:11px;font-weight:700}
+.stk-presets button:hover{border-color:var(--gd);color:var(--gd)}
+.slip-float{display:none;position:fixed;bottom:64px;left:12px;right:12px;background:linear-gradient(90deg,#f7c316,#dfa300);color:#111;border-radius:10px;padding:10px 14px;font-weight:800;font-size:12px;z-index:45;box-shadow:0 6px 20px rgba(0,0,0,.6);justify-content:space-between;align-items:center;cursor:pointer}
+@media(max-width:960px){.slip-float.show{display:flex}}
 </style>
 </head>
 <body>
