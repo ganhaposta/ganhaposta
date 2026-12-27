@@ -545,7 +545,7 @@ function swAuth() {
 }
 
 async function doAuth() {
-  if (!db) { alert("Erro de conexão com o banco."); return; }
+  if (!getDb()) { alert("Erro de conexão com o banco."); return; }
   const email = document.getElementById("fMail").value.trim();
   const password = document.getElementById("fPass").value;
   const msg = document.getElementById("aMsg");
