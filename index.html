@@ -1495,7 +1495,7 @@ async function solicitarSaque() {
   const valor = parseFloat(document.getElementById("saqueValor").value);
   const msg = document.getElementById("saqueMsg");
   if (!chave) { msg.textContent = "Informe sua chave PIX."; return; }
-  if (!valor || valor < 10) { msg.textContent = "O valor mínimo para saque é R$ 10,00."; return; }
+  if (!valor || valor < 30) { msg.textContent = "O valor mínimo para saque é R$ 30,00."; return; }
   msg.textContent = "Processando solicitação...";
   const { data, error } = await db.rpc("solicitar_saque_pix", { p_pix_key: chave, p_amount: valor });
   if (error) { msg.textContent = "❌ " + error.message; return; }
