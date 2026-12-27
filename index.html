@@ -952,6 +952,8 @@ function calc() {
   const btnAct = document.getElementById("btnConfirmSlip");
 
   semSaldoBoletim = v > saldo;
+    const temSuperOdd = sel.some(s => s.c === "SUPER_CHELSEA");
+  if (temSuperOdd && v > 5) { document.getElementById("stk").value = "5.00"; return calc(); }
   if (inpBox) inpBox.classList.toggle("err", semSaldoBoletim);
   if (errTxt) {
     errTxt.textContent = semSaldoBoletim
