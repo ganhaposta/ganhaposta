@@ -585,9 +585,43 @@ function pick(id, c, o) {
   slip();
 }
 
+function setStake(val) {
+  document.getElementById("stk").value = val;
+  calc();
+}
+
+function limparBoletim() {
+  sel = [];
+  render();
+  slip();
+}
+
 function slip() {
-  document.getElementById("sCnt").textContent = sel.length;
-  document.getElementById("sList").innerHTML = sel.length ? sel.map((s, i) => `<div class="slip-it"><div class="slip-top"><span>${s.lb} (${Number(s.o).toFixed(2)})</span><span style="color:var(--rd);cursor:pointer" onclick="sel.splice(${i},1);render();slip()">✕</span></div><small style="color:var(--mt)">${s.h} x ${s.a}</small></div>`).join("") : "Selecione uma odd.";
+  const cnt = sel.length;
+  document.getElementById("sCnt").textContent = cnt;
+
+  const badgeType = document.getElementById("sType");
+  const btnClear = document.getElementById("btnClearSlip");
+  if (badgeType) {
+    badgeType.classList.toggle("hidden", cnt === 0);
+    badgeType.textContent = cnt > 1 ? `Múltipla (${cnt})` : "Simples";
+  }
+  if (btnClear) btnClear.classList.toggle("hidden", cnt === 0);
+
+  document.getElementById("sList").innerHTML = cnt
+    ? sel.map((s, i) => `
+      <div class="slip-card">
+        <div class="slip-top" style="margin-bottom:3px">
+          <span style="color:#fff">${s.lb}</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="background:rgba(242,183,5,.15);color:var(--gd);padding:1px 6px;border-radius:5px">${Number(s.o).toFixed(2)}</span>
+            <span style="color:var(--rd);cursor:pointer;font-size:13px" onclick="sel.splice(${i},1);render();slip()">✕</span>
+          </div>
+        </div>
+        <small style="color:var(--mt);display:block">${s.h} x ${s.a}</small>
+      </div>`).join("")
+    : '<div style="text-align:center;padding:14px 8px;border:1px dashed var(--bd);border-radius:8px;color:var(--mt)">Toque em uma odd nos jogos para montar seu bilhete.</div>';
+
   calc();
 }
 
@@ -596,6 +630,12 @@ function calc() {
   const od = sel.length ? sel.reduce((a, b) => a * b.o, 1) : 1;
   document.getElementById("tOdd").textContent = sel.length ? od.toFixed(2) : "1.00";
   document.getElementById("eRet").textContent = "R$ " + (sel.length ? v * od : 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const flt = document.getElementById("slipFloat");
+  if (flt) {
+    flt.classList.toggle("show", sel.length > 0);
+    document.getElementById("floatInfo").textContent = `🎟️ ${sel.length} ${sel.length > 1 ? "seleções" : "seleção"} · Cotação ${od.toFixed(2)}`;
+  }
 }
 
 function loadPre() {
