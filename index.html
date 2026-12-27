@@ -672,52 +672,17 @@ function avaliarPalpite(selecao, jogo) {
 
 async function conferirMeusBilhetes(avisar = false) {
   if (!db || !usr) return;
-  const { data: abertos } = await db.from("gp_tickets").select("*").eq("user_id", usr.id).eq("status", "open");
-  if (!abertos || !abertos.length) {
-    if (avisar) alert("Você não possui bilhetes em aberto.");
-    return;
-  }
-  const idsUnicos = [...new Set(abertos.flatMap(b => (b.selections || []).map(s => String(s.id))))];
   const { data: resApi, error } = await db.functions.invoke("football-v3", {
-    body: { action: "results", ids: idsUnicos }
+    body: { action: "results" }
   });
   if (error) {
     if (avisar) alert("Erro ao consultar placares: " + error.message);
     return;
   }
-  const mapa = {};
-  (resApi?.matches || []).forEach(m => { mapa[String(m.id)] = m; });
-
-  let atualizados = 0, premioTotal = 0;
-  for (const b of abertos) {
-    let perdeu = false, pendente = false;
-    for (const s of (b.selections || [])) {
-      const r = avaliarPalpite(s, mapa[String(s.id)]);
-      if (r === "lost") { perdeu = true; break; }
-      if (r === "pending") pendente = true;
-    }
-    const novoSt = perdeu ? "lost" : (!pendente && b.selections?.length ? "won" : null);
-    if (novoSt) {
-      const { error: errUpd } = await db.from("gp_tickets").update({ status: novoSt }).eq("ticket_code", b.ticket_code).eq("status", "open");
-      if (!errUpd) {
-        atualizados++;
-        if (novoSt === "won") premioTotal += Number(b.potential_return || 0);
-      }
-    }
-  }
-  if (premioTotal > 0) {
-    const { data: w } = await db.from("gp_wallets").select("balance").eq("user_id", usr.id).maybeSingle();
-    const novoSaldo = Number((Number(w?.balance || 0) + premioTotal).toFixed(2));
-    await db.from("gp_wallets").update({ balance: novoSaldo }).eq("user_id", usr.id);
-    const fmt = novoSaldo.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
-    document.getElementById("hBal").textContent = fmt;
-    const n = usr.user_metadata?.full_name || usr.email;
-    document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${fmt}`;
-    carregarTransacoes();
-  }
-  if (atualizados > 0) {
+  if (resApi?.updated > 0) {
+    await onLogin();
     showH();
-    if (avisar) alert(`✅ ${atualizados} bilhete(s) atualizado(s)!` + (premioTotal > 0 ? ` Prêmio de R$ ${premioTotal.toFixed(2)} pago!` : ""));
+    if (avisar) alert(`✅ ${resApi.updated} bilhete(s) atualizado(s) automaticamente!`);
   } else if (avisar) {
     alert("Nenhum jogo dos seus bilhetes finalizou ainda.");
   }
