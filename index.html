@@ -1475,6 +1475,49 @@ async function liquidarBilheteAdmin(code, resultado) {
   alert(data);
   carregarBilhetesAdmin();
 }
+  async function carregarSuporteAdmin() {
+  const senha = document.getElementById("admPass").value;
+  const lista = document.getElementById("admSupList");
+  if (!lista) return;
+  const { data, error } = await db.rpc("admin_listar_suporte", { p_senha: senha });
+  if (error) { lista.innerHTML = "Erro: " + error.message; return; }
+
+  const porUsuario = {};
+  (data || []).forEach(m => {
+    if (!porUsuario[m.user_id]) {
+      porUsuario[m.user_id] = { user_id: m.user_id, email: m.user_email || "Usuário", msgs: [] };
+    }
+    porUsuario[m.user_id].msgs.unshift(m);
+  });
+
+  const conversas = Object.values(porUsuario);
+  lista.innerHTML = conversas.length ? conversas.map((c, idx) => `
+    <div class="slip-it">
+      <div class="slip-top"><span>👤 ${c.email}</span><small style="color:var(--gd)">${c.msgs.length} msg(s)</small></div>
+      <div style="background:var(--bg);border:1px solid var(--bd);border-radius:7px;padding:7px;margin:6px 0;max-height:110px;overflow-y:auto">
+        ${c.msgs.slice(-4).map(m => `<div style="margin-bottom:4px;color:${m.sender === "admin" ? "var(--gd)" : "#fff"}"><b>${m.sender === "admin" ? "Você:" : "Cliente:"}</b> ${String(m.message).replace(/</g, "&lt;")}</div>`).join("")}
+      </div>
+      <div style="display:flex;gap:6px">
+        <input id="respSup_${idx}" class="fld" placeholder="Responder cliente..." style="margin:0;flex:1;padding:7px">
+        <button class="btn-gd" onclick="responderSuporteAdmin('${c.user_id}','${c.email}',${idx})">Enviar</button>
+      </div>
+    </div>
+  `).join("") : "Nenhuma mensagem no suporte.";
+}
+
+async function responderSuporteAdmin(userId, email, idx) {
+  const senha = document.getElementById("admPass").value;
+  const inp = document.getElementById("respSup_" + idx);
+  const txt = inp?.value.trim();
+  if (!txt) return alert("Digite uma resposta.");
+  const { data, error } = await db.rpc("admin_responder_suporte", {
+    p_user_id: userId, p_email: email, p_msg: txt, p_senha: senha
+  });
+  if (error) return alert("Erro: " + error.message);
+  inp.value = "";
+  alert("✅ " + data);
+  carregarSuporteAdmin();
+}
 /* SUPORTE AO VIVO */
 let supTimer = null;
 
