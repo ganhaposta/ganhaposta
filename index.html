@@ -242,15 +242,56 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
     </section>
   </main>
 
-  <aside class="box">
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>Boletim</strong><span id="sCnt" style="color:var(--gd);font-weight:800">0</span></div>
+    <div id="slipBackdrop" class="slip-backdrop" onclick="toggleSlip(false)"></div>
+  <aside class="box" id="slipBox">
+    <div class="bs-handle" onclick="toggleSlip(false)"></div>
+    <div class="bs-tabs">
+      <div class="bs-pills">
+        <button id="pillSimples" class="bs-pill active">Simples</button>
+        <button id="pillMultipla" class="bs-pill">Múltipla (<span id="sCnt">0</span>)</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="btnClearSlip" class="btn-dk hidden" style="padding:4px 9px;font-size:11px;color:var(--rd)" onclick="limparBoletim()">Limpar</button>
+        <button class="btn-dk" style="padding:4px 10px;font-size:14px;border-radius:99px" onclick="toggleSlip(false)">⌄</button>
+      </div>
+    </div>
+
     <div class="srow"><input id="preC" placeholder="Pré-bilhete (ex: GP10)"><button class="btn-gd" onclick="loadPre()">Carregar</button></div>
-    <div id="sList" style="font-size:12px;color:var(--mt);margin:8px 0">Selecione uma odd.</div>
-    <input type="number" class="stk" id="stk" value="20" min="1" oninput="calc()">
-    <div class="sum"><span>Cotação</span><strong id="tOdd">1.00</strong></div>
-    <div class="sum"><span>Retorno</span><strong id="eRet">R$ 0,00</strong></div>
-    <button class="btn-gd" style="width:100%;padding:10px" onclick="saveT()">Confirmar Bilhete</button>
+    <div id="sList" style="margin:8px 0"></div>
+
+    <div id="bsBonusBanner" class="bs-bonus">
+      <span style="font-size:16px">🎁</span>
+      <span id="bsBonusTxt">Adicione 2 resultados para ativar o <b>Bônus de Vitória</b></span>
+    </div>
+
+    <div class="bs-presets">
+      <button onclick="setStake(1)">1</button>
+      <button onclick="setStake(10)">10</button>
+      <button onclick="setStake(50)">50</button>
+      <button onclick="tudoEm()">Tudo em</button>
+    </div>
+
+    <div id="bsInpBox" class="bs-inp-box">
+      <small>Valor da aposta</small>
+      <div class="bs-inp-row">
+        <input type="number" id="stk" value="1.00" min="1" step="0.01" oninput="calc()">
+        <span style="font-size:12px;font-weight:800;color:#8e99ad">BRL</span>
+      </div>
+    </div>
+    <div id="bsErrTxt" class="bs-err-txt"></div>
+
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#8e99ad;margin-bottom:10px">
+      <span>Cotação: <strong id="tOdd" style="color:var(--gd)">1.00</strong></span>
+      <span>Retorno: <strong id="eRet" style="color:#52c41a">R$ 0,00</strong></span>
+    </div>
+
+    <button id="btnConfirmSlip" class="btn-gd" style="width:100%;padding:13px;font-size:14px" onclick="acaoBotaoBoletim()">Confirmar Bilhete</button>
   </aside>
+</div>
+
+<div id="slipFloat" class="slip-float" onclick="toggleSlip(true)">
+  <span id="floatInfo">🎟️ 1 seleção · Cotação 1.00</span>
+  <span>Abrir Boletim ↑</span>
 </div>
 <footer class="ftr"><strong>+18 · GANZALENGOBET</strong> · Jogue com responsabilidade.</footer>
 
