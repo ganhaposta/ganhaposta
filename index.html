@@ -747,12 +747,16 @@ function render() {
   document.getElementById("list").innerHTML = Object.entries(g).map(([lg, ms]) => `
     <div class="lg">
       <div class="lg-h">🏆 ${lg}</div>
-      ${ms.map(m => `
+            ${ms.map(m => {
+        const totalAbertos = Object.values(m.o || {}).filter(v => v !== null && v !== undefined).length;
+        const extras = Math.max(0, totalAbertos - cols.length);
+        const lblExtras = extras > 0 ? `+${extras} ${extras === 1 ? "mercado" : "mercados"} ›` : "Ver jogo ›";
+        return `
         <div class="m-row ${m.lv ? "is-live" : ""}">
           <div style="flex:1">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
               <div class="m-dt ${m.lv ? "live" : ""}" style="margin-bottom:0">${m.lv ? '<span class="live-dot"></span>' : ""}${m.dt}</div>
-              <span style="font-size:11px;font-weight:800;color:var(--gd);cursor:pointer;padding:2px 6px;border-radius:6px;background:rgba(242,183,5,.1)" onclick="abrirJogo('${m.id}')">+9 mercados ›</span>
+              <span style="font-size:11px;font-weight:800;color:var(--gd);cursor:pointer;padding:2px 6px;border-radius:6px;background:rgba(242,183,5,.1)" onclick="abrirJogo('${m.id}')">${lblExtras}</span>
             </div>
             <div class="m-tm" style="cursor:pointer" onclick="abrirJogo('${m.id}')">
               <div class="tm-line" style="justify-content:space-between">
