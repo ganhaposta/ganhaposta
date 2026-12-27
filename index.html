@@ -1187,9 +1187,9 @@ async function compartilharBilhete() {
   ctx.fillRect(0, 0, W, 68);
   ctx.font = "italic 900 28px system-ui, sans-serif";
   ctx.fillStyle = "#f2b705";
-  ctx.fillText("GANZA", 28, 44);
+  ctx.fillText("TRADICIONAL", 28, 44);
   ctx.fillStyle = "#ffffff";
-  ctx.fillText("LENGOBET", 128, 44);
+  ctx.fillText("BET", 224, 44);
 
   ctx.font = "600 18px system-ui, sans-serif";
   ctx.fillStyle = "#cbd5e1";
@@ -1301,7 +1301,7 @@ async function compartilharBilhete() {
   ctx.fillText("serao recalculadas com as cotacoes corretas.", 28, y);
   y += 24;
   ctx.font = "700 16px system-ui, sans-serif";
-  ctx.fillText("GANZALENGOBET · Confira seu bilhete pelo codigo acima.", 28, y);
+  ctx.fillText("TRADICIONALBET · Confira seu bilhete pelo codigo acima.", 28, y);
 
   // Barra inferior de status geral
   const corBarra = t.st === "won" ? "#16a34a" : (t.st === "lost" ? "#dc2626" : "#1d4ed8");
@@ -1323,7 +1323,7 @@ async function compartilharBilhete() {
         await navigator.share({
           files: [arquivo],
           title: `Bilhete ${t.id}`,
-          text: `🎟️ Bilhete ${t.id} · GANZALENGOBET`
+          text: `🎟️ Bilhete ${t.id} · TRADICIONALBET`
         });
         return;
       } catch (_) {}
@@ -1337,7 +1337,6 @@ async function compartilharBilhete() {
     alert(`✅ Imagem do bilhete ${t.id} salva! Agora é só enviar no WhatsApp.`);
   }, "image/png");
 }
-
 async function copiarCodigoBilhete() {
   if (!ticketAtual) return;
   await navigator.clipboard.writeText(ticketAtual.id);
