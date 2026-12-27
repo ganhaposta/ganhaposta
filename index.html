@@ -892,6 +892,9 @@ async function conferirMeusBilhetes(avisar = false) {
     alert("Nenhum jogo dos seus bilhetes finalizou ainda.");
   }
 }
+let ticketsCache = [];
+let ticketAtual = null;
+
 async function showH() {
   const box = document.getElementById("hist");
   if (!usr) {
@@ -901,7 +904,7 @@ async function showH() {
   box.innerHTML = "Carregando bilhetes...";
   await conferirMeusBilhetes(false);
 
-  let lista = [];
+  ticketsCache = [];
   if (db) {
     const { data } = await db.from("gp_tickets")
       .select("*")
@@ -910,7 +913,7 @@ async function showH() {
       .limit(30);
 
     if (data && data.length) {
-      lista = data.map(t => ({
+      ticketsCache = data.map(t => ({
         id: t.ticket_code,
         dt: new Date(t.created_at).toLocaleString("pt-BR"),
         v: Number(t.stake).toFixed(2),
@@ -922,16 +925,81 @@ async function showH() {
     }
   }
 
-  box.innerHTML = lista.length ? lista.map(t => {
+  box.innerHTML = ticketsCache.length ? ticketsCache.map((t, idx) => {
     const corSt = t.st === "won" ? "#52c41a" : (t.st === "lost" ? "var(--rd)" : "var(--gd)");
     const txtSt = t.st === "won" ? "GANHOU" : (t.st === "lost" ? "PERDIDO" : "EM ABERTO");
-    return `<div class="slip-it">
+    return `<div class="slip-it" style="cursor:pointer;transition:border-color .15s" onclick="abrirDetalhesBilhete(${idx})">
       <div class="slip-top"><span>${t.id}</span><span style="color:${corSt}">${txtSt}</span></div>
       <small style="color:var(--mt)">${t.dt}</small>
       <div style="margin:6px 0">${t.s.map(x => `${x.h} x ${x.a} · <b>${x.lb} (${Number(x.o).toFixed(2)})</b>`).join("<br>")}</div>
-      <small style="color:var(--gd)">Aposta: R$ ${t.v} · Cotação: ${t.od} · Retorno: R$ ${t.ret}</small>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+        <small style="color:var(--gd)">Aposta: R$ ${t.v} · Cotação: ${t.od} · Retorno: R$ ${t.ret}</small>
+        <small style="color:#38bdf8;font-weight:700">Ver / Compartilhar ›</small>
+      </div>
     </div>`;
   }).join("") : "Nenhum bilhete registrado.";
+}
+
+function abrirDetalhesBilhete(idx) {
+  const t = ticketsCache[idx];
+  if (!t) return;
+  ticketAtual = t;
+
+  document.getElementById("tmCode").textContent = t.id;
+  document.getElementById("tmDate").textContent = t.dt;
+
+  const stEl = document.getElementById("tmStatus");
+  if (t.st === "won") {
+    stEl.textContent = "GANHOU";
+    stEl.style.color = "#52c41a";
+    stEl.style.background = "rgba(82,196,26,.15)";
+  } else if (t.st === "lost") {
+    stEl.textContent = "PERDIDO";
+    stEl.style.color = "#ff5c5e";
+    stEl.style.background = "rgba(255,77,79,.15)";
+  } else {
+    stEl.textContent = "EM ABERTO";
+    stEl.style.color = "var(--gd)";
+    stEl.style.background = "rgba(242,183,5,.15)";
+  }
+
+  document.getElementById("tmType").textContent = t.s.length > 1 ? `Múltipla (${t.s.length})` : "Simples";
+  document.getElementById("tmStake").textContent = "R$ " + Number(t.v).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  document.getElementById("tmOdd").textContent = t.od;
+  document.getElementById("tmReturn").textContent = "R$ " + Number(t.ret).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+
+  document.getElementById("tmSelections").innerHTML = t.s.map(x => `
+    <div style="background:#21252f;border-radius:9px;padding:9px 11px;margin-bottom:7px;border:1px solid #2c3240">
+      <small style="display:block;font-size:11px;color:#9aa3b2;margin-bottom:3px">${x.h} x ${x.a}</small>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:13px;color:#fff">${x.lb}</strong>
+        <strong style="font-size:14px;color:#38bdf8">${Number(x.o).toFixed(2)}</strong>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("ticketM").classList.remove("hidden");
+}
+
+async function compartilharBilhete() {
+  if (!ticketAtual) return;
+  const jogosTxt = ticketAtual.s.map(x => `⚽ ${x.h} x ${x.a}\n👉 ${x.lb} (${Number(x.o).toFixed(2)})`).join("\n\n");
+  const texto = `🎟️ *BILHETE GANZALENGOBET*\nCódigo: *${ticketAtual.id}*\n\n${jogosTxt}\n\n📊 Cotação Total: *${ticketAtual.od}*\n💰 Retorno Potencial: *R$ ${ticketAtual.ret}*\n\nCopie o código *${ticketAtual.id}* e aposte em:\nhttps://github.io`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: `Bilhete ${ticketAtual.id}`, text: texto });
+      return;
+    } catch (_) {}
+  }
+  await navigator.clipboard.writeText(texto);
+  alert("✅ Resumo do bilhete copiado! Agora é só colar no WhatsApp.");
+}
+
+async function copiarCodigoBilhete() {
+  if (!ticketAtual) return;
+  await navigator.clipboard.writeText(ticketAtual.id);
+  alert(`✅ Código ${ticketAtual.id} copiado!`);
 }
 
 /* NAVEGAÇÃO E FILTROS */
