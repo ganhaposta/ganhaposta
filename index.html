@@ -151,7 +151,27 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
       </div>
       <div id="list"></div>
     </section>
+    <section id="v-match" class="view">
+      <div class="box" style="margin-bottom:10px;padding:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <button class="btn-dk" style="padding:5px 10px;font-size:12px" onclick="go('sports')">‹ Voltar</button>
+          <div style="text-align:center">
+            <strong id="mdLeague" style="font-size:13px;display:block">Liga</strong>
+            <small id="mdDt" style="font-size:10px;color:var(--mt)">Hoje · 20:00</small>
+          </div>
+          <span style="width:58px"></span>
+        </div>
+        <div id="mdTeams" style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px"></div>
+      </div>
 
+      <div class="chips" style="margin-bottom:10px">
+        <button class="chip md-flt active" onclick="filtrarMercadoJogo('ALL',this)">Todos</button>
+        <button class="chip md-flt" onclick="filtrarMercadoJogo('MAIN',this)">Principal</button>
+        <button class="chip md-flt" onclick="filtrarMercadoJogo('GOALS',this)">Gols</button>
+      </div>
+
+      <div id="mdMarkets"></div>
+    </section>
     <section id="v-history" class="view box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <h3>Meus Bilhetes</h3>
