@@ -1168,17 +1168,178 @@ function abrirDetalhesBilhete(idx) {
 
 async function compartilharBilhete() {
   if (!ticketAtual) return;
-  const jogosTxt = ticketAtual.s.map(x => `⚽ ${x.h} x ${x.a}\n👉 ${x.lb} (${Number(x.o).toFixed(2)})`).join("\n\n");
-  const texto = `🎟️ *BILHETE GANZALENGOBET*\nCódigo: *${ticketAtual.id}*\n\n${jogosTxt}\n\n📊 Cotação Total: *${ticketAtual.od}*\n💰 Retorno Potencial: *R$ ${ticketAtual.ret}*\n\nCopie o código *${ticketAtual.id}* e aposte em:\nhttps://github.io`;
 
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: `Bilhete ${ticketAtual.id}`, text: texto });
-      return;
-    } catch (_) {}
-  }
-  await navigator.clipboard.writeText(texto);
-  alert("✅ Resumo do bilhete copiado! Agora é só colar no WhatsApp.");
+  const t = ticketAtual;
+  const itens = t.s || [];
+  const W = 680;
+  const alturaHeader = 115;
+  const alturaItem = 128;
+  const alturaFooter = 285;
+  const H = alturaHeader + (itens.length * alturaItem) + alturaFooter;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  // Fundo estilo papel térmico / comprovante clássico
+  ctx.fillStyle = "#fbf5dc";
+  ctx.fillRect(0, 0, W, H);
+
+  // Borda superior escura
+  ctx.fillStyle = "#121722";
+  ctx.fillRect(0, 0, W, 68);
+  ctx.font = "italic 900 28px system-ui, sans-serif";
+  ctx.fillStyle = "#f2b705";
+  ctx.fillText("GANZA", 28, 44);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText("LENGOBET", 128, 44);
+
+  ctx.font = "600 18px system-ui, sans-serif";
+  ctx.fillStyle = "#cbd5e1";
+  ctx.textAlign = "right";
+  ctx.fillText(t.dt, W - 28, 42);
+  ctx.textAlign = "left";
+
+  const linhaTracejada = (posY) => {
+    ctx.save();
+    ctx.strokeStyle = "#8a8570";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.moveTo(28, posY);
+    ctx.lineTo(W - 28, posY);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  let y = 105;
+
+  // Lista de cada jogo do bilhete
+  itens.forEach((x) => {
+    const stJ = t.st === "won" ? "won" : (x.res || "pending");
+    const statusTxt = stJ === "won" ? "Ganhou" : (stJ === "lost" ? "Perdeu" : "Aberta");
+    const statusCor = stJ === "won" ? "#15803d" : (stJ === "lost" ? "#b91c1c" : "#111827");
+    const placarTxt = x.placar ? ` (${x.placar})` : "";
+
+    ctx.font = "700 20px system-ui, sans-serif";
+    ctx.fillStyle = "#111827";
+    ctx.fillText(`Futebol · ${x.dt || "Partida"}`, 28, y);
+
+    y += 28;
+    ctx.font = "500 20px system-ui, sans-serif";
+    ctx.fillStyle = "#1f2937";
+    ctx.fillText(`${x.h} x ${x.a}${placarTxt}`.slice(0, 46), 28, y);
+
+    y += 28;
+    ctx.font = "700 20px system-ui, sans-serif";
+    ctx.fillStyle = "#111827";
+    ctx.fillText(String(x.lb).slice(0, 34), 28, y);
+
+    ctx.textAlign = "right";
+    ctx.fillText(Number(x.o).toFixed(2).replace(".", ","), W - 28, y);
+    ctx.textAlign = "left";
+
+    y += 28;
+    ctx.font = "500 19px system-ui, sans-serif";
+    ctx.fillStyle = "#374151";
+    ctx.fillText("Status:", 28, y);
+
+    ctx.font = "700 19px system-ui, sans-serif";
+    ctx.fillStyle = statusCor;
+    ctx.textAlign = "right";
+    ctx.fillText(statusTxt, W - 28, y);
+    ctx.textAlign = "left";
+
+    y += 18;
+    linhaTracejada(y);
+    y += 30;
+  });
+
+  // Resumo financeiro
+  const linhasResumo = [
+    ["Quantidade de Jogos:", String(itens.length)],
+    ["Cotação:", Number(t.od).toFixed(2).replace(".", ",")],
+    ["Total Apostado:", "R$ " + Number(t.v).toLocaleString("pt-BR", { minimumFractionDigits: 2 })],
+    ["Possível Retorno:", "R$ " + Number(t.ret).toLocaleString("pt-BR", { minimumFractionDigits: 2 })]
+  ];
+
+  linhasResumo.forEach(([lbl, val]) => {
+    ctx.font = "500 21px system-ui, sans-serif";
+    ctx.fillStyle = "#1f2937";
+    ctx.fillText(lbl, 28, y);
+
+    ctx.font = "700 21px system-ui, sans-serif";
+    ctx.fillStyle = "#111827";
+    ctx.textAlign = "right";
+    ctx.fillText(val, W - 28, y);
+    ctx.textAlign = "left";
+    y += 32;
+  });
+
+  y += 4;
+  linhaTracejada(y);
+  y += 34;
+
+  // Código centralizado
+  ctx.textAlign = "center";
+  ctx.font = "500 20px system-ui, sans-serif";
+  ctx.fillStyle = "#374151";
+  ctx.fillText("Bilhete", W / 2, y);
+
+  y += 30;
+  ctx.font = "900 26px system-ui, sans-serif";
+  ctx.fillStyle = "#111827";
+  ctx.fillText(t.id, W / 2, y);
+  ctx.textAlign = "left";
+
+  y += 24;
+  linhaTracejada(y);
+  y += 28;
+
+  // Texto legal
+  ctx.font = "500 16px system-ui, sans-serif";
+  ctx.fillStyle = "#374151";
+  ctx.fillText("Em caso de ERROS de cotacao no sistema, as APOSTAS", 28, y);
+  y += 22;
+  ctx.fillText("serao recalculadas com as cotacoes corretas.", 28, y);
+  y += 24;
+  ctx.font = "700 16px system-ui, sans-serif";
+  ctx.fillText("GANZALENGOBET · Confira seu bilhete pelo codigo acima.", 28, y);
+
+  // Barra inferior de status geral
+  const corBarra = t.st === "won" ? "#16a34a" : (t.st === "lost" ? "#dc2626" : "#1d4ed8");
+  const txtBarra = t.st === "won" ? "Ganhou" : (t.st === "lost" ? "Perdido" : "Aberto");
+  ctx.fillStyle = corBarra;
+  ctx.fillRect(0, H - 56, W, 56);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 22px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(txtBarra, W / 2, H - 20);
+
+  // Converte para imagem PNG e envia pelo WhatsApp / Compartilhamento nativo
+  canvas.toBlob(async (blob) => {
+    if (!blob) return;
+    const arquivo = new File([blob], `Bilhete-${t.id}.png`, { type: "image/png" });
+
+    if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+      try {
+        await navigator.share({
+          files: [arquivo],
+          title: `Bilhete ${t.id}`,
+          text: `🎟️ Bilhete ${t.id} · GANZALENGOBET`
+        });
+        return;
+      } catch (_) {}
+    }
+
+    // Fallback: se o navegador não suportar envio direto de arquivo, baixa a imagem na galeria
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Bilhete-${t.id}.png`;
+    link.click();
+    alert(`✅ Imagem do bilhete ${t.id} salva! Agora é só enviar no WhatsApp.`);
+  }, "image/png");
 }
 
 async function copiarCodigoBilhete() {
