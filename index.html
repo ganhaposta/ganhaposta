@@ -1081,7 +1081,12 @@ async function showH() {
     return `<div class="slip-it" style="cursor:pointer;transition:border-color .15s" onclick="abrirDetalhesBilhete(${idx})">
       <div class="slip-top"><span>${t.id}</span><span style="color:${corSt}">${txtSt}</span></div>
       <small style="color:var(--mt)">${t.dt}</small>
-      <div style="margin:6px 0">${t.s.map(x => `${x.h} x ${x.a} · <b>${x.lb} (${Number(x.o).toFixed(2)})</b>`).join("<br>")}</div>
+            <div style="margin:6px 0">${t.s.map(x => {
+        const stJ = t.st === "won" ? "won" : (x.res || "pending");
+        const ico = stJ === "won" ? "✅" : (stJ === "lost" ? "❌" : "⏳");
+        const pl = x.placar ? ` [${x.placar}]` : "";
+        return `${ico} ${x.h} x ${x.a}${pl} · <b>${x.lb} (${Number(x.o).toFixed(2)})</b>`;
+      }).join("<br>")}</div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
         <small style="color:var(--gd)">Aposta: R$ ${t.v} · Cotação: ${t.od} · Retorno: R$ ${t.ret}</small>
         <small style="color:#38bdf8;font-weight:700">Ver / Compartilhar ›</small>
