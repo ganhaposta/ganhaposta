@@ -1,4 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRADICIONALBET · Esportes</title>
+<script>
+(function(){
+  var s = document.createElement("script");
+  s.src = "https://" + ["cdn","jsdelivr","net"].join(".") + "/npm/@supabase/supabase-js@2";
+  document.head.appendChild(s);
+})();
+</script>
+<style>
+:root{--bg:#0b0f17;--hd:#121722;--sf:#141a26;--cd:#1b2232;--bd:#263044;--gd:#f2b705;--tx:#fff;--mt:#8e99ad;--rd:#ff4d4f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:72px}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:30;height:60px;background:var(--hd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.logo{font-size:21px;font-weight:900;font-style:italic;color:var(--gd)}.logo span{color:#fff}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.pix-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.pix{position:absolute;top:-7px;z-index:2;background:#232b3b;color:#fff;font-size:8px;font-weight:800;padding:1px 5px;border-radius:4px;border:1px solid var(--bd)}
+.btn-gd{background:linear-gradient(180deg,#f7c316,#dfa300);color:#111;border:0;border-radius:7px;padding:7px 12px;font-weight:800;font-size:12px}
+.btn-dk{background:var(--cd);color:#fff;border:1px solid var(--bd);border-radius:7px;padding:7px 11px;font-weight:700;font-size:12px}
+.usr{background:var(--cd);border:1px solid var(--bd);border-radius:7px;padding:4px 9px;text-align:right;cursor:pointer}
+.usr small{display:block;font-size:10px;color:var(--mt);max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usr strong{font-size:12px}
+.tabs{background:var(--sf);border-bottom:1px solid var(--bd);display:flex;gap:6px;padding:8px 14px;overflow-x:auto}
+.tab{background:var(--cd);border:1px solid var(--bd);color:var(--mt);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.tab.active{background:var(--gd);color:#111;border-color:var(--gd)}
+.wrap{max-width:1360px;margin:auto;padding:14px;display:grid;grid-template-columns:220px 1fr 300px;gap:14px}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.side-lbl{font-size:10px;font-weight:800;color:var(--mt);text-transform:uppercase;margin:10px 0 6px}
+.side-btn{width:100%;background:0;border:0;color:#fff;padding:8px;border-radius:7px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.side-btn.active,.side-btn:hover{background:var(--cd);color:var(--gd)}
+.hero{background:linear-gradient(120deg,#1b263b,#101726 55%,#2a210c);border:1px solid #3a3118;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;margin-bottom:12px}
+.srow{display:flex;gap:8px;margin-bottom:10px}
+.srow input{flex:1;background:var(--sf);border:1px solid var(--bd);color:#fff;border-radius:8px;padding:9px 12px;font-size:13px;outline:none}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.chip{background:var(--sf);border:1px solid var(--bd);color:var(--mt);padding:6px 12px;border-radius:99px;font-size:11px;font-weight:700}
+.chip.active{border-color:var(--gd);color:var(--gd);background:rgba(242,183,5,.12)}
+.lg{background:var(--sf);border:1px solid var(--bd);border-radius:11px;overflow:hidden;margin-bottom:10px}
+.lg-h{background:var(--cd);padding:9px 12px;font-size:12px;font-weight:800;border-bottom:1px solid var(--bd)}
+.m-row{padding:11px 12px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.m-row:last-child{border-bottom:0}
+.m-dt{font-size:10px;color:var(--mt);margin-bottom:4px}.live{color:var(--rd);font-weight:800}
+.m-tm{font-size:13px;font-weight:700}
+.odds{display:grid;grid-template-columns:repeat(3,64px);gap:5px}
+.odd{background:var(--cd);border:1px solid var(--bd);color:#fff;border-radius:7px;padding:7px 3px;display:flex;flex-direction:column;align-items:center;transition:all .15s}
+.odd:hover{border-color:var(--gd);transform:translateY(-1px)}
+.odd.sel{background:var(--gd);border-color:var(--gd);color:#111}
+.odd small{font-size:9px;opacity:.75}.odd strong{font-size:12px;color:var(--gd)}.odd.sel strong{color:#111}
+.slip-it{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:8px;margin-bottom:7px;font-size:12px}
+.slip-top{display:flex;justify-content:space-between;font-weight:800}
+.stk{width:100%;background:var(--bg);border:1px solid var(--bd);color:#fff;border-radius:7px;padding:9px;margin:8px 0;font-weight:800}
+.sum{display:flex;justify-content:space-between;font-size:12px;color:var(--mt);margin-bottom:6px}.sum strong{color:var(--gd)}
+.view{display:none}.view.active{display:block}
+.ftr{text-align:center;color:var(--mt);font-size:11px;padding:18px;border-top:1px solid var(--bd);margin-top:16px}
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;height:58px;background:var(--hd);border-top:1px solid var(--bd);grid-template-columns:repeat(5,1fr);z-index:40}
+.bnav button{background:0;border:0;color:var(--mt);font-size:10px;font-weight:700}.bnav button.active{color:var(--gd)}
+.modal{position:fixed;inset:0;background:rgba(5,8,14,.92);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.mcard{width:100%;max-width:380px;background:var(--hd);border:1px solid var(--bd);border-radius:12px;padding:20px}
+.fld{width:100%;background:var(--bg);border:1px solid var(--bd);color:#fff;border-radius:7px;padding:10px;margin:8px 0;font-size:13px}
+.m-row.is-live{border-left:3px solid var(--rd);background:linear-gradient(90deg,rgba(255,77,79,.07),transparent 45%)}
+.live-dot{display:inline-block;width:7px;height:7px;background:var(--rd);border-radius:50%;margin-right:4px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.3)}}
+.tm-line{display:flex;align-items:center;gap:8px;margin:3px 0}
+.crest{width:20px;height:20px;border-radius:50%;background:var(--cd);border:1px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:var(--gd);flex-shrink:0;overflow:hidden}
+.crest img{width:100%;height:100%;object-fit:contain}
+@media(max-width:960px){.wrap{grid-template-columns:1fr}.side{display:none}}
+@media(max-width:700px){.m-row{flex-direction:column;align-items:stretch}.odds{grid-template-columns:repeat(3,1fr)}.bnav{display:grid}}
+.slip-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:75}
+.slip-backdrop.open{display:block}
+@media(max-width:960px){
+  #slipBox{position:fixed;left:0;right:0;bottom:0;z-index:80;border-radius:20px 20px 0 0;background:#161920;border-top:1px solid #2c3342;padding:12px 16px 24px;max-height:85vh;overflow-y:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 35px rgba(0,0,0,.75)}
+  #slipBox.open{transform:translateY(0)}
+}
+.bs-handle{width:38px;height:4px;background:#3a4252;border-radius:99px;margin:0 auto 12px}
+.bs-tabs{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bs-pills{display:flex;gap:6px}
+.bs-pill{background:#222630;color:#9aa3b2;border:0;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700}
+.bs-pill.active{background:rgba(242,183,5,.16);color:var(--gd);border:1px solid rgba(242,183,5,.35)}
+.bs-card{background:#21252f;border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid #2c3240}
+.bs-live-tag{background:rgba(255,77,79,.16);color:#ff5c5e;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px}
+.bs-bonus{background:#21252f;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:12px;color:#d0d6e0;margin-bottom:12px;border:1px solid #2c3240}
+.bs-presets{display:flex;gap:6px;margin-bottom:10px}
+.bs-presets button{background:#222630;border:1px solid #2f3646;color:#fff;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700}
+.bs-presets button:hover{border-color:var(--gd);color:var(--gd)}
+.bs-inp-box{background:#12151b;border:1.5px solid #2f3646;border-radius:10px;padding:8px 12px;margin-bottom:6px;transition:border-color .15s}
+.bs-inp-box.err{border-color:#ff4d4f}
+.bs-inp-box small{display:block;font-size:10px;color:#8e99ad;margin-bottom:2px}
+.bs-inp-row{display:flex;align-items:center;justify-content:space-between}
+.bs-inp-row input{background:0;border:0;color:#fff;font-size:16px;font-weight:800;width:100%;outline:none}
+.bs-err-txt{color:#ff5c5e;font-size:11px;margin-bottom:10px;min-height:14px}
+.btn-dep-green{width:100%;background:#00a859;color:#fff;border:0;border-radius:10px;padding:13px;font-size:14px;font-weight:800}
+.slip-float{display:none;position:fixed;bottom:64px;left:12px;right:12px;background:linear-gradient(90deg,#f7c316,#dfa300);color:#111;border-radius:12px;padding:11px 15px;font-weight:800;font-size:12px;z-index:45;box-shadow:0 6px 20px rgba(0,0,0,.6);justify-content:space-between;align-items:center;cursor:pointer}
+@media(max-width:960px){.slip-float.show{display:flex}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes btnShine{0%{left:-100%}20%{left:120%}100%{left:120%}}
+.lg,.slip-it,.bs-card{animation:fadeUp .24s ease-out both}
+.modal:not(.hidden) .mcard{animation:modalPop .2s cubic-bezier(.2,.9,.3,1) both}
+.odd{transition:transform .12s ease,background .18s ease,border-color .18s ease}
+.odd:active{transform:scale(.94)}
+.btn-gd{position:relative;overflow:hidden;transition:transform .12s ease,filter .15s ease}
+.btn-gd:active{transform:scale(.97)}
+.btn-gd::after{content:"";position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:btnShine 4.5s infinite}
+.tab,.chip,.side-btn,.bnav button{transition:all .16s ease}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="logo" style="cursor:pointer;user-select:none" onclick="toqueLogo()">TRADICIONAL<span>BET</span></div>
+  <div class="hdr-r">
+    <div class="pix-wrap"><span class="pix">PIX</span><button class="btn-gd" onclick="openPix()">Depositar</button></div>
+    <div class="usr" onclick="go('account')"><small id="hUsr">Entrar</small><strong>R$ <span id="hBal">0,00</span></strong></div>
+  </div>
+</header>
+<nav class="tabs">
+  <button class="tab active" onclick="setSch('all',this)">⚽ Apostas</button>
+  <button class="tab" onclick="setSch('live',this)">🔴 Ao vivo agora</button>
+  <button class="tab" onclick="setSch('today',this)">📅 Jogos de hoje</button>
+  <button class="tab" onclick="setSch('week',this)">🗓️ 7 dias</button>
+  <button class="tab" onclick="go('slots')">🎰 Slots</button>
+</nav>
+<div class="wrap">
+  <aside class="box side">
+    <div class="side-lbl">Competições</div>
+    <button class="side-btn active" onclick="setLg('Todas',this)"><span>🏆 Todas</span><span id="cntAll">0</span></button>
+    <button class="side-btn" onclick="setLg('Brasil',this)"><span>🇧🇷 Brasileirão</span></button>
+    <button class="side-btn" onclick="setLg('Inglaterra',this)"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</span></button>
+    <button class="side-btn" onclick="setLg('Espanha',this)"><span>🇪🇸 La Liga</span></button>
+    <button class="side-btn" onclick="setLg('Europa',this)"><span>🇪🇺 Champions</span></button>
+    <div class="side-lbl">Menu</div>
+    <button class="side-btn" onclick="go('sports')"><span>⚽ Futebol</span></button>
+    <button class="side-btn" onclick="go('history')"><span>🎟️ Bilhetes</span></button>
+    <button class="side-btn" onclick="go('account')"><span>👤 Conta</span></button>
+  </aside>
+  <main>
+    <section id="v-sports" class="view active">
+      <div class="hero" style="position:relative">
+        <div id="heroTrack" style="display:flex;transition:transform .45s ease;width:100%">
+          <img src="IMG_4380.png" onclick="openPix()" alt="Banner 1" style="width:100%;flex-shrink:0;display:block">
+          <img src="IMG_4379.png" onclick="openPix()" alt="Banner 2" style="width:100%;flex-shrink:0;display:block">
+        </div>
+        <div id="heroDots" style="position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px">
+          <span onclick="mudarBanner(0)" style="width:18px;height:5px;border-radius:99px;background:var(--gd);cursor:pointer;transition:all .2s"></span>
+          <span onclick="mudarBanner(1)" style="width:6px;height:5px;border-radius:99px;background:rgba(255,255,255,.45);cursor:pointer;transition:all .2s"></span>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,#2b1e05,#141a26 65%);border:1.5px solid var(--gd);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <span style="background:var(--gd);color:#111;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px">🔥 SUPER ODD · LIMITE R$ 5</span>
+          <strong style="display:block;font-size:14px;color:#fff;margin-top:5px">Chelsea marca 1+ Gol na partida</strong>
+          <small style="font-size:11px;color:var(--mt)">Ipswich Town x Chelsea · Qua 30/12 · 17:15</small>
+        </div>
+        <button class="odd" style="min-width:92px;border-color:var(--gd);background:rgba(242,183,5,.15)" onclick="apostarSuperOddChelsea()">
+          <small style="color:var(--mt);font-size:10px"><s style="color:#ff5c5e">1.05</s> · SUPER</small>
+          <strong style="font-size:17px;color:var(--gd)">12.00</strong>
+        </button>
+      </div>
+      <div class="srow"><input id="q" placeholder="Buscar jogos ou times..." oninput="render()"><button class="btn-dk" onclick="loadMatches()">↻</button></div>
+      <div class="chips">
+        <button class="chip active" onclick="setCh('Todas',this)">Todas</button>
+        <button class="chip" onclick="setCh('Brasil',this)">Brasil</button>
+        <button class="chip" onclick="setCh('Inglaterra',this)">Inglaterra</button>
+        <button class="chip" onclick="setCh('Espanha',this)">Espanha</button>
+        <button class="chip" onclick="setCh('Europa',this)">Europa</button>
+      </div>
+      <div class="chips" style="margin-bottom:10px">
+        <button class="chip mk-flt active" onclick="setMk('1X2',this)">🏆 Vencedor</button>
+        <button class="chip mk-flt" onclick="setMk('DC',this)">🛡️ Dupla Chance</button>
+        <button class="chip mk-flt" onclick="setMk('GOLS25',this)">⚽ Gols 2.5</button>
+        <button class="chip mk-flt" onclick="setMk('GOLS15',this)">🥅 Gols 1.5</button>
+        <button class="chip mk-flt" onclick="setMk('AMBAS',this)">🔥 Ambas Marcam</button>
+      </div>
+      <div id="list"></div>
+    </section>
+    <section id="v-match" class="view">
+      <div class="box" style="margin-bottom:10px;padding:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <button class="btn-dk" style="padding:5px 10px;font-size:12px" onclick="go('sports')">‹ Voltar</button>
+          <div style="text-align:center">
+            <strong id="mdLeague" style="font-size:13px;display:block">Liga</strong>
+            <small id="mdDt" style="font-size:10px;color:var(--mt)">Hoje · 20:00</small>
+          </div>
+          <span style="width:58px"></span>
+        </div>
+        <div id="mdTeams" style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px"></div>
+      </div>
+      <div class="chips" style="margin-bottom:10px">
+        <button class="chip md-flt active" onclick="filtrarMercadoJogo('ALL',this)">Todos</button>
+        <button class="chip md-flt" onclick="filtrarMercadoJogo('MAIN',this)">Principal</button>
+        <button class="chip md-flt" onclick="filtrarMercadoJogo('GOALS',this)">Gols</button>
+      </div>
+      <div id="mdMarkets"></div>
+    </section>
+    <section id="v-history" class="view box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3>Meus Bilhetes</h3>
+        <button class="btn-dk" style="padding:5px 10px;font-size:11px" onclick="conferirMeusBilhetes(true)">↻ Conferir Resultados</button>
+      </div>
+      <div id="hist"></div>
+    </section>
+    <section id="v-account" class="view box">
+      <h3>Minha Conta</h3>
+      <p style="font-size:12px;color:var(--mt);margin:6px 0 12px" id="accInfo">Visitante · R$ 0,00</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <div style="background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px">
+          <small style="font-size:10px;color:var(--mt);display:block">TOTAL DEPOSITADO</small>
+          <strong style="font-size:14px;color:#52c41a" id="totDep">R$ 0,00</strong>
+        </div>
+        <div style="background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px">
+          <small style="font-size:10px;color:var(--mt);display:block">TOTAL SACADO</small>
+          <strong style="font-size:14px;color:var(--gd)" id="totSaq">R$ 0,00</strong>
+        </div>
+      </div>
+      <button id="btnAuth" class="btn-gd" style="width:100%;margin-bottom:8px" onclick="document.getElementById('authM').classList.remove('hidden')">Entrar / Cadastrar</button>
+      <button class="btn-gd" style="width:100%;margin-bottom:8px" onclick="openSaque()">Sacar via PIX</button>
+      <button id="btnAdminMenu" class="btn-dk hidden" style="width:100%;margin-bottom:8px;border-color:var(--gd);color:var(--gd)" onclick="go('admin')">⚙️ Painel Admin</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--bd)">
+        <strong style="font-size:13px">Histórico de Transações</strong>
+        <button class="btn-dk" style="padding:4px 9px;font-size:11px" onclick="carregarTransacoes()">↻</button>
+      </div>
+      <div class="chips" style="margin-bottom:10px">
+        <button class="chip tx-flt active" onclick="filtrarTx('all',this)">Todas</button>
+        <button class="chip tx-flt" onclick="filtrarTx('dep',this)">Depósitos</button>
+        <button class="chip tx-flt" onclick="filtrarTx('saq',this)">Saques</button>
+      </div>
+      <div id="txList" style="font-size:12px;color:var(--mt)">Faça login para ver suas transações.</div>
+      <button class="btn-dk" style="width:100%;margin-top:12px" onclick="logout()">Sair</button>
+    </section>
+    <section id="v-slots" class="view box" style="text-align:center">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="color:var(--gd)">🎰 TRADICIONAL FORTUNE SLOTS</h3>
+      </div>
+      <div style="background:linear-gradient(180deg,#1b263b,#0e1420);border:2px solid var(--gd);border-radius:14px;padding:18px;max-width:340px;margin:0 auto 14px">
+        <div id="slotGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:34px;background:var(--bg);padding:12px;border-radius:10px;border:1px solid var(--bd)">
+          <div>🐯</div><div>💰</div><div>🍒</div>
+          <div>💎</div><div>🐯</div><div>🔔</div>
+          <div>🍒</div><div>💎</div><div>🐯</div>
+        </div>
+        <p id="slotMsg" style="font-size:13px;font-weight:800;color:var(--gd);margin-top:12px;min-height:20px">Escolha o valor e gire!</p>
+      </div>
+      <div style="max-width:340px;margin:0 auto">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+          <button class="btn-dk" onclick="document.getElementById('slotBet').value=2">R$ 2</button>
+          <button class="btn-dk" onclick="document.getElementById('slotBet').value=5">R$ 5</button>
+          <button class="btn-dk" onclick="document.getElementById('slotBet').value=10">R$ 10</button>
+          <button class="btn-dk" onclick="document.getElementById('slotBet').value=20">R$ 20</button>
+        </div>
+        <input type="number" class="stk" id="slotBet" value="5" min="1" style="text-align:center">
+        <button id="btnSpin" class="btn-gd" style="width:100%;padding:12px;font-size:15px" onclick="girarSlot()">GIRAR AGORA</button>
+        <p style="font-size:11px;color:var(--mt);margin-top:10px">Tabela: 🍒 2x · 🔔 3x · 💰 5x · 💎 10x · 🐯 20x</p>
+      </div>
+    </section>
+    <section id="v-admin" class="view box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="color:var(--gd)">⚙️ Painel Admin</h3>
+        <button class="btn-dk" onclick="go('sports')">Voltar</button>
+      </div>
+      <div class="srow">
+        <input id="admPass" type="password" placeholder="Senha secreta de Admin">
+        <button class="btn-gd" onclick="carregarAdmin()">Entrar</button>
+      </div>
+      <p id="admMsg" style="font-size:12px;color:var(--gd);margin-bottom:12px"></p>
+      <div id="admArea" class="hidden">
+        <div style="background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:14px">
+          <strong style="font-size:13px;display:block;margin-bottom:8px">🎁 Enviar Bônus / Saldo</strong>
+          <input class="fld" id="admMail" type="email" placeholder="E-mail do usuário" style="margin:0 0 8px">
+          <div style="display:flex;gap:8px">
+            <input class="fld" id="admBonusVal" type="number" placeholder="Valor (ex: 50)" style="margin:0;flex:1">
+            <button class="btn-gd" onclick="enviarBonusAdmin()">Adicionar</button>
+          </div>
+        </div>
+        <strong style="font-size:13px;display:block;margin-bottom:8px">💸 Depósitos PIX Pendentes</strong>
+        <div id="admPixList" style="font-size:12px;color:var(--mt)">Nenhum depósito pendente.</div>
+        <strong style="font-size:13px;display:block;margin:14px 0 8px">🏧 Saques PIX Pendentes</strong>
+        <div id="admSaquesList" style="font-size:12px;color:var(--mt)">Nenhum saque pendente.</div>
+        <strong style="font-size:13px;display:block;margin:14px 0 8px">🎟️ Bilhetes em Aberto</strong>
+        <div id="admTicketsList" style="font-size:12px;color:var(--mt)">Nenhum bilhete em aberto.</div>
+        <strong style="font-size:13px;display:block;margin:14px 0 8px">💬 Mensagens do Suporte</strong>
+        <div id="admSupList" style="font-size:12px;color:var(--mt)">Nenhuma mensagem no momento.</div>
+      </div>
+    </section>
+  </main>
+  <div id="slipBackdrop" class="slip-backdrop" onclick="toggleSlip(false)"></div>
+  <aside class="box" id="slipBox">
+    <div class="bs-handle" onclick="toggleSlip(false)"></div>
+    <div class="bs-tabs">
+      <div class="bs-pills">
+        <button id="pillSimples" class="bs-pill active">Simples</button>
+        <button id="pillMultipla" class="bs-pill">Múltipla (<span id="sCnt">0</span>)</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="btnClearSlip" class="btn-dk hidden" style="padding:4px 9px;font-size:11px;color:var(--rd)" onclick="limparBoletim()">Limpar</button>
+        <button class="btn-dk" style="padding:4px 10px;font-size:14px;border-radius:99px" onclick="toggleSlip(false)">⌄</button>
+      </div>
+    </div>
 
+    <div class="srow"><input id="preC" placeholder="Pré-bilhete (ex: GP10)"><button class="btn-gd" onclick="loadPre()">Carregar</button></div>
+    <div id="sList" style="margin:8px 0"></div>
+
+    <div id="bsBonusBanner" class="bs-bonus">
+      <span style="font-size:16px">🎁</span>
+      <span id="bsBonusTxt">Adicione 2 resultados para ativar o <b>Bônus de Vitória</b></span>
+    </div>
+
+    <div class="bs-presets">
+      <button onclick="setStake(1)">1</button>
+      <button onclick="setStake(10)">10</button>
+      <button onclick="setStake(50)">50</button>
+      <button onclick="tudoEm()">Tudo em</button>
+    </div>
+
+    <div id="bsInpBox" class="bs-inp-box">
+      <small>Valor da aposta</small>
+      <div class="bs-inp-row">
+        <input type="number" id="stk" value="1.00" min="1" step="0.01" oninput="calc()">
+        <span style="font-size:12px;font-weight:800;color:#8e99ad">BRL</span>
+      </div>
+    </div>
+    <div id="bsErrTxt" class="bs-err-txt"></div>
+
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#8e99ad;margin-bottom:10px">
+      <span>Cotação: <strong id="tOdd" style="color:var(--gd)">1.00</strong></span>
+      <span>Retorno: <strong id="eRet" style="color:#52c41a">R$ 0,00</strong></span>
+    </div>
+
+    <button id="btnConfirmSlip" class="btn-gd" style="width:100%;padding:13px;font-size:14px" onclick="acaoBotaoBoletim()">Confirmar Bilhete</button>
+  </aside>
+</div>
+
+<div id="slipFloat" class="slip-float" onclick="toggleSlip(true)">
+  <span id="floatInfo">🎟️ 1 seleção · Cotação 1.00</span>
+  <span>Abrir Boletim ↑</span>
+</div>
+<footer class="ftr"><strong>+18 · TRADICIONALBET</strong> · Jogue com responsabilidade.</footer>
+
+<nav class="bnav">
+  <button class="active" onclick="go('sports',this)">🏠<br>Início</button>
+  <button onclick="setSch('live');go('sports',this)">🔴<br>Ao vivo</button>
+  <button onclick="go('slots',this)">🎰<br>Slots</button>
+  <button onclick="go('history',this)">🎟️<br>Bilhetes</button>
+  <button onclick="go('account',this)">👤<br>Conta</button>
+</nav>
+
+<div class="modal hidden" id="authM">
+  <div class="mcard">
+    <div class="logo" style="text-align:center;margin-bottom:8px">TRADICIONAL<span>BET</span></div>
+    <div id="sgBox" class="hidden"><input class="fld" id="fName" placeholder="Nome completo"><input class="fld" id="fCpf" placeholder="CPF (11 números)" maxlength="14"></div>
+    <input class="fld" id="fMail" type="email" placeholder="E-mail">
+    <input class="fld" id="fPass" type="password" placeholder="Senha">
+    <button class="btn-gd" style="width:100%;padding:10px" id="aBtn" onclick="doAuth()">Entrar</button>
+    <p id="aMsg" style="font-size:12px;color:var(--gd);text-align:center;margin-top:8px"></p>
+    <p style="font-size:12px;color:var(--gd);text-align:center;margin-top:10px;cursor:pointer" id="aSw" onclick="swAuth()">Criar conta</p>
+    <p style="font-size:11px;color:var(--mt);text-align:center;margin-top:8px;cursor:pointer" onclick="document.getElementById('authM').classList.add('hidden')">Fechar</p>
+  </div>
+</div>
+
+<div class="modal hidden" id="saqueM">
+  <div class="mcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong>Sacar via PIX</strong>
+      <button class="btn-dk" onclick="closeSaque()">✕</button>
+    </div>
+    <p style="font-size:12px;color:var(--mt);margin-bottom:10px">Saldo disponível: <strong style="color:var(--gd)" id="saqueDisp">R$ 0,00</strong></p>
+    <input class="fld" id="saqueChave" placeholder="Sua chave PIX (CPF, e-mail, telefone ou aleatória)">
+    <input class="fld" id="saqueValor" type="number" min="30" placeholder="Valor do saque (mín. R$ 30,00)">
+    <button class="btn-gd" style="width:100%;padding:10px" onclick="solicitarSaque()">Confirmar Saque</button>
+    <div id="saqueMsg" style="font-size:12px;color:var(--gd);margin-top:8px;text-align:center"></div>
+  </div>
+</div>
+<div class="modal hidden" id="pixM">
+  <div class="mcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong style="color:var(--gd)">Depósito via PIX</strong>
+      <button class="btn-dk" onclick="document.getElementById('pixM').classList.add('hidden')">✕</button>
+    </div>
+    <input class="fld" id="pVal" type="number" min="10" placeholder="Valor do depósito (mín. R$ 10,00)">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
+      <button class="btn-dk" onclick="document.getElementById('pVal').value=20">R$ 20</button>
+      <button class="btn-dk" onclick="document.getElementById('pVal').value=30">R$ 30</button>
+      <button class="btn-dk" onclick="document.getElementById('pVal').value=50">R$ 50</button>
+      <button class="btn-dk" onclick="document.getElementById('pVal').value=100">R$ 100</button>
+    </div>
+    <button class="btn-gd" style="width:100%;padding:10px" onclick="gerarPixCpf()">Gerar QR Code PIX</button>
+    <p id="pMsg" style="font-size:12px;color:var(--gd);text-align:center;margin-top:8px"></p>
+    <div id="pArea" class="hidden" style="text-align:center;margin-top:10px">
+      <img id="pQr" style="width:180px;height:180px;background:#fff;padding:6px;border-radius:8px;margin-bottom:8px">
+      <input class="fld" id="pCode" readonly style="font-size:11px">
+      <button class="btn-gd" style="width:100%;padding:9px" onclick="copiarPix()">📋 Copiar Código PIX</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="ticketM" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="mcard" style="background:#161920;border:1px solid #2c3342;max-width:400px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263044;padding-bottom:10px;margin-bottom:10px">
+      <div>
+        <div class="logo" style="font-size:17px">TRADICIONAL<span>BET</span></div>
+        <small style="font-size:11px;color:#8e99ad"><span id="tmCode">GP-000000</span> · <span id="tmDate">--/--</span></small>
+      </div>
+      <span id="tmBadge" style="font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(242,183,5,.15);color:#f2b705">EM ABERTO</span>
+    </div>
 
     <div id="tmSelections" style="max-height:240px;overflow-y:auto;margin-bottom:12px"></div>
 
@@ -14,7 +419,7 @@
       <button class="btn-dk" style="padding:11px;font-size:12px" onclick="copiarCodigoBilhete()">📋 Copiar Código</button>
     </div>
     <button class="btn-dk" style="width:100%;padding:9px;font-size:12px;color:#8e99ad" onclick="document.getElementById('ticketM').classList.add('hidden')">Fechar Comprovante</button>
-      </div>
+  </div>
 </div>
 
 <button onclick="abrirSuporte()" style="position:fixed;right:14px;bottom:122px;z-index:44;background:#1b2232;border:1px solid var(--gd);color:var(--gd);border-radius:99px;padding:8px 13px;font-size:12px;font-weight:800;box-shadow:0 4px 15px rgba(0,0,0,.6)">💬 Suporte</button>
@@ -49,9 +454,9 @@ function getDb() {
 }
 let usr = null, sg = false, sel = [], games = [], ct = "Todas", sc = "all";
 
-const PIX_CHAVE_CPF = "71515972402";
-const PIX_NOME = "GANZALENGOBET";
-const PIX_CIDADE = "RECIFE";
+const PIX_CHAVE_CPF = "ca69587d-ae79-419f-a00d-54310ac4808c";
+const PIX_NOME = "PAGUEZY";
+const PIX_CIDADE = "SAO PAULO";
 
 /* DEPÓSITO PIX */
 function openPix() {
@@ -298,48 +703,11 @@ function renderDetalheJogo() {
   `;
 
   const grupos = [
-    {
-      cat: "MAIN",
-      titulo: "Resultado da partida",
-      opcoes: [
-        { c: "1", lbl: `1 · ${m.h}` },
-        { c: "X", lbl: "X · Empate" },
-        { c: "2", lbl: `2 · ${m.a}` }
-      ]
-    },
-    {
-      cat: "MAIN",
-      titulo: "Dupla chance",
-      opcoes: [
-        { c: "1X", lbl: "1X" },
-        { c: "12", lbl: "1 ou 2" },
-        { c: "X2", lbl: "X2" }
-      ]
-    },
-    {
-      cat: "GOALS",
-      titulo: "Total de Gols (2.5)",
-      opcoes: [
-        { c: "O2.5", lbl: "Mais de 2.5" },
-        { c: "U2.5", lbl: "Menos de 2.5" }
-      ]
-    },
-    {
-      cat: "GOALS",
-      titulo: "Total de Gols (1.5)",
-      opcoes: [
-        { c: "O1.5", lbl: "Mais de 1.5" },
-        { c: "U1.5", lbl: "Menos de 1.5" }
-      ]
-    },
-    {
-      cat: "GOALS",
-      titulo: "Ambas as equipes marcam",
-      opcoes: [
-        { c: "GG", lbl: "Sim" },
-        { c: "NG", lbl: "Não" }
-      ]
-    }
+    { cat: "MAIN", titulo: "Resultado da partida", opcoes: [{ c: "1", lbl: `1 · ${m.h}` }, { c: "X", lbl: "X · Empate" }, { c: "2", lbl: `2 · ${m.a}` }] },
+    { cat: "MAIN", titulo: "Dupla chance", opcoes: [{ c: "1X", lbl: "1X" }, { c: "12", lbl: "1 ou 2" }, { c: "X2", lbl: "X2" }] },
+    { cat: "GOALS", titulo: "Total de Gols (2.5)", opcoes: [{ c: "O2.5", lbl: "Mais de 2.5" }, { c: "U2.5", lbl: "Menos de 2.5" }] },
+    { cat: "GOALS", titulo: "Total de Gols (1.5)", opcoes: [{ c: "O1.5", lbl: "Mais de 1.5" }, { c: "U1.5", lbl: "Menos de 1.5" }] },
+    { cat: "GOALS", titulo: "Ambas as equipes marcam", opcoes: [{ c: "GG", lbl: "Sim" }, { c: "NG", lbl: "Não" }] }
   ];
 
   const visiveis = grupos.filter(gr => matchDetalheFiltro === "ALL" || gr.cat === matchDetalheFiltro);
@@ -381,7 +749,7 @@ function render() {
   document.getElementById("list").innerHTML = Object.entries(g).map(([lg, ms]) => `
     <div class="lg">
       <div class="lg-h">🏆 ${lg}</div>
-            ${ms.map(m => {
+      ${ms.map(m => {
         const totalAbertos = Object.values(m.o || {}).filter(v => v !== null && v !== undefined).length;
         const extras = Math.max(0, totalAbertos - cols.length);
         const lblExtras = extras > 0 ? `+${extras} ${extras === 1 ? "mercado" : "mercados"} ›` : "Ver jogo ›";
@@ -410,8 +778,8 @@ function render() {
               return `<button class="odd ${sel.some(s => s.id === m.id && s.c === x.c) ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${val})"><small>${x.lbl}</small><strong>${Number(val).toFixed(2)}</strong></button>`;
             }).join("")}
           </div>
-        </div>
-            `; }).join("")}
+        </div>`;
+      }).join("")}
     </div>
   `).join("") || '<div class="box">Nenhum jogo encontrado.</div>';
 
@@ -419,7 +787,6 @@ function render() {
     renderDetalheJogo();
   }
 }
-
 function toggleSlip(abrir) {
   const box = document.getElementById("slipBox");
   const bg = document.getElementById("slipBackdrop");
@@ -531,7 +898,7 @@ function calc() {
   const btnAct = document.getElementById("btnConfirmSlip");
 
   semSaldoBoletim = v > saldo;
-    const temSuperOdd = sel.some(s => s.c === "SUPER_CHELSEA");
+  const temSuperOdd = sel.some(s => s.c === "SUPER_CHELSEA");
   if (temSuperOdd && v > 5) { document.getElementById("stk").value = "5.00"; return calc(); }
   if (inpBox) inpBox.classList.toggle("err", semSaldoBoletim);
   if (errTxt) {
@@ -566,6 +933,7 @@ function acaoBotaoBoletim() {
     saveT();
   }
 }
+
 function loadPre() {
   if (!document.getElementById("preC").value.trim()) return;
   if (games.length >= 2) {
@@ -628,28 +996,7 @@ async function saveT() {
   alert(`✅ Bilhete ${code} confirmado! Novo saldo: R$ ${saldoFmt}`);
   go("history");
 }
-
-/* CONFERÊNCIA AUTOMÁTICA DE BILHETES */
-function avaliarPalpite(selecao, jogo) {
-  if (!jogo || jogo.status !== "FINISHED" || jogo.hs === null || jogo.as === null) return "pending";
-  const h = Number(jogo.hs), a = Number(jogo.as), total = h + a;
-  switch (selecao.c) {
-    case "1": return h > a ? "won" : "lost";
-    case "X": return h === a ? "won" : "lost";
-    case "2": return a > h ? "won" : "lost";
-    case "1X": return h >= a ? "won" : "lost";
-    case "12": return h !== a ? "won" : "lost";
-    case "X2": return a >= h ? "won" : "lost";
-    case "O2.5": return total > 2.5 ? "won" : "lost";
-    case "U2.5": return total < 2.5 ? "won" : "lost";
-    case "O1.5": return total > 1.5 ? "won" : "lost";
-    case "U1.5": return total < 1.5 ? "won" : "lost";
-    case "GG": return (h > 0 && a > 0) ? "won" : "lost";
-    case "NG": return (h === 0 || a === 0) ? "won" : "lost";
-    default: return "pending";
-  }
-}
-
+/* CONFERÊNCIA E HISTÓRICO DE BILHETES */
 async function conferirMeusBilhetes(avisar = false) {
   if (!db || !usr) return;
   const { data: resApi, error } = await db.functions.invoke("football-v3", {
@@ -667,6 +1014,7 @@ async function conferirMeusBilhetes(avisar = false) {
     alert("Nenhum jogo dos seus bilhetes finalizou ainda.");
   }
 }
+
 let ticketsCache = [];
 let ticketAtual = null;
 
@@ -706,7 +1054,7 @@ async function showH() {
     return `<div class="slip-it" style="cursor:pointer;transition:border-color .15s" onclick="abrirDetalhesBilhete(${idx})">
       <div class="slip-top"><span>${t.id}</span><span style="color:${corSt}">${txtSt}</span></div>
       <small style="color:var(--mt)">${t.dt}</small>
-            <div style="margin:6px 0">${t.s.map(x => {
+      <div style="margin:6px 0">${t.s.map(x => {
         const stJ = t.st === "won" ? "won" : (x.res || "pending");
         const ico = stJ === "won" ? "✅" : (stJ === "lost" ? "❌" : "⏳");
         const pl = x.placar ? ` [${x.placar}]` : "";
@@ -727,11 +1075,9 @@ function abrirDetalhesBilhete(idx) {
 
   const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   setTxt("tmCode", t.id);
-  setTxt("tkCode", t.id);
   setTxt("tmDate", t.dt);
-  setTxt("tkDate", t.dt);
 
-  const badge = document.getElementById("tmBadge") || document.getElementById("tkBadge");
+  const badge = document.getElementById("tmBadge");
   if (badge) {
     if (t.st === "won") {
       badge.textContent = "GANHOU";
@@ -748,7 +1094,7 @@ function abrirDetalhesBilhete(idx) {
     }
   }
 
-  const boxJogos = document.getElementById("tmSelections") || document.getElementById("tkJogos");
+  const boxJogos = document.getElementById("tmSelections");
   if (boxJogos) {
     boxJogos.innerHTML = t.s.map(x => {
       const stJ = t.st === "won" ? "won" : (x.res || "pending");
@@ -774,39 +1120,28 @@ function abrirDetalhesBilhete(idx) {
     }).join("");
   }
 
-  const tipoTxt = t.s.length > 1 ? `Múltipla (${t.s.length})` : "Simples";
-  const stakeTxt = "R$ " + Number(t.v).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
-  const oddTxt = Number(t.od).toFixed(2);
-  const retTxt = "R$ " + Number(t.ret).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
-
-  setTxt("tmType", tipoTxt); setTxt("tkTipo", tipoTxt);
-  setTxt("tmStake", stakeTxt); setTxt("tkStake", stakeTxt);
-  setTxt("tmOdd", oddTxt); setTxt("tkOdd", oddTxt);
-  setTxt("tmReturn", retTxt); setTxt("tkRet", retTxt);
+  setTxt("tmType", t.s.length > 1 ? `Múltipla (${t.s.length})` : "Simples");
+  setTxt("tmStake", "R$ " + Number(t.v).toLocaleString("pt-BR", { minimumFractionDigits: 2 }));
+  setTxt("tmOdd", Number(t.od).toFixed(2));
+  setTxt("tmReturn", "R$ " + Number(t.ret).toLocaleString("pt-BR", { minimumFractionDigits: 2 }));
 
   document.getElementById("ticketM").classList.remove("hidden");
 }
 async function compartilharBilhete() {
   if (!ticketAtual) return;
-
   const t = ticketAtual;
   const itens = t.s || [];
   const W = 680;
-  const alturaHeader = 115;
-  const alturaItem = 128;
-  const alturaFooter = 285;
-  const H = alturaHeader + (itens.length * alturaItem) + alturaFooter;
+  const H = 115 + (itens.length * 128) + 285;
 
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d");
 
-  // Fundo estilo papel térmico / comprovante clássico
   ctx.fillStyle = "#fbf5dc";
   ctx.fillRect(0, 0, W, H);
 
-  // Borda superior escura
   ctx.fillStyle = "#121722";
   ctx.fillRect(0, 0, W, 68);
   ctx.font = "italic 900 28px system-ui, sans-serif";
@@ -834,8 +1169,6 @@ async function compartilharBilhete() {
   };
 
   let y = 105;
-
-  // Lista de cada jogo do bilhete
   itens.forEach((x) => {
     const stJ = t.st === "won" ? "won" : (x.res || "pending");
     const statusTxt = stJ === "won" ? "Ganhou" : (stJ === "lost" ? "Perdeu" : "Aberta");
@@ -876,19 +1209,15 @@ async function compartilharBilhete() {
     y += 30;
   });
 
-  // Resumo financeiro
-  const linhasResumo = [
+  [
     ["Quantidade de Jogos:", String(itens.length)],
     ["Cotação:", Number(t.od).toFixed(2).replace(".", ",")],
     ["Total Apostado:", "R$ " + Number(t.v).toLocaleString("pt-BR", { minimumFractionDigits: 2 })],
     ["Possível Retorno:", "R$ " + Number(t.ret).toLocaleString("pt-BR", { minimumFractionDigits: 2 })]
-  ];
-
-  linhasResumo.forEach(([lbl, val]) => {
+  ].forEach(([lbl, val]) => {
     ctx.font = "500 21px system-ui, sans-serif";
     ctx.fillStyle = "#1f2937";
     ctx.fillText(lbl, 28, y);
-
     ctx.font = "700 21px system-ui, sans-serif";
     ctx.fillStyle = "#111827";
     ctx.textAlign = "right";
@@ -901,12 +1230,10 @@ async function compartilharBilhete() {
   linhaTracejada(y);
   y += 34;
 
-  // Código centralizado
   ctx.textAlign = "center";
   ctx.font = "500 20px system-ui, sans-serif";
   ctx.fillStyle = "#374151";
   ctx.fillText("Bilhete", W / 2, y);
-
   y += 30;
   ctx.font = "900 26px system-ui, sans-serif";
   ctx.fillStyle = "#111827";
@@ -917,7 +1244,6 @@ async function compartilharBilhete() {
   linhaTracejada(y);
   y += 28;
 
-  // Texto legal
   ctx.font = "500 16px system-ui, sans-serif";
   ctx.fillStyle = "#374151";
   ctx.fillText("Em caso de ERROS de cotacao no sistema, as APOSTAS", 28, y);
@@ -927,7 +1253,6 @@ async function compartilharBilhete() {
   ctx.font = "700 16px system-ui, sans-serif";
   ctx.fillText("TRADICIONALBET · Confira seu bilhete pelo codigo acima.", 28, y);
 
-  // Barra inferior de status geral
   const corBarra = t.st === "won" ? "#16a34a" : (t.st === "lost" ? "#dc2626" : "#1d4ed8");
   const txtBarra = t.st === "won" ? "Ganhou" : (t.st === "lost" ? "Perdido" : "Aberto");
   ctx.fillStyle = corBarra;
@@ -937,23 +1262,15 @@ async function compartilharBilhete() {
   ctx.textAlign = "center";
   ctx.fillText(txtBarra, W / 2, H - 20);
 
-  // Converte para imagem PNG e envia pelo WhatsApp / Compartilhamento nativo
   canvas.toBlob(async (blob) => {
     if (!blob) return;
     const arquivo = new File([blob], `Bilhete-${t.id}.png`, { type: "image/png" });
-
     if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
       try {
-        await navigator.share({
-          files: [arquivo],
-          title: `Bilhete ${t.id}`,
-          text: `🎟️ Bilhete ${t.id} · TRADICIONALBET`
-        });
+        await navigator.share({ files: [arquivo], title: `Bilhete ${t.id}`, text: `🎟️ Bilhete ${t.id} · TRADICIONALBET` });
         return;
       } catch (_) {}
     }
-
-    // Fallback: se o navegador não suportar envio direto de arquivo, baixa a imagem na galeria
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = `Bilhete-${t.id}.png`;
@@ -961,12 +1278,12 @@ async function compartilharBilhete() {
     alert(`✅ Imagem do bilhete ${t.id} salva! Agora é só enviar no WhatsApp.`);
   }, "image/png");
 }
+
 async function copiarCodigoBilhete() {
   if (!ticketAtual) return;
   await navigator.clipboard.writeText(ticketAtual.id);
   alert(`✅ Código ${ticketAtual.id} copiado!`);
 }
-
 /* NAVEGAÇÃO E FILTROS */
 function setCh(c, el) { ct = c; document.querySelectorAll(".chip").forEach(x => x.classList.remove("active")); el.classList.add("active"); render(); }
 function setLg(c, el) { ct = c; document.querySelectorAll(".side-btn").forEach(x => x.classList.remove("active")); el.classList.add("active"); go("sports"); render(); }
@@ -1089,6 +1406,7 @@ async function carregarTransacoes() {
   }
   renderTransacoes();
 }
+
 /* SAQUE VIA RPC */
 async function openSaque() {
   if (!usr) {
@@ -1160,158 +1478,108 @@ async function girarSlot() {
   msg.textContent = premio > 0 ? `🎉 GANHOU R$ ${premio.toFixed(2)}!` : `Não foi dessa vez. Tente novamente!`;
   btn.disabled = false;
 }
-
 /* PAINEL ADMIN */
-let cliquesLogo = 0;
+let logoCliques = 0;
 function toqueLogo() {
-  cliquesLogo++;
-  if (cliquesLogo >= 5) { cliquesLogo = 0; go("admin"); }
-  setTimeout(() => { cliquesLogo = 0; }, 3000);
+  logoCliques++;
+  if (logoCliques >= 5) {
+    logoCliques = 0;
+    go("admin");
+  }
 }
 
 async function carregarAdmin() {
   const senha = document.getElementById("admPass").value;
   const msg = document.getElementById("admMsg");
-  const area = document.getElementById("admArea");
-  const lista = document.getElementById("admPixList");
-  if (!senha) { msg.textContent = "Digite a senha de administrador."; return; }
   msg.textContent = "Verificando acesso...";
-  const { data, error } = await db.rpc("admin_listar_pix", { p_senha: senha });
-  if (error) { area.classList.add("hidden"); msg.textContent = "Senha incorreta ou erro: " + error.message; return; }
-  area.classList.remove("hidden");
-  msg.textContent = "✅ Painel liberado!";
-  lista.innerHTML = data.length ? data.map(d => `
-    <div class="slip-it" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <div><strong>R$ ${Number(d.amount).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong><small style="display:block;color:var(--mt)">${d.email || "Usuário"} · TXID: ${d.txid}</small></div>
-      <button class="btn-gd" onclick="aprovarPixAdmin('${d.txid}')">Aprovar</button>
-    </div>
-  `).join("") : "Nenhum depósito pendente no momento.";
-  carregarSaquesAdmin();
-  carregarBilhetesAdmin();
-    carregarSuporteAdmin();
-}
+  const { data: pixs, error } = await db.rpc("admin_listar_pix", { p_senha: senha });
+  if (error) {
+    msg.textContent = "❌ " + error.message;
+    document.getElementById("admArea").classList.add("hidden");
+    return;
+  }
+  msg.textContent = "✅ Acesso liberado!";
+  document.getElementById("admArea").classList.remove("hidden");
 
-async function aprovarPixAdmin(txid) {
-  const senha = document.getElementById("admPass").value;
-  const { data, error } = await db.rpc("admin_aprovar_pix", { p_txid: txid, p_senha: senha });
-  if (error) { alert("Erro: " + error.message); return; }
-  alert(data);
-  carregarAdmin();
+  document.getElementById("admPixList").innerHTML = (pixs && pixs.length)
+    ? pixs.map(p => `
+      <div class="slip-it" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>R$ ${Number(p.amount).toFixed(2)}</strong> · ${p.user_email || "Usuário"}<br>
+          <small style="color:var(--mt)">TXID: ${p.txid}</small>
+        </div>
+        <button class="btn-gd" onclick="aprovarPixAdmin('${p.id}')">Aprovar</button>
+      </div>`).join("")
+    : "Nenhum depósito pendente.";
+
+  const { data: saques } = await db.rpc("admin_listar_saques", { p_senha: senha });
+  document.getElementById("admSaquesList").innerHTML = (saques && saques.length)
+    ? saques.map(s => `
+      <div class="slip-it" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong style="color:var(--gd)">R$ ${Number(s.amount).toFixed(2)}</strong> · ${s.user_email || "Usuário"}<br>
+          <small style="color:var(--mt)">Chave PIX: ${s.pix_key}</small>
+        </div>
+        <button class="btn-gd" onclick="aprovarSaqueAdmin('${s.id}')">Marcar Pago</button>
+      </div>`).join("")
+    : "Nenhum saque pendente.";
+
+  const { data: tks } = await db.rpc("admin_listar_tickets", { p_senha: senha });
+  document.getElementById("admTicketsList").innerHTML = (tks && tks.length)
+    ? tks.map(t => `
+      <div class="slip-it">
+        <div class="slip-top"><span>${t.ticket_code} · ${t.user_email || "Usuário"}</span><span>Retorno: R$ ${Number(t.potential_return).toFixed(2)}</span></div>
+        <small style="color:var(--mt)">Aposta: R$ ${Number(t.stake).toFixed(2)} · Cotação: ${Number(t.total_odd).toFixed(2)}</small>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn-gd" style="flex:1" onclick="liquidarTicketAdmin('${t.ticket_code}','won')">✅ Pagou (Ganhou)</button>
+          <button class="btn-dk" style="flex:1;color:var(--rd)" onclick="liquidarTicketAdmin('${t.ticket_code}','lost')">❌ Perdeu</button>
+        </div>
+      </div>`).join("")
+    : "Nenhum bilhete em aberto.";
+
+  carregarSuporteAdmin();
 }
 
 async function enviarBonusAdmin() {
   const senha = document.getElementById("admPass").value;
   const email = document.getElementById("admMail").value.trim();
   const valor = parseFloat(document.getElementById("admBonusVal").value);
-  if (!email || !valor || valor <= 0) { alert("Preencha o e-mail e um valor válido."); return; }
-  const { data, error } = await db.rpc("admin_dar_bonus", { p_email: email, p_valor: valor, p_senha: senha });
-  if (error) { alert("Erro: " + error.message); return; }
-  alert(data);
-  document.getElementById("admBonusVal").value = "";
-}
-
-async function carregarSaquesAdmin() {
-  const senha = document.getElementById("admPass").value;
-  const lista = document.getElementById("admSaquesList");
-  if (!lista) return;
-  const { data, error } = await db.rpc("admin_listar_saques", { p_senha: senha });
-  if (error) { lista.innerHTML = "Erro: " + error.message; return; }
-  lista.innerHTML = data && data.length ? data.map(w => `
-    <div class="slip-it">
-      <div class="slip-top"><span>R$ ${Number(w.amount).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</span><span style="color:var(--gd)">${w.email || "Usuário"}</span></div>
-      <small style="display:block;color:var(--mt);margin:4px 0">Chave PIX: <b style="color:#fff">${w.pix_key}</b></small>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <button class="btn-gd" style="flex:1;background:#52c41a;color:#fff" onclick="processarSaqueAdmin('${w.id}','paid')">✅ Pago</button>
-        <button class="btn-dk" style="flex:1;border-color:var(--rd);color:var(--rd)" onclick="processarSaqueAdmin('${w.id}','rejected')">❌ Recusar</button>
-      </div>
-    </div>
-  `).join("") : "Nenhum saque pendente no momento.";
-}
-
-async function processarSaqueAdmin(id, acao) {
-  if (!confirm("Confirmar ação neste saque?")) return;
-  const senha = document.getElementById("admPass").value;
-  const { data, error } = await db.rpc("admin_processar_saque", { p_id: id, p_acao: acao, p_senha: senha });
-  if (error) { alert("Erro: " + error.message); return; }
-  alert(data);
-  carregarSaquesAdmin();
-}
-
-async function carregarBilhetesAdmin() {
-  const senha = document.getElementById("admPass").value;
-  const lista = document.getElementById("admTicketsList");
-  if (!lista) return;
-  const { data, error } = await db.rpc("admin_listar_bilhetes", { p_senha: senha });
-  if (error) { lista.innerHTML = "Erro: " + error.message; return; }
-  lista.innerHTML = data && data.length ? data.map(t => `
-    <div class="slip-it">
-      <div class="slip-top"><span>${t.ticket_code} · ${t.email || "Usuário"}</span><span style="color:var(--gd)">Retorno: R$ ${Number(t.potential_return).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</span></div>
-      <div style="margin:6px 0;color:var(--tx)">${(t.selections || []).map(x => `${x.h} x ${x.a} · <b>${x.lb} (${Number(x.o).toFixed(2)})</b>`).join("<br>")}</div>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <button class="btn-gd" style="flex:1;background:#52c41a;color:#fff" onclick="liquidarBilheteAdmin('${t.ticket_code}','won')">✅ Ganhou</button>
-        <button class="btn-dk" style="flex:1;border-color:var(--rd);color:var(--rd)" onclick="liquidarBilheteAdmin('${t.ticket_code}','lost')">❌ Perdeu</button>
-      </div>
-    </div>
-  `).join("") : "Nenhum bilhete em aberto no momento.";
-}
-
-async function liquidarBilheteAdmin(code, resultado) {
-  if (!confirm(`Confirmar resultado (${resultado}) para o bilhete ${code}?`)) return;
-  const senha = document.getElementById("admPass").value;
-  const { data, error } = await db.rpc("admin_liquidar_bilhete", { p_ticket_code: code, p_resultado: resultado, p_senha: senha });
-  if (error) { alert("Erro: " + error.message); return; }
-  alert(data);
-  carregarBilhetesAdmin();
-}
-  async function carregarSuporteAdmin() {
-  const senha = document.getElementById("admPass").value;
-  const lista = document.getElementById("admSupList");
-  if (!lista) return;
-  const { data, error } = await db.rpc("admin_listar_suporte", { p_senha: senha });
-  if (error) { lista.innerHTML = "Erro: " + error.message; return; }
-
-  const porUsuario = {};
-  (data || []).forEach(m => {
-    if (!porUsuario[m.user_id]) {
-      porUsuario[m.user_id] = { user_id: m.user_id, email: m.user_email || "Usuário", msgs: [] };
-    }
-    porUsuario[m.user_id].msgs.unshift(m);
-  });
-
-  const conversas = Object.values(porUsuario);
-  lista.innerHTML = conversas.length ? conversas.map((c, idx) => `
-    <div class="slip-it">
-      <div class="slip-top"><span>👤 ${c.email}</span><small style="color:var(--gd)">${c.msgs.length} msg(s)</small></div>
-      <div style="background:var(--bg);border:1px solid var(--bd);border-radius:7px;padding:7px;margin:6px 0;max-height:110px;overflow-y:auto">
-        ${c.msgs.slice(-4).map(m => `<div style="margin-bottom:4px;color:${m.sender === "admin" ? "var(--gd)" : "#fff"}"><b>${m.sender === "admin" ? "Você:" : "Cliente:"}</b> ${String(m.message).replace(/</g, "&lt;")}</div>`).join("")}
-      </div>
-      <div style="display:flex;gap:6px">
-        <input id="respSup_${idx}" class="fld" placeholder="Responder cliente..." style="margin:0;flex:1;padding:7px">
-        <button class="btn-gd" onclick="responderSuporteAdmin('${c.user_id}','${c.email}',${idx})">Enviar</button>
-      </div>
-    </div>
-  `).join("") : "Nenhuma mensagem no suporte.";
-}
-
-async function responderSuporteAdmin(userId, email, idx) {
-  const senha = document.getElementById("admPass").value;
-  const inp = document.getElementById("respSup_" + idx);
-  const txt = inp?.value.trim();
-  if (!txt) return alert("Digite uma resposta.");
-  const { data, error } = await db.rpc("admin_responder_suporte", {
-    p_user_id: userId, p_email: email, p_msg: txt, p_senha: senha
-  });
+  if (!email || !valor) return alert("Preencha e-mail e valor.");
+  const { data, error } = await db.rpc("admin_adicionar_saldo", { p_senha: senha, p_email: email, p_valor: valor });
   if (error) return alert("Erro: " + error.message);
-  inp.value = "";
   alert("✅ " + data);
-  carregarSuporteAdmin();
 }
+
+async function aprovarPixAdmin(id) {
+  const senha = document.getElementById("admPass").value;
+  const { data, error } = await db.rpc("admin_aprovar_pix", { p_senha: senha, p_deposit_id: id });
+  if (error) return alert("Erro: " + error.message);
+  alert("✅ " + data);
+  carregarAdmin();
+}
+
+async function aprovarSaqueAdmin(id) {
+  const senha = document.getElementById("admPass").value;
+  const { data, error } = await db.rpc("admin_aprovar_saque", { p_senha: senha, p_withdrawal_id: id });
+  if (error) return alert("Erro: " + error.message);
+  alert("✅ " + data);
+  carregarAdmin();
+}
+
+async function liquidarTicketAdmin(code, st) {
+  const senha = document.getElementById("admPass").value;
+  const { data, error } = await db.rpc("admin_liquidar_ticket", { p_senha: senha, p_ticket_code: code, p_status: st });
+  if (error) return alert("Erro: " + error.message);
+  alert("✅ " + data);
+  carregarAdmin();
+}
+
 /* SUPORTE AO VIVO */
 let supTimer = null;
 
 function abrirSuporte() {
   if (!usr) {
-    document.getElementById("aMsg").textContent = "Faça login para falar com o suporte.";
+    document.getElementById("aMsg").textContent = "Entre na sua conta para falar com o suporte.";
     document.getElementById("authM").classList.remove("hidden");
     return;
   }
@@ -1327,33 +1595,36 @@ function fecharSuporte() {
 }
 
 async function carregarMsgsSuporte() {
+  if (!db || !usr) return;
   const box = document.getElementById("supMsgs");
-  if (!db || !usr || !box) return;
   const { data } = await db.from("gp_support")
     .select("*")
     .eq("user_id", usr.id)
     .order("created_at", { ascending: true })
     .limit(50);
 
-  const boasVindas = `<div style="align-self:flex-start;background:#1f2636;color:#fff;padding:8px 11px;border-radius:10px 10px 10px 2px;max-width:85%">Olá! 👋 Como podemos ajudar com seu depósito, saque ou bilhete hoje?</div>`;
+  if (!data || !data.length) {
+    box.innerHTML = '<div style="text-align:center;color:var(--mt);margin:auto">Olá! Envie sua mensagem abaixo que responderemos em instantes.</div>';
+    return;
+  }
 
-  const msgsHtml = (data || []).map(m => {
-    const ehUser = m.sender === "user";
+  box.innerHTML = data.map(m => {
+    const isAdmin = m.sender === "admin";
     const hora = new Date(m.created_at).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-    return `<div style="align-self:${ehUser ? "flex-end" : "flex-start"};background:${ehUser ? "var(--gd)" : "#1f2636"};color:${ehUser ? "#111" : "#fff"};padding:8px 11px;border-radius:${ehUser ? "10px 10px 2px 10px" : "10px 10px 10px 2px"};max-width:85%;font-weight:${ehUser ? "600" : "400"}">
-      <div>${String(m.message).replace(/</g, "&lt;")}</div>
-      <small style="display:block;text-align:right;font-size:9px;opacity:.7;margin-top:2px">${ehUser ? "Você" : "Suporte"} · ${hora}</small>
-    </div>`;
+    return `
+      <div style="align-self:${isAdmin ? "flex-start" : "flex-end"};max-width:82%;background:${isAdmin ? "#1b2232" : "rgba(242,183,5,.16)"};border:1px solid ${isAdmin ? "#2c364a" : "rgba(242,183,5,.4)"};border-radius:10px;padding:8px 10px">
+        <small style="display:block;font-size:10px;font-weight:800;color:${isAdmin ? "#52c41a" : "var(--gd)"};margin-bottom:2px">${isAdmin ? "Suporte TRADICIONALBET" : "Você"} · ${hora}</small>
+        <div style="color:#fff;word-break:break-word">${m.message.replace(/</g, "&lt;")}</div>
+      </div>`;
   }).join("");
-
-  box.innerHTML = boasVindas + msgsHtml;
   box.scrollTop = box.scrollHeight;
 }
 
 async function enviarMsgSuporte() {
+  if (!db || !usr) return;
   const inp = document.getElementById("supInp");
   const txt = inp.value.trim();
-  if (!txt || !db || !usr) return;
+  if (!txt) return;
   inp.value = "";
   await db.from("gp_support").insert({
     user_id: usr.id,
@@ -1363,50 +1634,40 @@ async function enviarMsgSuporte() {
   });
   carregarMsgsSuporte();
 }
-  async function carregarSuporteAdmin() {
+
+async function carregarSuporteAdmin() {
   const senha = document.getElementById("admPass").value;
-  const lista = document.getElementById("admSupList");
-  if (!lista) return;
-  const { data, error } = await db.rpc("admin_listar_suporte", { p_senha: senha });
-  if (error) { lista.innerHTML = "Erro: " + error.message; return; }
-
-  const porUsuario = {};
-  (data || []).forEach(m => {
-    if (!porUsuario[m.user_id]) {
-      porUsuario[m.user_id] = { user_id: m.user_id, email: m.user_email || "Usuário", msgs: [] };
-    }
-    porUsuario[m.user_id].msgs.unshift(m);
-  });
-
-  const conversas = Object.values(porUsuario);
-  lista.innerHTML = conversas.length ? conversas.map((c, idx) => `
+  const box = document.getElementById("admSupList");
+  if (!box || !senha) return;
+  const { data } = await db.rpc("admin_listar_suporte", { p_senha: senha });
+  if (!data || !data.length) {
+    box.innerHTML = "Nenhuma mensagem no momento.";
+    return;
+  }
+  box.innerHTML = data.map(m => `
     <div class="slip-it">
-      <div class="slip-top"><span>👤 ${c.email}</span><small style="color:var(--gd)">${c.msgs.length} msg(s)</small></div>
-      <div style="background:var(--bg);border:1px solid var(--bd);border-radius:7px;padding:7px;margin:6px 0;max-height:110px;overflow-y:auto">
-        ${c.msgs.slice(-4).map(m => `<div style="margin-bottom:4px;color:${m.sender === "admin" ? "var(--gd)" : "#fff"}"><b>${m.sender === "admin" ? "Você:" : "Cliente:"}</b> ${String(m.message).replace(/</g, "&lt;")}</div>`).join("")}
+      <div class="slip-top"><span>${m.user_email}</span><small style="color:var(--mt)">${m.sender === "admin" ? "Respondido" : "Cliente"}</small></div>
+      <p style="margin:5px 0;color:#fff">${m.message.replace(/</g, "&lt;")}</p>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input class="fld" id="rep_${m.id}" placeholder="Responder..." style="margin:0;flex:1;padding:6px 8px;font-size:12px">
+        <button class="btn-gd" style="padding:6px 10px" onclick="responderSuporteAdmin('${m.user_id}','${m.user_email}','rep_${m.id}')">Enviar</button>
       </div>
-      <div style="display:flex;gap:6px">
-        <input id="respSup_${idx}" class="fld" placeholder="Responder cliente..." style="margin:0;flex:1;padding:7px">
-        <button class="btn-gd" onclick="responderSuporteAdmin('${c.user_id}','${c.email}',${idx})">Enviar</button>
-      </div>
-    </div>
-  `).join("") : "Nenhuma mensagem no suporte.";
+    </div>`).join("");
 }
 
-async function responderSuporteAdmin(userId, email, idx) {
+async function responderSuporteAdmin(uid, email, inpId) {
   const senha = document.getElementById("admPass").value;
-  const inp = document.getElementById("respSup_" + idx);
-  const txt = inp?.value.trim();
-  if (!txt) return alert("Digite uma resposta.");
+  const txt = document.getElementById(inpId).value.trim();
+  if (!txt) return;
   const { data, error } = await db.rpc("admin_responder_suporte", {
-    p_user_id: userId, p_email: email, p_msg: txt, p_senha: senha
+    p_senha: senha, p_user_id: uid, p_email: email, p_message: txt
   });
   if (error) return alert("Erro: " + error.message);
-  inp.value = "";
   alert("✅ " + data);
   carregarSuporteAdmin();
 }
-  /* CARROSSEL DE BANNERS */
+
+/* CARROSSEL DE BANNERS */
 let bannerIdx = 0;
 function mudarBanner(idx) {
   const track = document.getElementById("heroTrack");
@@ -1423,7 +1684,9 @@ function mudarBanner(idx) {
   }
 }
 setInterval(() => mudarBanner(bannerIdx + 1), 4000);
-  function apostarSuperOddChelsea() {
+
+/* SUPER ODD CHELSEA */
+function apostarSuperOddChelsea() {
   const jogoApi = games.find(g =>
     (g.h || "").toLowerCase().includes("chelsea") ||
     (g.a || "").toLowerCase().includes("chelsea")
@@ -1446,24 +1709,25 @@ setInterval(() => mudarBanner(bannerIdx + 1), 4000);
   slip();
   toggleSlip(true);
 }
+
 /* INICIALIZAÇÃO */
-window.addEventListener("load", () => {
-  getDb();
-  loadMatches();
-  if (db) {
-    db.auth.getSession().then(async ({ data }) => {
-      if (data?.session) {
+window.addEventListener("load", async () => {
+  setTimeout(async () => {
+    if (getDb()) {
+      const { data } = await db.auth.getSession();
+      if (data?.session?.user) {
         usr = data.session.user;
         await onLogin();
-        conferirMeusBilhetes(false);
       }
-    });
-  }
-  setInterval(() => {
-    loadMatches(true);
-    if (usr) conferirMeusBilhetes(false);
-  }, 180000);
+    }
+    loadMatches();
+  }, 400);
 });
+
+setInterval(() => {
+  loadMatches(true);
+  if (usr) conferirMeusBilhetes(false);
+}, 180000);
 </script>
 </body>
 </html>
