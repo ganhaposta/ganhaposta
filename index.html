@@ -792,7 +792,61 @@ async function onLogin() {
   const bAdm = document.getElementById("btnAdminMenu");
   if (bAdm && usr.email === "danilogeh14@gmail.com") bAdm.classList.remove("hidden");
 }
+function abrirSubConta(aba) {
+  document.getElementById("accMenuMain")?.classList.add("hidden");
+  document.getElementById("accSubPerfil")?.classList.add("hidden");
+  document.getElementById("accSubSaldo")?.classList.add("hidden");
+  document.getElementById("accSubBonus")?.classList.add("hidden");
 
+  if (aba === "perfil") document.getElementById("accSubPerfil")?.classList.remove("hidden");
+  if (aba === "saldo") {
+    document.getElementById("accSubSaldo")?.classList.remove("hidden");
+    carregarTransacoes();
+  }
+  if (aba === "bonus") document.getElementById("accSubBonus")?.classList.remove("hidden");
+}
+
+function voltarMenuConta() {
+  document.getElementById("accSubPerfil")?.classList.add("hidden");
+  document.getElementById("accSubSaldo")?.classList.add("hidden");
+  document.getElementById("accSubBonus")?.classList.add("hidden");
+  document.getElementById("accMenuMain")?.classList.remove("hidden");
+}
+
+async function copiarIdUsuario() {
+  const idTxt = document.getElementById("accShortId")?.textContent || "";
+  if (!idTxt) return;
+  await navigator.clipboard.writeText(idTxt);
+  alert(`✅ ID ${idTxt} copiado!`);
+}
+
+function atualizarPainelConta(saldoFmt, fbVal) {
+  const guest = document.getElementById("accGuestView");
+  const logged = document.getElementById("accLoggedView");
+  if (!usr) {
+    guest?.classList.remove("hidden");
+    logged?.classList.add("hidden");
+    return;
+  }
+  guest?.classList.add("hidden");
+  logged?.classList.remove("hidden");
+  voltarMenuConta();
+
+  const nome = usr.user_metadata?.full_name || usr.email.split("@")[0];
+  const shortId = String(usr.id || "").replace(/\D/g, "").slice(0, 6).padEnd(6, "0");
+  const fbFmt = "R$ " + Number(fbVal || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set("accHelloName", nome.toUpperCase());
+  set("accShortId", shortId);
+  set("pfNome", nome);
+  set("pfEmail", usr.email);
+  const cpfRaw = String(usr.user_metadata?.cpf || "");
+  set("pfCpf", cpfRaw.length === 11 ? cpfRaw.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.***.***-$4") : "Verificado");
+  set("subSaldoReal", "R$ " + saldoFmt);
+  set("subSaldoFb", fbFmt);
+  set("bonusFbVal", fbFmt);
+}
 /* JOGOS VIA EDGE FUNCTION */
 function badge(name, img) {
   if (img) return `<span class="crest"><img src="${img}" onerror="this.remove()"></span>`;
