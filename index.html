@@ -579,11 +579,37 @@ function copiarPix() {
 }
 
 /* AUTENTICAÇÃO */
+function toggleSenhaVisivel() {
+  const inp = document.getElementById("fPass");
+  if (inp) inp.type = inp.type === "password" ? "text" : "password";
+}
+
+async function esqueciSenha() {
+  if (!getDb()) return alert("Erro de conexão com o banco.");
+  const email = document.getElementById("fMail").value.trim();
+  const msg = document.getElementById("aMsg");
+  if (!email) {
+    msg.textContent = "Digite seu e-mail acima e clique em 'Esqueci minha senha'.";
+    return;
+  }
+  msg.textContent = "Enviando e-mail de recuperação...";
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  msg.textContent = error
+    ? "❌ " + error.message
+    : "✅ Enviamos um link de redefinição de senha para o seu e-mail!";
+}
+
 function swAuth() {
   sg = !sg;
   document.getElementById("sgBox").classList.toggle("hidden", !sg);
-  document.getElementById("aBtn").textContent = sg ? "Cadastrar" : "Entrar";
-  document.getElementById("aSw").textContent = sg ? "Já tenho conta" : "Criar conta";
+  document.getElementById("forgotRow").classList.toggle("hidden", sg);
+  document.getElementById("authTitle").textContent = sg ? "Criar conta" : "Entrar";
+  document.getElementById("authPrompt").textContent = sg ? "Já tem conta?" : "Não tem conta?";
+  document.getElementById("aBtn").textContent = sg ? "Criar conta" : "Entrar";
+  document.getElementById("aSw").textContent = sg ? "Entrar" : "Criar conta";
+  document.getElementById("aMsg").textContent = "";
 }
 
 async function doAuth() {
