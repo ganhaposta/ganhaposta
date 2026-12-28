@@ -1596,6 +1596,7 @@ async function logout() {
   usr = null;
   document.getElementById("hdrLogged")?.classList.add("hidden");
   document.getElementById("hdrGuest")?.classList.remove("hidden");
+    atualizarPainelConta("0,00", 0);
   document.getElementById("hUsr").textContent = "Entrar";
   document.getElementById("hBal").textContent = "0,00";
   document.getElementById("accInfo").textContent = "Visitante · R$ 0,00";
