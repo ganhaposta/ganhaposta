@@ -644,8 +644,9 @@ async function doAuth() {
       if (error) throw error;
       if (data.user) {
         try { await db.from("gp_wallets").upsert({ user_id: data.user.id, balance: 0 }); } catch (_) {}
-        try { await db.functions.invoke("cadastrar-cpf", { body: { cpf, user_id: data.user.id } }); } catch (_) {}
-      }
+                try { await db.rpc("resgatar_freebet_cadastro", { p_cpf: cpf }); } catch (_) {
+                  
+                }
       if (data.session) {
         usr = data.user;
         msg.textContent = "✅ Conta criada com sucesso!";
