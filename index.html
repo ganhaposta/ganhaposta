@@ -785,6 +785,7 @@ async function onLogin() {
     if (fbBox) {
       fbBox.classList.toggle("hidden", fbVal <= 0);
       document.getElementById("fbDisp").textContent = "R$ " + fbVal.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+       atualizarPainelConta(saldoFmt, fbVal);
     }
   }
   carregarTransacoes();
