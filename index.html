@@ -2083,6 +2083,97 @@ async function comprarCartelaBingo(qtd) {
   await carregarSalaBingo();
   renderCartelasBingo([]);
 }
+function renderCartelasBingo(bolasSorteadas) {
+  const box = document.getElementById("bgCardsGrid");
+  if (!box) return;
+  if (!bgMinhasCartelas.length) {
+    box.innerHTML = '<div style="text-align:center;padding:18px;color:var(--mt);font-size:12px;border:1px dashed var(--bd);border-radius:10px">Compre suas cartelas acima para participar desta rodada!</div>';
+    return;
+  }
+  const setBolas = new Set(bolasSorteadas);
+  box.innerHTML = bgMinhasCartelas.map((card, idx) => {
+    const linhasHtml = card.map(row => `
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:4px">
+        ${row.map(n => {
+          const marcado = n === "★" || setBolas.has(n);
+          return `<div style="padding:7px 2px;border-radius:6px;text-align:center;font-weight:800;font-size:12px;background:${marcado ? "var(--gd)" : "var(--bg)"};color:${marcado ? "#111" : "#fff"};border:1px solid ${marcado ? "var(--gd)" : "var(--bd)"}">${n}</div>`;
+        }).join("")}
+      </div>`).join("");
+    return `<div style="background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:6px;color:var(--gd)"><span>CARTELA #${idx + 1}</span><span>B · I · N · G · O</span></div>
+      ${linhasHtml}
+    </div>`;
+  }).join("");
+}
+
+setInterval(async () => {
+  const agora = Math.floor(Date.now() / 1000);
+  const roundId = Math.floor(agora / 120);
+  const sec = agora % 120;
+
+  if (roundId !== bgRoundAtual) {
+    bgRoundAtual = roundId;
+    bgMinhasCartelas = [];
+    bgPremioPagoRodada = false;
+    const rEl = document.getElementById("bgRoundId");
+    if (rEl) rEl.textContent = String(roundId).slice(-4);
+    await carregarSalaBingo();
+    renderCartelasBingo([]);
+  }
+
+  const timerEl = document.getElementById("bgTimer");
+  const phaseEl = document.getElementById("bgPhaseLbl");
+  const stEl = document.getElementById("bgStatusTxt");
+  const ballEl = document.getElementById("bgLastBall");
+  const listEl = document.getElementById("bgDrawnList");
+  const buyEl = document.getElementById("bgBuyBox");
+
+  if (sec < 90) {
+    const rest = 90 - sec;
+    const mm = String(Math.floor(rest / 60)).padStart(2, "0");
+    const ss = String(rest % 60).padStart(2, "0");
+    if (timerEl) timerEl.textContent = `${mm}:${ss}`;
+    if (phaseEl) phaseEl.textContent = "APOSTAS ABERTAS";
+    if (stEl) stEl.textContent = "Compre suas cartelas antes do relógio zerar!";
+    if (ballEl) ballEl.textContent = "--";
+    if (listEl) listEl.innerHTML = "";
+    if (buyEl) buyEl.style.opacity = "1";
+  } else {
+    const idxBola = Math.min(45, Math.floor((sec - 90) * 1.5) + 1);
+    const todas = gerarOrdemBolasRodada(roundId);
+    const atuais = todas.slice(0, idxBola);
+    if (timerEl) timerEl.textContent = `00:${String(120 - sec).padStart(2, "0")}`;
+    if (phaseEl) phaseEl.textContent = "SORTEANDO AO VIVO";
+    if (stEl) stEl.textContent = `Bola ${idxBola} de 45 sorteada!`;
+    if (ballEl) ballEl.textContent = atuais[atuais.length - 1] || "--";
+    if (buyEl) buyEl.style.opacity = "0.5";
+    if (listEl) {
+      listEl.innerHTML = atuais.slice(-10).map(b =>
+        `<span style="width:24px;height:24px;border-radius:50%;background:var(--cd);border:1px solid var(--gd);color:var(--gd);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center">${b}</span>`
+      ).join("");
+    }
+    renderCartelasBingo(atuais);
+
+    if (usr && bgMinhasCartelas.length && !bgPremioPagoRodada) {
+      const setB = new Set(atuais);
+      let melhorMult = 0;
+      bgMinhasCartelas.forEach(card => {
+        const linhasBatidas = card.filter(row => row.every(n => n === "★" || setB.has(n))).length;
+        if (linhasBatidas === 5) melhorMult = Math.max(melhorMult, 25);
+        else if (linhasBatidas >= 1) melhorMult = Math.max(melhorMult, 3);
+      });
+      if (melhorMult > 0 && sec >= 118) {
+        bgPremioPagoRodada = true;
+        const premio = 2 * melhorMult;
+        const { data: novoSaldo } = await db.rpc("creditar_premio_bingo", { p_round_id: roundId, p_premio: premio });
+        if (novoSaldo) {
+          document.getElementById("hBal").textContent = Number(novoSaldo).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+          alert(`🎉 BINGO! Você ganhou R$ ${premio.toFixed(2)} na rodada #${String(roundId).slice(-4)}!`);
+        }
+      }
+    }
+  }
+}, 1000);
 
 /* INICIALIZAÇÃO */
 window.addEventListener("load", async () => {
