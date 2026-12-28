@@ -1077,6 +1077,73 @@ async function saveT() {
   }
   const v = parseFloat(document.getElementById("stk").value) || 0;
   if (v < 1) return alert("O valor mínimo da aposta é R$ 1,00.");
+
+  if (sel.some(s => s.c === "SUPER_CHELSEA")) {
+    if (v > 5) return alert("⚠️ O limite máximo para esta Super Odd é R$ 5,00!");
+    const { data: jaApostou } = await db.from("gp_tickets").select("selections").eq("user_id", usr.id);
+    const repetiu = (jaApostou || []).some(t => (t.selections || []).some(x => x.c === "SUPER_CHELSEA"));
+    if (repetiu) return alert("⚠️ Você já aproveitou esta Super Odd! Limite de 1 aposta por conta.");
+  }
+
+  const { data: wallet } = await db.from("gp_wallets").select("balance,freebet").eq("user_id", usr.id).maybeSingle();
+  const atual = Number(wallet?.balance ?? 0);
+  const fbBanco = Number(wallet?.freebet ?? 0);
+  const usandoFb = Boolean(document.getElementById("useFb")?.checked && fbBanco > 0);
+
+  const od = sel.reduce((a, b) => a * b.o, 1);
+  const code = "GP-" + Date.now().toString().slice(-6);
+  const selecoes = [...sel];
+  let ret = v * od;
+
+  if (usandoFb) {
+    if (v > fbBanco) return alert(`Saldo de Freebet insuficiente (R$ ${fbBanco.toFixed(2)}).`);
+    ret = v * Math.max(0, od - 1);
+    if (ret <= 0) return alert("Escolha uma cotação maior que 1.00 para usar sua Freebet.");
+
+    const novaFb = Number((fbBanco - v).toFixed(2));
+    const { error: errFb } = await db.from("gp_wallets").update({ freebet: novaFb }).eq("user_id", usr.id);
+    if (errFb) return alert("Erro ao usar Freebet: " + errFb.message);
+
+    window.freebetAtual = novaFb;
+    const fbBox = document.getElementById("fbBox");
+    if (fbBox) {
+      fbBox.classList.toggle("hidden", novaFb <= 0);
+      document.getElementById("fbDisp").textContent = "R$ " + novaFb.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    }
+    const chk = document.getElementById("useFb");
+    if (chk && novaFb <= 0) chk.checked = false;
+  } else {
+    if (v > atual) {
+      alert(`Saldo insuficiente (R$ ${atual.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}). Faça um depósito PIX!`);
+      openPix();
+      return;
+    }
+
+    const novoSaldo = Number((atual - v).toFixed(2));
+    const { error: errWallet } = await db.from("gp_wallets").update({ balance: novoSaldo }).eq("user_id", usr.id);
+    if (errWallet) return alert("Erro ao debitar saldo: " + errWallet.message);
+
+    const saldoFmt = novoSaldo.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    document.getElementById("hBal").textContent = saldoFmt;
+    const n = usr.user_metadata?.full_name || usr.email;
+    document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${saldoFmt}`;
+  }
+
+  await db.from("gp_tickets").insert({
+    ticket_code: code, user_id: usr.id, stake: v,
+    total_odd: Number(od.toFixed(2)), potential_return: Number(ret.toFixed(2)),
+    selections: selecoes, status: "open"
+  });
+
+  carregarTransacoes();
+  sel = [];
+  render();
+  slip();
+  alert(`✅ ${usandoFb ? "Freebet" : "Bilhete"} ${code} confirmado!`);
+  go("history");
+}
+  const v = parseFloat(document.getElementById("stk").value) || 0;
+  if (v < 1) return alert("O valor mínimo da aposta é R$ 1,00.");
   if (sel.some(s => s.c === "SUPER_CHELSEA")) {
     if (v > 5) return alert("⚠️ O limite máximo para esta Super Odd é R$ 5,00!");
     const { data: jaApostou } = await db.from("gp_tickets").select("selections").eq("user_id", usr.id);
