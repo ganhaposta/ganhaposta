@@ -662,6 +662,8 @@ async function doAuth() {
 
 async function onLogin() {
   document.getElementById("authM").classList.add("hidden");
+    document.getElementById("hdrGuest")?.classList.add("hidden");
+  document.getElementById("hdrLogged")?.classList.remove("hidden");
   const bAuth = document.getElementById("btnAuth");
   if (bAuth) bAuth.classList.add("hidden");
   const n = usr.user_metadata?.full_name || usr.email;
