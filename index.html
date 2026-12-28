@@ -346,16 +346,58 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
   <button onclick="go('account',this)">👤<br>Conta</button>
 </nav>
 
-<div class="modal hidden" id="authM">
-  <div class="mcard">
-    <div class="logo" style="text-align:center;margin-bottom:8px">TRADICIONAL<span>BET</span></div>
-    <div id="sgBox" class="hidden"><input class="fld" id="fName" placeholder="Nome completo"><input class="fld" id="fCpf" placeholder="CPF (11 números)" maxlength="14"></div>
-    <input class="fld" id="fMail" type="email" placeholder="E-mail">
-    <input class="fld" id="fPass" type="password" placeholder="Senha">
-    <button class="btn-gd" style="width:100%;padding:10px" id="aBtn" onclick="doAuth()">Entrar</button>
-    <p id="aMsg" style="font-size:12px;color:var(--gd);text-align:center;margin-top:8px"></p>
-    <p style="font-size:12px;color:var(--gd);text-align:center;margin-top:10px;cursor:pointer" id="aSw" onclick="swAuth()">Criar conta</p>
-    <p style="font-size:11px;color:var(--mt);text-align:center;margin-top:8px;cursor:pointer" onclick="document.getElementById('authM').classList.add('hidden')">Fechar</p>
+<div class="modal hidden" id="authM" style="background:#0d1017;padding:0;align-items:stretch">
+  <div style="width:100%;max-width:440px;margin:0 auto;padding:22px 20px;display:flex;flex-direction:column;min-height:100vh;overflow-y:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="logo" style="font-size:20px">TRADICIONAL<span>BET</span></div>
+        <button type="button" onclick="document.getElementById('authM').classList.add('hidden');abrirSuporte()" style="background:#9ef01a;color:#111;border:0;border-radius:99px;padding:5px 12px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:5px">💬 Precisa de ajuda?</button>
+      </div>
+      <button type="button" onclick="document.getElementById('authM').classList.add('hidden')" style="width:36px;height:36px;border-radius:10px;background:#161b26;border:1px solid #263044;color:#fff;font-size:16px">✕</button>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1e2534;margin-bottom:18px">
+      <strong id="authTitle" style="font-size:18px;color:#fff">Entrar</strong>
+      <span style="font-size:12px;color:#8e99ad"><span id="authPrompt">Não tem conta?</span> <strong id="aSw" onclick="swAuth()" style="color:var(--gd);cursor:pointer">Criar conta</strong></span>
+    </div>
+
+    <div id="sgBox" class="hidden">
+      <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:6px">Nome completo</label>
+      <input class="fld" id="fName" placeholder="Seu nome completo" style="background:#161b26;border:1px solid #232b3b;border-radius:10px;padding:13px;margin:0 0 14px">
+      <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:6px">CPF</label>
+      <input class="fld" id="fCpf" placeholder="000.000.000-00" maxlength="14" style="background:#161b26;border:1px solid #232b3b;border-radius:10px;padding:13px;margin:0 0 14px">
+    </div>
+
+    <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:6px">E-mail</label>
+    <input class="fld" id="fMail" type="email" placeholder="seu@email.com" style="background:#161b26;border:1px solid #232b3b;border-radius:10px;padding:13px;margin:0 0 14px">
+
+    <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:6px">Senha</label>
+    <div style="position:relative;margin-bottom:10px">
+      <input class="fld" id="fPass" type="password" placeholder="Sua senha" style="background:#161b26;border:1px solid #232b3b;border-radius:10px;padding:13px 42px 13px 13px;margin:0">
+      <button type="button" onclick="toggleSenhaVisivel()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:0;border:0;color:#8e99ad;font-size:16px" title="Mostrar/ocultar senha">👁️</button>
+    </div>
+
+    <div id="forgotRow" style="text-align:right;margin-bottom:18px">
+      <span onclick="esqueciSenha()" style="font-size:12px;font-weight:700;color:var(--gd);cursor:pointer">Esqueci minha senha</span>
+    </div>
+
+    <button class="btn-gd" style="width:100%;padding:14px;border-radius:10px;font-size:15px" id="aBtn" onclick="doAuth()">Entrar</button>
+    <p id="aMsg" style="font-size:12px;color:var(--gd);text-align:center;margin-top:10px;min-height:16px"></p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid #1e2534;font-size:10px;color:#8e99ad">
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-size:16px;color:var(--gd)">🔒</span>
+        <span>Dados<br><strong style="color:#fff">100% seguros</strong></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-size:13px;font-weight:900;color:var(--gd)">+18</span>
+        <span>Jogue com<br><strong style="color:#fff">responsabilidade</strong></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span style="font-size:16px;color:var(--gd)">🎧</span>
+        <span>Suporte<br><strong style="color:#fff">24 horas</strong></span>
+      </div>
+    </div>
   </div>
 </div>
 
