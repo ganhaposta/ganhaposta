@@ -112,9 +112,13 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 <body>
 <header class="hdr">
   <div class="logo" style="cursor:pointer;user-select:none" onclick="toqueLogo()">TRADICIONAL<span>BET</span></div>
-  <div class="hdr-r">
+  <div id="hdrGuest" class="hdr-r">
+    <button class="btn-dk" onclick="abrirAuthModo(false)">Entrar</button>
+    <button class="btn-gd" onclick="abrirAuthModo(true)">Criar conta</button>
+  </div>
+  <div id="hdrLogged" class="hdr-r hidden">
     <div class="pix-wrap"><span class="pix">PIX</span><button class="btn-gd" onclick="openPix()">Depositar</button></div>
-    <div class="usr" onclick="go('account')"><small id="hUsr">Entrar</small><strong>R$ <span id="hBal">0,00</span></strong></div>
+    <div class="usr" onclick="go('account')"><small id="hUsr">Conta</small><strong>R$ <span id="hBal">0,00</span></strong></div>
   </div>
 </header>
 <nav class="tabs">
