@@ -975,22 +975,59 @@ function calc() {
   const v = parseFloat(document.getElementById("stk").value) || 0;
   const od = sel.length ? sel.reduce((a, b) => a * b.o, 1) : 1;
   document.getElementById("tOdd").textContent = sel.length ? od.toFixed(2) : "1.00";
-  document.getElementById("eRet").textContent = "R$ " + (sel.length ? v * od : 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const fbDispVal = Number(window.freebetAtual || 0);
+  const usandoFb = Boolean(document.getElementById("useFb")?.checked && fbDispVal > 0);
+
+  if (usandoFb && v > fbDispVal) {
+    document.getElementById("stk").value = fbDispVal.toFixed(2);
+    return calc();
+  }
+
+  const temSuperOdd = sel.some(s => s.c === "SUPER_CHELSEA");
+  if (temSuperOdd && v > 5) {
+    document.getElementById("stk").value = "5.00";
+    return calc();
+  }
+
+  const retornoCalc = usandoFb
+    ? (sel.length ? v * Math.max(0, od - 1) : 0)
+    : (sel.length ? v * od : 0);
+
+  document.getElementById("eRet").textContent = "R$ " + retornoCalc.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const saldo = parseFloat(document.getElementById("hBal").textContent.replace(/\./g, "").replace(",", ".")) || 0;
   const inpBox = document.getElementById("bsInpBox");
   const errTxt = document.getElementById("bsErrTxt");
   const btnAct = document.getElementById("btnConfirmSlip");
 
-  semSaldoBoletim = v > saldo;
-  const temSuperOdd = sel.some(s => s.c === "SUPER_CHELSEA");
-  if (temSuperOdd && v > 5) { document.getElementById("stk").value = "5.00"; return calc(); }
+  semSaldoBoletim = usandoFb ? false : (v > saldo);
   if (inpBox) inpBox.classList.toggle("err", semSaldoBoletim);
   if (errTxt) {
     errTxt.textContent = semSaldoBoletim
       ? `Dinheiro insuficiente na conta. Valor disponível ${saldo.toFixed(2)} BRL`
-      : "";
+      : (usandoFb ? "🎁 Usando Freebet · Ganhe o lucro líquido no seu saldo!" : "");
   }
+  if (btnAct) {
+    if (semSaldoBoletim) {
+      btnAct.className = "btn-dep-green";
+      btnAct.textContent = "+ Faça um depósito";
+    } else {
+      btnAct.className = "btn-gd";
+      btnAct.style.width = "100%";
+      btnAct.style.padding = "13px";
+      btnAct.textContent = sel.length
+        ? `${usandoFb ? "Apostar Freebet" : "Apostar"} · Retorno R$ ${retornoCalc.toFixed(2)}`
+        : "Confirmar Bilhete";
+    }
+  }
+
+  const flt = document.getElementById("slipFloat");
+  if (flt) {
+    flt.classList.toggle("show", sel.length > 0);
+    document.getElementById("floatInfo").textContent = `🎟️ ${sel.length} ${sel.length > 1 ? "seleções" : "seleção"} · Cotação ${od.toFixed(2)}`;
+  }
+}
   if (btnAct) {
     if (semSaldoBoletim) {
       btnAct.className = "btn-dep-green";
