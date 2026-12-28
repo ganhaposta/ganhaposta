@@ -207,33 +207,134 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
       </div>
       <div id="hist"></div>
     </section>
-    <section id="v-account" class="view box">
-      <h3>Minha Conta</h3>
-      <p style="font-size:12px;color:var(--mt);margin:6px 0 12px" id="accInfo">Visitante · R$ 0,00</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-        <div style="background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px">
-          <small style="font-size:10px;color:var(--mt);display:block">TOTAL DEPOSITADO</small>
-          <strong style="font-size:14px;color:#52c41a" id="totDep">R$ 0,00</strong>
+        <section id="v-account" class="view box" style="padding:16px">
+      <div id="accGuestView" style="text-align:center;padding:24px 10px">
+        <div class="logo" style="font-size:22px;margin-bottom:8px">TRADICIONAL<span>BET</span></div>
+        <p style="font-size:13px;color:var(--mt);margin-bottom:16px">Entre na sua conta para gerenciar seu saldo, bônus e bilhetes.</p>
+        <button class="btn-gd" style="width:100%;padding:13px;font-size:14px" onclick="abrirAuthModo(false)">Entrar / Cadastrar</button>
+      </div>
+
+      <div id="accLoggedView" class="hidden">
+        <div style="margin-bottom:14px">
+          <h2 style="font-size:19px;font-weight:800;margin-bottom:8px">Olá, <span id="accHelloName">Jogador</span></h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span onclick="copiarIdUsuario()" style="background:var(--cd);border:1px solid var(--bd);border-radius:7px;padding:4px 10px;font-size:11px;color:#cbd5e1;cursor:pointer">ID: <strong id="accShortId">000000</strong> 📋</span>
+            <span style="background:rgba(82,196,26,.14);border:1px solid rgba(82,196,26,.35);color:#52c41a;border-radius:7px;padding:4px 10px;font-size:11px;font-weight:700">✔ Verificado</span>
+          </div>
         </div>
-        <div style="background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px">
-          <small style="font-size:10px;color:var(--mt);display:block">TOTAL SACADO</small>
-          <strong style="font-size:14px;color:var(--gd)" id="totSaq">R$ 0,00</strong>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+          <button class="btn-gd" style="padding:13px;border-radius:10px;font-size:14px" onclick="openPix()">Depositar</button>
+          <button class="btn-dk" style="padding:13px;border-radius:10px;font-size:14px;background:#1e2534" onclick="openSaque()">Sacar</button>
+        </div>
+
+        <div id="accMenuMain">
+          <div style="font-size:11px;font-weight:800;color:var(--mt);letter-spacing:.5px;margin-bottom:10px">MINHA CONTA</div>
+
+          <div onclick="abrirSubConta('perfil')" style="background:var(--cd);border:1px solid var(--bd);border-radius:11px;padding:13px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;font-size:15px">👤</span>
+              <strong style="font-size:14px">Meu perfil</strong>
+            </div>
+            <span style="color:var(--mt);font-size:18px">›</span>
+          </div>
+
+          <div onclick="abrirSubConta('saldo')" style="background:var(--cd);border:1px solid var(--bd);border-radius:11px;padding:13px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;font-size:15px">💰</span>
+              <strong style="font-size:14px">Gestão do saldo</strong>
+            </div>
+            <span style="color:var(--mt);font-size:18px">›</span>
+          </div>
+
+          <div onclick="go('history')" style="background:var(--cd);border:1px solid var(--bd);border-radius:11px;padding:13px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;font-size:15px">🎟️</span>
+              <strong style="font-size:14px">Histórico de apostas</strong>
+            </div>
+            <span style="color:var(--mt);font-size:18px">›</span>
+          </div>
+
+          <div onclick="abrirSubConta('bonus')" style="background:var(--cd);border:1px solid var(--bd);border-radius:11px;padding:13px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;font-size:15px">🎁</span>
+              <strong style="font-size:14px">Bônus</strong>
+            </div>
+            <span style="color:var(--mt);font-size:18px">›</span>
+          </div>
+
+          <div id="btnAdminMenu" onclick="go('admin')" class="hidden" style="background:rgba(242,183,5,.1);border:1px solid var(--gd);border-radius:11px;padding:13px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="width:32px;height:32px;border-radius:8px;background:rgba(242,183,5,.18);display:inline-flex;align-items:center;justify-content:center;font-size:15px">⚙️</span>
+              <strong style="font-size:14px;color:var(--gd)">Painel Admin</strong>
+            </div>
+            <span style="color:var(--gd);font-size:18px">›</span>
+          </div>
+
+          <button class="btn-dk" style="width:100%;margin-top:8px;padding:11px;color:#ff5c5e" onclick="logout()">Sair da conta</button>
+        </div>
+        <div id="accSubPerfil" class="hidden">
+          <button class="btn-dk" style="margin-bottom:12px;padding:5px 10px;font-size:12px" onclick="voltarMenuConta()">‹ Voltar para Minha Conta</button>
+          <h4 style="margin-bottom:10px">👤 Meu Perfil</h4>
+          <div style="background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:12px;font-size:13px;display:flex;flex-direction:column;gap:10px">
+            <div><small style="color:var(--mt);display:block;font-size:10px">NOME COMPLETO</small><strong id="pfNome">-</strong></div>
+            <div><small style="color:var(--mt);display:block;font-size:10px">E-MAIL</small><strong id="pfEmail">-</strong></div>
+            <div><small style="color:var(--mt);display:block;font-size:10px">CPF CADASTRADO</small><strong id="pfCpf">•••.•••.•••-••</strong></div>
+            <div><small style="color:var(--mt);display:block;font-size:10px">STATUS DA CONTA</small><strong style="color:#52c41a">✔ Conta Verificada</strong></div>
+          </div>
+        </div>
+
+        <div id="accSubSaldo" class="hidden">
+          <button class="btn-dk" style="margin-bottom:12px;padding:5px 10px;font-size:12px" onclick="voltarMenuConta()">‹ Voltar para Minha Conta</button>
+          <h4 style="margin-bottom:10px">💰 Gestão do Saldo</h4>
+          <p id="accInfo" class="hidden"></p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+            <div style="background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px">
+              <small style="font-size:10px;color:var(--mt);display:block">SALDO DISPONÍVEL</small>
+              <strong style="font-size:14px;color:#fff" id="subSaldoReal">R$ 0,00</strong>
+            </div>
+            <div style="background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px">
+              <small style="font-size:10px;color:var(--mt);display:block">FREEBET ATIVA</small>
+              <strong style="font-size:14px;color:#52c41a" id="subSaldoFb">R$ 0,00</strong>
+            </div>
+            <div style="background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px">
+              <small style="font-size:10px;color:var(--mt);display:block">TOTAL DEPOSITADO</small>
+              <strong style="font-size:14px;color:#52c41a" id="totDep">R$ 0,00</strong>
+            </div>
+            <div style="background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px">
+              <small style="font-size:10px;color:var(--mt);display:block">TOTAL SACADO</small>
+              <strong style="font-size:14px;color:var(--gd)" id="totSaq">R$ 0,00</strong>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px">
+            <strong style="font-size:13px">Histórico de Transações</strong>
+            <button class="btn-dk" style="padding:4px 9px;font-size:11px" onclick="carregarTransacoes()">↻</button>
+          </div>
+          <div class="chips" style="margin-bottom:10px">
+            <button class="chip tx-flt active" onclick="filtrarTx('all',this)">Todas</button>
+            <button class="chip tx-flt" onclick="filtrarTx('dep',this)">Depósitos</button>
+            <button class="chip tx-flt" onclick="filtrarTx('saq',this)">Saques</button>
+          </div>
+          <div id="txList" style="font-size:12px;color:var(--mt)">Carregando...</div>
+        </div>
+
+        <div id="accSubBonus" class="hidden">
+          <button class="btn-dk" style="margin-bottom:12px;padding:5px 10px;font-size:12px" onclick="voltarMenuConta()">‹ Voltar para Minha Conta</button>
+          <h4 style="margin-bottom:10px">🎁 Meus Bônus</h4>
+          <div style="background:linear-gradient(135deg,#132a1c,#141a26);border:1px solid rgba(82,196,26,.4);border-radius:11px;padding:14px;margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="color:#52c41a;font-size:14px">Freebet de Boas-Vindas</strong>
+              <strong style="color:#fff;font-size:16px" id="bonusFbVal">R$ 0,00</strong>
+            </div>
+            <p style="font-size:12px;color:#cbd5e1;margin-top:6px">Marque a opção <b>"Usar Freebet"</b> no seu boletim para apostar grátis e receber o lucro líquido no seu saldo!</p>
+          </div>
+          <div style="background:linear-gradient(135deg,#2b1e05,#141a26);border:1px solid var(--gd);border-radius:11px;padding:14px">
+            <strong style="color:var(--gd);font-size:14px;display:block">🔥 Super Odd Chelsea 12.00</strong>
+            <p style="font-size:12px;color:#cbd5e1;margin:6px 0 10px">Aposte até R$ 5,00 para o Chelsea marcar 1+ gol na partida com cotação turbinada.</p>
+            <button class="btn-gd" style="width:100%;padding:10px" onclick="go('sports');apostarSuperOddChelsea()">Aproveitar Super Odd</button>
+          </div>
         </div>
       </div>
-      <button id="btnAuth" class="btn-gd" style="width:100%;margin-bottom:8px" onclick="document.getElementById('authM').classList.remove('hidden')">Entrar / Cadastrar</button>
-      <button class="btn-gd" style="width:100%;margin-bottom:8px" onclick="openSaque()">Sacar via PIX</button>
-      <button id="btnAdminMenu" class="btn-dk hidden" style="width:100%;margin-bottom:8px;border-color:var(--gd);color:var(--gd)" onclick="go('admin')">⚙️ Painel Admin</button>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--bd)">
-        <strong style="font-size:13px">Histórico de Transações</strong>
-        <button class="btn-dk" style="padding:4px 9px;font-size:11px" onclick="carregarTransacoes()">↻</button>
-      </div>
-      <div class="chips" style="margin-bottom:10px">
-        <button class="chip tx-flt active" onclick="filtrarTx('all',this)">Todas</button>
-        <button class="chip tx-flt" onclick="filtrarTx('dep',this)">Depósitos</button>
-        <button class="chip tx-flt" onclick="filtrarTx('saq',this)">Saques</button>
-      </div>
-      <div id="txList" style="font-size:12px;color:var(--mt)">Faça login para ver suas transações.</div>
-      <button class="btn-dk" style="width:100%;margin-top:12px" onclick="logout()">Sair</button>
     </section>
     <section id="v-slots" class="view box" style="text-align:center">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
