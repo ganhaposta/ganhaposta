@@ -774,3 +774,1097 @@ function filtrarMercadoJogo(tipo, el) {
   if (el) el.classList.add("active");
   renderDetalheJogo();
 }
+function renderDetalheJogo() {
+  const m = games.find(x => x.id === matchDetalheId);
+  if (!m) return go("sports");
+
+  document.getElementById("mdLeague").textContent = m.lg;
+  const dtEl = document.getElementById("mdDt");
+  dtEl.innerHTML = m.lv ? `<span class="live-dot"></span>${m.dt}` : m.dt;
+  dtEl.style.color = m.lv ? "var(--rd)" : "var(--mt)";
+
+  document.getElementById("mdTeams").innerHTML = `
+    <div class="tm-line" style="justify-content:space-between;margin-bottom:6px">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px">${badge(m.h, m.hc)}<span>${m.h}</span></div>
+      ${m.hs !== null ? `<strong style="color:var(--gd);font-size:16px">${m.hs}</strong>` : ""}
+    </div>
+    <div class="tm-line" style="justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px">${badge(m.a, m.ac)}<span>${m.a}</span></div>
+      ${m.as !== null ? `<strong style="color:var(--gd);font-size:16px">${m.as}</strong>` : ""}
+    </div>
+  `;
+
+  const grupos = [
+    { cat: "MAIN", titulo: "Resultado da partida", opcoes: [{ c: "1", lbl: `1 · ${m.h}` }, { c: "X", lbl: "X · Empate" }, { c: "2", lbl: `2 · ${m.a}` }] },
+    { cat: "MAIN", titulo: "Dupla chance", opcoes: [{ c: "1X", lbl: "1X" }, { c: "12", lbl: "1 ou 2" }, { c: "X2", lbl: "X2" }] },
+    { cat: "GOALS", titulo: "Total de Gols (2.5)", opcoes: [{ c: "O2.5", lbl: "Mais de 2.5" }, { c: "U2.5", lbl: "Menos de 2.5" }] },
+    { cat: "GOALS", titulo: "Total de Gols (1.5)", opcoes: [{ c: "O1.5", lbl: "Mais de 1.5" }, { c: "U1.5", lbl: "Menos de 1.5" }] },
+    { cat: "GOALS", titulo: "Ambas as equipes marcam", opcoes: [{ c: "GG", lbl: "Sim" }, { c: "NG", lbl: "Não" }] }
+  ];
+
+  const visiveis = grupos.filter(gr => matchDetalheFiltro === "ALL" || gr.cat === matchDetalheFiltro);
+
+  document.getElementById("mdMarkets").innerHTML = visiveis.map(gr => `
+    <div class="lg" style="margin-bottom:10px">
+      <div class="lg-h" style="display:flex;justify-content:space-between;align-items:center">
+        <span>⭐ ${gr.titulo}</span>
+        <span style="color:var(--mt)">^</span>
+      </div>
+      <div style="padding:10px;display:grid;grid-template-columns:repeat(${gr.opcoes.length},1fr);gap:6px">
+        ${gr.opcoes.map(x => {
+          const val = m.o[x.c];
+          if (!val) return `<button class="odd" disabled style="opacity:.4;cursor:not-allowed"><small>${x.lbl}</small><strong>🔒</strong></button>`;
+          const isSel = sel.some(s => s.id === m.id && s.c === x.c);
+          return `<button class="odd ${isSel ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${val})"><small>${x.lbl}</small><strong>${Number(val).toFixed(2)}</strong></button>`;
+        }).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function render() {
+  const q = (document.getElementById("q").value || "").toLowerCase();
+  const f = games.filter(m => (ct === "Todas" || m.ct.includes(ct)) && (!q || m.h.toLowerCase().includes(q) || m.a.toLowerCase().includes(q)) && (sc !== "live" || m.lv));
+  const g = {};
+  f.forEach(m => (g[m.lg] ??= []).push(m));
+
+  const cols = mk === "1X2"
+    ? [{ c: "1", lbl: "1" }, { c: "X", lbl: "X" }, { c: "2", lbl: "2" }]
+    : mk === "DC"
+      ? [{ c: "1X", lbl: "1X" }, { c: "12", lbl: "12" }, { c: "X2", lbl: "X2" }]
+      : mk === "GOLS25"
+        ? [{ c: "O2.5", lbl: "+2.5" }, { c: "U2.5", lbl: "-2.5" }]
+        : mk === "GOLS15"
+          ? [{ c: "O1.5", lbl: "+1.5" }, { c: "U1.5", lbl: "-1.5" }]
+          : [{ c: "GG", lbl: "Sim" }, { c: "NG", lbl: "Não" }];
+
+  document.getElementById("list").innerHTML = Object.entries(g).map(([lg, ms]) => `
+    <div class="lg">
+      <div class="lg-h">🏆 ${lg}</div>
+      ${ms.map(m => {
+        const totalAbertos = Object.values(m.o || {}).filter(v => v !== null && v !== undefined).length;
+        const extras = Math.max(0, totalAbertos - cols.length);
+        const lblExtras = extras > 0 ? `+${extras} ${extras === 1 ? "mercado" : "mercados"} ›` : "Ver jogo ›";
+        return `
+        <div class="m-row ${m.lv ? "is-live" : ""}">
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div class="m-dt ${m.lv ? "live" : ""}" style="margin-bottom:0">${m.lv ? '<span class="live-dot"></span>' : ""}${m.dt}</div>
+              <span style="font-size:11px;font-weight:800;color:var(--gd);cursor:pointer;padding:2px 6px;border-radius:6px;background:rgba(242,183,5,.1)" onclick="abrirJogo('${m.id}')">${lblExtras}</span>
+            </div>
+            <div class="m-tm" style="cursor:pointer" onclick="abrirJogo('${m.id}')">
+              <div class="tm-line" style="justify-content:space-between">
+                <div style="display:flex;align-items:center;gap:8px">${badge(m.h, m.hc)}<span>${m.h}</span></div>
+                ${m.hs !== null ? `<strong style="color:var(--gd);font-size:14px">${m.hs}</strong>` : ""}
+              </div>
+              <div class="tm-line" style="justify-content:space-between">
+                <div style="display:flex;align-items:center;gap:8px">${badge(m.a, m.ac)}<span>${m.a}</span></div>
+                ${m.as !== null ? `<strong style="color:var(--gd);font-size:14px">${m.as}</strong>` : ""}
+              </div>
+            </div>
+          </div>
+          <div class="odds" style="grid-template-columns:repeat(${cols.length},1fr)">
+            ${cols.map(x => {
+              const val = m.o[x.c];
+              if (!val) return `<button class="odd" disabled style="opacity:.4;cursor:not-allowed"><small>${x.lbl}</small><strong>🔒</strong></button>`;
+              return `<button class="odd ${sel.some(s => s.id === m.id && s.c === x.c) ? "sel" : ""}" onclick="pick('${m.id}','${x.c}',${val})"><small>${x.lbl}</small><strong>${Number(val).toFixed(2)}</strong></button>`;
+            }).join("")}
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+  `).join("") || '<div class="box">Nenhum jogo encontrado.</div>';
+
+  if (document.getElementById("v-match")?.classList.contains("active")) {
+    renderDetalheJogo();
+  }
+}
+function toggleSlip(abrir) {
+  const box = document.getElementById("slipBox");
+  const bg = document.getElementById("slipBackdrop");
+  if (box) box.classList.toggle("open", abrir);
+  if (bg) bg.classList.toggle("open", abrir);
+}
+
+function setStake(val) {
+  document.getElementById("stk").value = Number(val).toFixed(2);
+  calc();
+}
+
+function tudoEm() {
+  const saldo = parseFloat(document.getElementById("hBal").textContent.replace(/\./g, "").replace(",", ".")) || 0;
+  document.getElementById("stk").value = saldo > 0 ? saldo.toFixed(2) : "1.00";
+  calc();
+}
+
+function limparBoletim() {
+  sel = [];
+  toggleSlip(false);
+  render();
+  slip();
+}
+
+function pick(id, c, o) {
+  const m = games.find(x => x.id === id);
+  if (!m) return;
+  const nomes = {
+    "1": m.h, "X": "Empate", "2": m.a,
+    "1X": `${m.h} ou Empate`, "12": `${m.h} ou ${m.a}`, "X2": `Empate ou ${m.a}`,
+    "O2.5": "Mais de 2.5 Gols", "U2.5": "Menos de 2.5 Gols",
+    "O1.5": "Mais de 1.5 Gols", "U1.5": "Menos de 1.5 Gols",
+    "GG": "Ambas Marcam: Sim", "NG": "Ambas Marcam: Não"
+  };
+  const lb = nomes[c] || c;
+  const i = sel.findIndex(s => s.id === id);
+  let adicionou = false;
+
+  if (i >= 0) {
+    if (sel[i].c === c) {
+      sel.splice(i, 1);
+    } else {
+      sel[i] = { id, h: m.h, a: m.a, c, lb, o, lv: m.lv, dt: m.dt };
+      adicionou = true;
+    }
+  } else {
+    sel.push({ id, h: m.h, a: m.a, c, lb, o, lv: m.lv, dt: m.dt });
+    adicionou = true;
+  }
+
+  render();
+  slip();
+  if (adicionou && sel.length > 0) toggleSlip(true);
+  if (sel.length === 0) toggleSlip(false);
+}
+
+function slip() {
+  const cnt = sel.length;
+  document.getElementById("sCnt").textContent = cnt;
+
+  const pSimp = document.getElementById("pillSimples");
+  const pMult = document.getElementById("pillMultipla");
+  const btnClr = document.getElementById("btnClearSlip");
+  const bonusTxt = document.getElementById("bsBonusTxt");
+
+  if (pSimp) pSimp.classList.toggle("active", cnt <= 1);
+  if (pMult) pMult.classList.toggle("active", cnt > 1);
+  if (btnClr) btnClr.classList.toggle("hidden", cnt === 0);
+  if (bonusTxt) {
+    bonusTxt.innerHTML = cnt >= 2
+      ? `<b>Bônus de Múltipla ativado!</b> (${cnt} seleções)`
+      : `Adicione 2 resultados para ativar o <b>Bônus de Vitória</b>`;
+  }
+
+  document.getElementById("sList").innerHTML = cnt
+    ? sel.map((s, i) => `
+      <div class="bs-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#9aa3b2">
+            ${s.lv ? `<span class="bs-live-tag">Ao vivo</span>` : ""}
+            <span>${s.h} - ${s.a}</span>
+          </div>
+          <span style="color:#8e99ad;cursor:pointer;font-size:15px;line-height:1" onclick="sel.splice(${i},1);render();slip()">✕</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <small style="display:block;font-size:10px;color:#8e99ad">Palpite selecionado</small>
+            <strong style="font-size:14px;color:#fff">${s.lb}</strong>
+          </div>
+          <strong style="font-size:16px;color:#38bdf8">${Number(s.o).toFixed(2)}</strong>
+        </div>
+      </div>`).join("")
+    : '<div style="text-align:center;padding:16px;color:#8e99ad;font-size:12px">Toque em uma odd para começar.</div>';
+
+  calc();
+}
+
+let semSaldoBoletim = false;
+function calc() {
+  const v = parseFloat(document.getElementById("stk").value) || 0;
+  const od = sel.length ? sel.reduce((a, b) => a * b.o, 1) : 1;
+  document.getElementById("tOdd").textContent = sel.length ? od.toFixed(2) : "1.00";
+
+  const fbDispVal = Number(window.freebetAtual || 0);
+  const usandoFb = Boolean(document.getElementById("useFb")?.checked && fbDispVal > 0);
+
+  if (usandoFb && v > fbDispVal) {
+    document.getElementById("stk").value = fbDispVal.toFixed(2);
+    return calc();
+  }
+
+  const temSuperOdd = sel.some(s => s.c === "SUPER_CHELSEA");
+  if (temSuperOdd && v > 5) {
+    document.getElementById("stk").value = "5.00";
+    return calc();
+  }
+
+  const retornoCalc = usandoFb
+    ? (sel.length ? v * Math.max(0, od - 1) : 0)
+    : (sel.length ? v * od : 0);
+
+  document.getElementById("eRet").textContent = "R$ " + retornoCalc.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const saldo = parseFloat(document.getElementById("hBal").textContent.replace(/\./g, "").replace(",", ".")) || 0;
+  const inpBox = document.getElementById("bsInpBox");
+  const errTxt = document.getElementById("bsErrTxt");
+  const btnAct = document.getElementById("btnConfirmSlip");
+
+  semSaldoBoletim = usandoFb ? false : (v > saldo);
+  if (inpBox) inpBox.classList.toggle("err", semSaldoBoletim);
+  if (errTxt) {
+    errTxt.textContent = semSaldoBoletim
+      ? `Dinheiro insuficiente na conta. Valor disponível ${saldo.toFixed(2)} BRL`
+      : (usandoFb ? "🎁 Usando Freebet · Ganhe o lucro líquido no seu saldo!" : "");
+  }
+  if (btnAct) {
+    if (semSaldoBoletim) {
+      btnAct.className = "btn-dep-green";
+      btnAct.textContent = "+ Faça um depósito";
+    } else {
+      btnAct.className = "btn-gd";
+      btnAct.style.width = "100%";
+      btnAct.style.padding = "13px";
+      btnAct.textContent = sel.length
+        ? `${usandoFb ? "Apostar Freebet" : "Apostar"} · Retorno R$ ${retornoCalc.toFixed(2)}`
+        : "Confirmar Bilhete";
+    }
+  }
+
+  const flt = document.getElementById("slipFloat");
+  if (flt) {
+    flt.classList.toggle("show", sel.length > 0);
+    document.getElementById("floatInfo").textContent = `🎟️ ${sel.length} ${sel.length > 1 ? "seleções" : "seleção"} · Cotação ${od.toFixed(2)}`;
+  }
+}
+
+function acaoBotaoBoletim() {
+  if (semSaldoBoletim) {
+    toggleSlip(false);
+    openPix();
+  } else {
+    saveT();
+  }
+}
+
+function loadPre() {
+  if (!document.getElementById("preC").value.trim()) return;
+  if (games.length >= 2) {
+    sel = [
+      { id: games[0].id, h: games[0].h, a: games[0].a, c: "1", lb: games[0].h, o: games[0].o["1"] },
+      { id: games[1].id, h: games[1].h, a: games[1].a, c: "1", lb: games[1].h, o: games[1].o["1"] }
+    ];
+    render();
+    slip();
+  }
+}
+async function saveT() {
+  if (!sel.length) return alert("Selecione pelo menos uma odd.");
+  if (!usr) {
+    document.getElementById("aMsg").textContent = "Entre na sua conta para confirmar a aposta.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
+  }
+  const v = parseFloat(document.getElementById("stk").value) || 0;
+  if (v < 1) return alert("O valor mínimo da aposta é R$ 1,00.");
+
+  if (sel.some(s => s.c === "SUPER_CHELSEA")) {
+    if (v > 5) return alert("⚠️ O limite máximo para esta Super Odd é R$ 5,00!");
+    const { data: jaApostou } = await db.from("gp_tickets").select("selections").eq("user_id", usr.id);
+    const repetiu = (jaApostou || []).some(t => (t.selections || []).some(x => x.c === "SUPER_CHELSEA"));
+    if (repetiu) return alert("⚠️ Você já aproveitou esta Super Odd! Limite de 1 aposta por conta.");
+  }
+
+  const { data: wallet } = await db.from("gp_wallets").select("balance,freebet").eq("user_id", usr.id).maybeSingle();
+  const atual = Number(wallet?.balance ?? 0);
+  const fbBanco = Number(wallet?.freebet ?? 0);
+  const usandoFb = Boolean(document.getElementById("useFb")?.checked && fbBanco > 0);
+
+  const od = sel.reduce((a, b) => a * b.o, 1);
+  const code = "GP-" + Date.now().toString().slice(-6);
+  const selecoes = [...sel];
+  let ret = v * od;
+
+  if (usandoFb) {
+    if (v > fbBanco) return alert(`Saldo de Freebet insuficiente (R$ ${fbBanco.toFixed(2)}).`);
+    ret = v * Math.max(0, od - 1);
+    if (ret <= 0) return alert("Escolha uma cotação maior que 1.00 para usar sua Freebet.");
+
+    const novaFb = Number((fbBanco - v).toFixed(2));
+    const { error: errFb } = await db.from("gp_wallets").update({ freebet: novaFb }).eq("user_id", usr.id);
+    if (errFb) return alert("Erro ao usar Freebet: " + errFb.message);
+
+    window.freebetAtual = novaFb;
+    const fbBox = document.getElementById("fbBox");
+    if (fbBox) {
+      fbBox.classList.toggle("hidden", novaFb <= 0);
+      document.getElementById("fbDisp").textContent = "R$ " + novaFb.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    }
+    const chk = document.getElementById("useFb");
+    if (chk && novaFb <= 0) chk.checked = false;
+  } else {
+    if (v > atual) {
+      alert(`Saldo insuficiente (R$ ${atual.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}). Faça um depósito PIX!`);
+      openPix();
+      return;
+    }
+
+    const novoSaldo = Number((atual - v).toFixed(2));
+    const { error: errWallet } = await db.from("gp_wallets").update({ balance: novoSaldo }).eq("user_id", usr.id);
+    if (errWallet) return alert("Erro ao debitar saldo: " + errWallet.message);
+
+    const saldoFmt = novoSaldo.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    document.getElementById("hBal").textContent = saldoFmt;
+    const n = usr.user_metadata?.full_name || usr.email;
+    document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${saldoFmt}`;
+  }
+
+  await db.from("gp_tickets").insert({
+    ticket_code: code, user_id: usr.id, stake: v,
+    total_odd: Number(od.toFixed(2)), potential_return: Number(ret.toFixed(2)),
+    selections: selecoes, status: "open"
+  });
+
+  carregarTransacoes();
+  sel = [];
+  render();
+  slip();
+  alert(`✅ ${usandoFb ? "Freebet" : "Bilhete"} ${code} confirmado!`);
+  go("history");
+}
+
+/* CONFERÊNCIA E HISTÓRICO DE BILHETES */
+async function conferirMeusBilhetes(avisar = false) {
+  if (!db || !usr) return;
+  const { data: resApi, error } = await db.functions.invoke("football-v3", {
+    body: { action: "results" }
+  });
+  if (error) {
+    if (avisar) alert("Erro ao consultar placares: " + error.message);
+    return;
+  }
+  if (resApi?.updated > 0) {
+    await onLogin();
+    showH();
+    if (avisar) alert(`✅ ${resApi.updated} bilhete(s) atualizado(s) automaticamente!`);
+  } else if (avisar) {
+    alert("Nenhum jogo dos seus bilhetes finalizou ainda.");
+  }
+}
+
+let ticketsCache = [];
+let ticketAtual = null;
+
+async function showH() {
+  const box = document.getElementById("hist");
+  if (!usr) {
+    box.innerHTML = "Faça login para visualizar seus bilhetes.";
+    return;
+  }
+  box.innerHTML = "Carregando bilhetes...";
+  await conferirMeusBilhetes(false);
+
+  ticketsCache = [];
+  if (db) {
+    const { data } = await db.from("gp_tickets")
+      .select("*")
+      .eq("user_id", usr.id)
+      .order("created_at", { ascending: false })
+      .limit(30);
+
+    if (data && data.length) {
+      ticketsCache = data.map(t => ({
+        id: t.ticket_code,
+        dt: new Date(t.created_at).toLocaleString("pt-BR"),
+        v: Number(t.stake).toFixed(2),
+        od: Number(t.total_odd).toFixed(2),
+        ret: Number(t.potential_return).toFixed(2),
+        s: t.selections || [],
+        st: t.status || "open"
+      }));
+    }
+  }
+
+  box.innerHTML = ticketsCache.length ? ticketsCache.map((t, idx) => {
+    const corSt = t.st === "won" ? "#52c41a" : (t.st === "lost" ? "var(--rd)" : "var(--gd)");
+    const txtSt = t.st === "won" ? "GANHOU" : (t.st === "lost" ? "PERDIDO" : "EM ABERTO");
+    return `<div class="slip-it" style="cursor:pointer;transition:border-color .15s" onclick="abrirDetalhesBilhete(${idx})">
+      <div class="slip-top"><span>${t.id}</span><span style="color:${corSt}">${txtSt}</span></div>
+      <small style="color:var(--mt)">${t.dt}</small>
+      <div style="margin:6px 0">${t.s.map(x => {
+        const stJ = t.st === "won" ? "won" : (x.res || "pending");
+        const ico = stJ === "won" ? "✅" : (stJ === "lost" ? "❌" : "⏳");
+        const pl = x.placar ? ` [${x.placar}]` : "";
+        return `${ico} ${x.h} x ${x.a}${pl} · <b>${x.lb} (${Number(x.o).toFixed(2)})</b>`;
+      }).join("<br>")}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+        <small style="color:var(--gd)">Aposta: R$ ${t.v} · Cotação: ${t.od} · Retorno: R$ ${t.ret}</small>
+        <small style="color:#38bdf8;font-weight:700">Ver / Compartilhar ›</small>
+      </div>
+    </div>`;
+  }).join("") : "Nenhum bilhete registrado.";
+}
+
+function abrirDetalhesBilhete(idx) {
+  const t = ticketsCache[idx];
+  if (!t) return;
+  ticketAtual = t;
+
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt("tmCode", t.id);
+  setTxt("tmDate", t.dt);
+
+  const badge = document.getElementById("tmBadge");
+  if (badge) {
+    if (t.st === "won") {
+      badge.textContent = "GANHOU";
+      badge.style.background = "rgba(82,196,26,.15)";
+      badge.style.color = "#52c41a";
+    } else if (t.st === "lost") {
+      badge.textContent = "PERDIDO";
+      badge.style.background = "rgba(255,77,79,.15)";
+      badge.style.color = "#ff4d4f";
+    } else {
+      badge.textContent = "EM ABERTO";
+      badge.style.background = "rgba(242,183,5,.15)";
+      badge.style.color = "#f2b705";
+    }
+  }
+
+  const boxJogos = document.getElementById("tmSelections");
+  if (boxJogos) {
+    boxJogos.innerHTML = t.s.map(x => {
+      const stJ = t.st === "won" ? "won" : (x.res || "pending");
+      const corBorda = stJ === "won" ? "#52c41a" : (stJ === "lost" ? "#ff4d4f" : "#263044");
+      const selo = stJ === "won"
+        ? `<span style="color:#52c41a;font-size:11px;font-weight:800">✅ Acertou${x.placar ? " (" + x.placar + ")" : ""}</span>`
+        : (stJ === "lost"
+          ? `<span style="color:#ff4d4f;font-size:11px;font-weight:800">❌ Errou${x.placar ? " (" + x.placar + ")" : ""}</span>`
+          : `<span style="color:#f2b705;font-size:11px;font-weight:800">⏳ Aguardando</span>`);
+
+      return `
+        <div style="background:#19202e;border:1px solid #263044;border-left:4px solid ${corBorda};border-radius:9px;padding:10px 12px;margin-bottom:7px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <div style="font-size:11px;color:#9aa3b2">${x.h} x ${x.a}</div>
+            ${selo}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px">
+            <strong style="font-size:13px;color:#fff">${x.lb}</strong>
+            <strong style="font-size:14px;color:#38bdf8">${Number(x.o).toFixed(2)}</strong>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  setTxt("tmType", t.s.length > 1 ? `Múltipla (${t.s.length})` : "Simples");
+  setTxt("tmStake", "R$ " + Number(t.v).toLocaleString("pt-BR", { minimumFractionDigits: 2 }));
+  setTxt("tmOdd", Number(t.od).toFixed(2));
+  setTxt("tmReturn", "R$ " + Number(t.ret).toLocaleString("pt-BR", { minimumFractionDigits: 2 }));
+
+  document.getElementById("ticketM").classList.remove("hidden");
+}
+async function compartilharBilhete() {
+  if (!ticketAtual) return;
+  const t = ticketAtual;
+  const itens = t.s || [];
+  const W = 680;
+  const H = 115 + (itens.length * 128) + 285;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#fbf5dc";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "#121722";
+  ctx.fillRect(0, 0, W, 68);
+  ctx.font = "italic 900 28px system-ui, sans-serif";
+  ctx.fillStyle = "#f2b705";
+  ctx.fillText("TRADICIONAL", 28, 44);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText("BET", 224, 44);
+
+  ctx.font = "600 18px system-ui, sans-serif";
+  ctx.fillStyle = "#cbd5e1";
+  ctx.textAlign = "right";
+  ctx.fillText(t.dt, W - 28, 42);
+  ctx.textAlign = "left";
+
+  const linhaTracejada = (posY) => {
+    ctx.save();
+    ctx.strokeStyle = "#8a8570";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.moveTo(28, posY);
+    ctx.lineTo(W - 28, posY);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  let y = 105;
+  itens.forEach((x) => {
+    const stJ = t.st === "won" ? "won" : (x.res || "pending");
+    const statusTxt = stJ === "won" ? "Ganhou" : (stJ === "lost" ? "Perdeu" : "Aberta");
+    const statusCor = stJ === "won" ? "#15803d" : (stJ === "lost" ? "#b91c1c" : "#111827");
+    const placarTxt = x.placar ? ` (${x.placar})` : "";
+
+    ctx.font = "700 20px system-ui, sans-serif";
+    ctx.fillStyle = "#111827";
+    ctx.fillText(`Futebol · ${x.dt || "Partida"}`, 28, y);
+
+    y += 28;
+    ctx.font = "500 20px system-ui, sans-serif";
+    ctx.fillStyle = "#1f2937";
+    ctx.fillText(`${x.h} x ${x.a}${placarTxt}`.slice(0, 46), 28, y);
+
+    y += 28;
+    ctx.font = "700 20px system-ui, sans-serif";
+    ctx.fillStyle = "#111827";
+    ctx.fillText(String(x.lb).slice(0, 34), 28, y);
+
+    ctx.textAlign = "right";
+    ctx.fillText(Number(x.o).toFixed(2).replace(".", ","), W - 28, y);
+    ctx.textAlign = "left";
+
+    y += 28;
+    ctx.font = "500 19px system-ui, sans-serif";
+    ctx.fillStyle = "#374151";
+    ctx.fillText("Status:", 28, y);
+
+    ctx.font = "700 19px system-ui, sans-serif";
+    ctx.fillStyle = statusCor;
+    ctx.textAlign = "right";
+    ctx.fillText(statusTxt, W - 28, y);
+    ctx.textAlign = "left";
+
+    y += 18;
+    linhaTracejada(y);
+    y += 30;
+  });
+
+  [
+    ["Quantidade de Jogos:", String(itens.length)],
+    ["Cotação:", Number(t.od).toFixed(2).replace(".", ",")],
+    ["Total Apostado:", "R$ " + Number(t.v).toLocaleString("pt-BR", { minimumFractionDigits: 2 })],
+    ["Possível Retorno:", "R$ " + Number(t.ret).toLocaleString("pt-BR", { minimumFractionDigits: 2 })]
+  ].forEach(([lbl, val]) => {
+    ctx.font = "500 21px system-ui, sans-serif";
+    ctx.fillStyle = "#1f2937";
+    ctx.fillText(lbl, 28, y);
+    ctx.font = "700 21px system-ui, sans-serif";
+    ctx.fillStyle = "#111827";
+    ctx.textAlign = "right";
+    ctx.fillText(val, W - 28, y);
+    ctx.textAlign = "left";
+    y += 32;
+  });
+
+  y += 4;
+  linhaTracejada(y);
+  y += 34;
+
+  ctx.textAlign = "center";
+  ctx.font = "500 20px system-ui, sans-serif";
+  ctx.fillStyle = "#374151";
+  ctx.fillText("Bilhete", W / 2, y);
+  y += 30;
+  ctx.font = "900 26px system-ui, sans-serif";
+  ctx.fillStyle = "#111827";
+  ctx.fillText(t.id, W / 2, y);
+  ctx.textAlign = "left";
+
+  y += 24;
+  linhaTracejada(y);
+  y += 28;
+
+  ctx.font = "500 16px system-ui, sans-serif";
+  ctx.fillStyle = "#374151";
+  ctx.fillText("Em caso de ERROS de cotacao no sistema, as APOSTAS", 28, y);
+  y += 22;
+  ctx.fillText("serao recalculadas com as cotacoes corretas.", 28, y);
+  y += 24;
+  ctx.font = "700 16px system-ui, sans-serif";
+  ctx.fillText("TRADICIONALBET · Confira seu bilhete pelo codigo acima.", 28, y);
+
+  const corBarra = t.st === "won" ? "#16a34a" : (t.st === "lost" ? "#dc2626" : "#1d4ed8");
+  const txtBarra = t.st === "won" ? "Ganhou" : (t.st === "lost" ? "Perdido" : "Aberto");
+  ctx.fillStyle = corBarra;
+  ctx.fillRect(0, H - 56, W, 56);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 22px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(txtBarra, W / 2, H - 20);
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) return;
+    const arquivo = new File([blob], `Bilhete-${t.id}.png`, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+      try {
+        await navigator.share({ files: [arquivo], title: `Bilhete ${t.id}`, text: `🎟️ Bilhete ${t.id} · TRADICIONALBET` });
+        return;
+      } catch (_) {}
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Bilhete-${t.id}.png`;
+    link.click();
+    alert(`✅ Imagem do bilhete ${t.id} salva! Agora é só enviar no WhatsApp.`);
+  }, "image/png");
+}
+
+async function copiarCodigoBilhete() {
+  if (!ticketAtual) return;
+  await navigator.clipboard.writeText(ticketAtual.id);
+  alert(`✅ Código ${ticketAtual.id} copiado!`);
+}
+/* NAVEGAÇÃO E FILTROS */
+function setCh(c, el) { ct = c; document.querySelectorAll(".chip").forEach(x => x.classList.remove("active")); el.classList.add("active"); render(); }
+function setLg(c, el) { ct = c; document.querySelectorAll(".side-btn").forEach(x => x.classList.remove("active")); el.classList.add("active"); go("sports"); render(); }
+function setSch(s, el) { sc = s; document.querySelectorAll(".tab").forEach(x => x.classList.remove("active")); if (el) el.classList.add("active"); render(); }
+
+function go(v, el) {
+  document.querySelectorAll(".view").forEach(x => x.classList.remove("active"));
+  document.getElementById("v-" + v).classList.add("active");
+  if (el) {
+    document.querySelectorAll(".bnav button").forEach(x => x.classList.remove("active"));
+    el.classList.add("active");
+  }
+  if (v === "history") showH();
+  if (v === "account") carregarTransacoes();
+}
+
+async function logout() {
+  if (db) { try { await db.auth.signOut(); } catch (_) {} }
+  usr = null;
+  document.getElementById("hdrLogged")?.classList.add("hidden");
+  document.getElementById("hdrGuest")?.classList.remove("hidden");
+  document.getElementById("hUsr").textContent = "Entrar";
+  document.getElementById("hBal").textContent = "0,00";
+  document.getElementById("accInfo").textContent = "Visitante · R$ 0,00";
+  document.getElementById("totDep").textContent = "R$ 0,00";
+  document.getElementById("totSaq").textContent = "R$ 0,00";
+  const tx = document.getElementById("txList");
+  if (tx) tx.innerHTML = "Faça login para ver suas transações.";
+  const bAuth = document.getElementById("btnAuth");
+  if (bAuth) bAuth.classList.remove("hidden");
+  const bAdm = document.getElementById("btnAdminMenu");
+  if (bAdm) bAdm.classList.add("hidden");
+}
+
+/* HISTÓRICO DE TRANSAÇÕES */
+let txCache = [];
+let txFiltro = "all";
+
+function filtrarTx(tipo, el) {
+  txFiltro = tipo;
+  document.querySelectorAll(".tx-flt").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  renderTransacoes();
+}
+
+function renderTransacoes() {
+  const box = document.getElementById("txList");
+  if (!box) return;
+  const filtradas = txCache.filter(t => {
+    if (txFiltro === "dep") return t.cat === "dep";
+    if (txFiltro === "saq") return t.cat === "saq";
+    return true;
+  });
+  if (!filtradas.length) {
+    box.innerHTML = "Nenhuma transação encontrada neste filtro.";
+    return;
+  }
+  box.innerHTML = filtradas.map(t => {
+    let cor = "var(--gd)", lblStatus = "Pendente";
+    if (t.cat === "dep") {
+      cor = t.status === "paid" ? "#52c41a" : "var(--gd)";
+      lblStatus = t.status === "paid" ? "Concluído" : "Aguardando PIX";
+    } else if (t.cat === "saq") {
+      if (t.status === "paid" || t.status === "approved") { cor = "#52c41a"; lblStatus = "Saque Pago"; }
+      else if (t.status === "rejected" || t.status === "canceled") { cor = "var(--rd)"; lblStatus = "Recusado"; }
+      else { cor = "var(--gd)"; lblStatus = "Em análise"; }
+    } else if (t.cat === "win") {
+      cor = "#52c41a"; lblStatus = "Prêmio Pago";
+    } else if (t.cat === "bet") {
+      cor = t.status === "lost" ? "var(--rd)" : "var(--mt)";
+      lblStatus = t.status === "won" ? "Ganhou" : (t.status === "lost" ? "Perdido" : "Em aberto");
+    }
+    const dataFmt = t.dt.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    return `<div class="slip-it" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <strong style="color:${t.positivo ? "#52c41a" : "var(--rd)"}">${t.positivo ? "+" : "-"} R$ ${t.valor.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong>
+        <small style="display:block;color:var(--mt)">${t.tipo}${t.detalhe ? " · " + t.detalhe : ""} · ${dataFmt}</small>
+      </div>
+      <span style="font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px;background:rgba(255,255,255,.06);color:${cor}">${lblStatus}</span>
+    </div>`;
+  }).join("");
+}
+
+async function carregarTransacoes() {
+  const box = document.getElementById("txList");
+  if (!box) return;
+  if (!db || !usr) {
+    box.innerHTML = "Faça login para ver suas transações.";
+    document.getElementById("totDep").textContent = "R$ 0,00";
+    document.getElementById("totSaq").textContent = "R$ 0,00";
+    return;
+  }
+  box.innerHTML = "Carregando transações...";
+  const [{ data: deps }, { data: wds }, { data: tks }] = await Promise.all([
+    db.from("gp_deposits").select("amount,status,created_at").eq("user_id", usr.id).order("created_at", { ascending: false }).limit(50),
+    db.from("gp_withdrawals").select("amount,pix_key,status,created_at").eq("user_id", usr.id).order("created_at", { ascending: false }).limit(50),
+    db.from("gp_tickets").select("ticket_code,stake,potential_return,status,created_at").eq("user_id", usr.id).order("created_at", { ascending: false }).limit(50)
+  ]);
+  const totalDep = (deps || []).filter(d => d.status === "paid").reduce((s, d) => s + Number(d.amount || 0), 0);
+  const totalSaq = (wds || []).filter(w => w.status === "paid" || w.status === "approved").reduce((s, w) => s + Number(w.amount || 0), 0);
+  document.getElementById("totDep").textContent = "R$ " + totalDep.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  document.getElementById("totSaq").textContent = "R$ " + totalSaq.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+
+  const movApostas = (tks || []).flatMap(t => {
+    const dtBase = new Date(t.created_at);
+    const items = [{ cat: "bet", positivo: false, tipo: "Aposta Esportiva", valor: Number(t.stake || 0), status: t.status, dt: dtBase, detalhe: t.ticket_code }];
+    if (t.status === "won") {
+      items.push({ cat: "win", positivo: true, tipo: "Prêmio Bilhete", valor: Number(t.potential_return || 0), status: "paid", dt: new Date(dtBase.getTime() + 1000), detalhe: t.ticket_code });
+    }
+    return items;
+  });
+
+  txCache = [
+    ...(deps || []).map(d => ({ cat: "dep", positivo: true, tipo: "Depósito PIX", valor: Number(d.amount || 0), status: d.status, dt: new Date(d.created_at), detalhe: "" })),
+    ...(wds || []).map(w => ({ cat: "saq", positivo: false, tipo: "Saque PIX", valor: Number(w.amount || 0), status: w.status, dt: new Date(w.created_at), detalhe: w.pix_key })),
+    ...movApostas
+  ].sort((a, b) => b.dt - a.dt);
+
+  if (!txCache.length) {
+    box.innerHTML = "Nenhuma transação registrada ainda.";
+    return;
+  }
+  renderTransacoes();
+}
+
+/* SAQUE VIA RPC */
+async function openSaque() {
+  if (!usr) {
+    document.getElementById("aMsg").textContent = "Faça login para solicitar um saque.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
+  }
+  document.getElementById("saqueMsg").textContent = "";
+  document.getElementById("saqueValor").value = "";
+  document.getElementById("saqueM").classList.remove("hidden");
+  if (db) {
+    const { data } = await db.from("gp_wallets").select("balance").eq("user_id", usr.id).maybeSingle();
+    const saldo = Number(data?.balance ?? 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    document.getElementById("saqueDisp").textContent = "R$ " + saldo;
+  }
+}
+
+function closeSaque() { document.getElementById("saqueM").classList.add("hidden"); }
+
+async function solicitarSaque() {
+  if (!db || !usr) return;
+  const chave = document.getElementById("saqueChave").value.trim();
+  const valor = parseFloat(document.getElementById("saqueValor").value);
+  const msg = document.getElementById("saqueMsg");
+  if (!chave) { msg.textContent = "Informe sua chave PIX."; return; }
+  if (!valor || valor < 30) { msg.textContent = "O valor mínimo para saque é R$ 30,00."; return; }
+  msg.textContent = "Processando solicitação...";
+  const { data, error } = await db.rpc("solicitar_saque_pix", { p_pix_key: chave, p_amount: valor });
+  if (error) { msg.textContent = "❌ " + error.message; return; }
+  msg.textContent = "✅ " + data;
+  await onLogin();
+  await carregarTransacoes();
+  setTimeout(closeSaque, 1500);
+}
+
+/* SLOTS */
+async function girarSlot() {
+  if (!usr) {
+    document.getElementById("aMsg").textContent = "Faça login para jogar Slots.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
+  }
+  const bet = parseFloat(document.getElementById("slotBet").value) || 0;
+  const msg = document.getElementById("slotMsg");
+  const btn = document.getElementById("btnSpin");
+  if (bet < 1) { msg.textContent = "Aposta mínima: R$ 1,00"; return; }
+  const atual = parseFloat(document.getElementById("hBal").textContent.replace(/\./g, "").replace(",", ".")) || 0;
+  if (bet > atual) { msg.textContent = "Saldo insuficiente!"; return; }
+  btn.disabled = true;
+  msg.textContent = "Girando...";
+  const itens = [
+    { s: "🍒", m: 2 }, { s: "🍒", m: 2 }, { s: "🍒", m: 2 },
+    { s: "🔔", m: 3 }, { s: "🔔", m: 3 },
+    { s: "💰", m: 5 }, { s: "💎", m: 10 }, { s: "🐯", m: 20 }
+  ];
+  const sortear = () => itens[Math.floor(Math.random() * itens.length)];
+  const g = Array.from({ length: 9 }, sortear);
+  document.getElementById("slotGrid").innerHTML = g.map(x => `<div>${x.s}</div>`).join("");
+  let premio = 0;
+  [[0, 1, 2], [3, 4, 5], [6, 7, 8]].forEach(([a, b, c]) => {
+    if (g[a].s === g[b].s && g[b].s === g[c].s) premio += bet * g[a].m;
+  });
+  const novo = Number((atual - bet + premio).toFixed(2));
+  const f = novo.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  document.getElementById("hBal").textContent = f;
+  const n = usr.user_metadata?.full_name || usr.email;
+  document.getElementById("accInfo").textContent = `${n} (${usr.email}) · R$ ${f}`;
+  if (db) { try { await db.from("gp_wallets").update({ balance: novo }).eq("user_id", usr.id); } catch (_) {} }
+  msg.textContent = premio > 0 ? `🎉 GANHOU R$ ${premio.toFixed(2)}!` : `Não foi dessa vez. Tente novamente!`;
+  btn.disabled = false;
+}
+/* PAINEL ADMIN */
+let logoCliques = 0;
+function toqueLogo() {
+  logoCliques++;
+  if (logoCliques >= 5) {
+    logoCliques = 0;
+    go("admin");
+  }
+}
+
+async function carregarAdmin() {
+  const senha = document.getElementById("admPass").value;
+  const msg = document.getElementById("admMsg");
+  msg.textContent = "Verificando acesso...";
+  const { data: pixs, error } = await db.rpc("admin_listar_pix", { p_senha: senha });
+  if (error) {
+    msg.textContent = "❌ " + error.message;
+    document.getElementById("admArea").classList.add("hidden");
+    return;
+  }
+  msg.textContent = "✅ Acesso liberado!";
+  document.getElementById("admArea").classList.remove("hidden");
+
+  document.getElementById("admPixList").innerHTML = (pixs && pixs.length)
+    ? pixs.map(p => `
+      <div class="slip-it" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>R$ ${Number(p.amount).toFixed(2)}</strong> · ${p.user_email || "Usuário"}<br>
+          <small style="color:var(--mt)">TXID: ${p.txid}</small>
+        </div>
+        <button class="btn-gd" onclick="aprovarPixAdmin('${p.id}')">Aprovar</button>
+      </div>`).join("")
+    : "Nenhum depósito pendente.";
+
+  const { data: saques } = await db.rpc("admin_listar_saques", { p_senha: senha });
+  document.getElementById("admSaquesList").innerHTML = (saques && saques.length)
+    ? saques.map(s => `
+      <div class="slip-it" style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong style="color:var(--gd)">R$ ${Number(s.amount).toFixed(2)}</strong> · ${s.user_email || "Usuário"}<br>
+          <small style="color:var(--mt)">Chave PIX: ${s.pix_key}</small>
+        </div>
+        <button class="btn-gd" onclick="aprovarSaqueAdmin('${s.id}')">Marcar Pago</button>
+      </div>`).join("")
+    : "Nenhum saque pendente.";
+
+  const { data: tks } = await db.rpc("admin_listar_tickets", { p_senha: senha });
+  document.getElementById("admTicketsList").innerHTML = (tks && tks.length)
+    ? tks.map(t => `
+      <div class="slip-it">
+        <div class="slip-top"><span>${t.ticket_code} · ${t.user_email || "Usuário"}</span><span>Retorno: R$ ${Number(t.potential_return).toFixed(2)}</span></div>
+        <small style="color:var(--mt)">Aposta: R$ ${Number(t.stake).toFixed(2)} · Cotação: ${Number(t.total_odd).toFixed(2)}</small>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn-gd" style="flex:1" onclick="liquidarTicketAdmin('${t.ticket_code}','won')">✅ Pagou (Ganhou)</button>
+          <button class="btn-dk" style="flex:1;color:var(--rd)" onclick="liquidarTicketAdmin('${t.ticket_code}','lost')">❌ Perdeu</button>
+        </div>
+      </div>`).join("")
+    : "Nenhum bilhete em aberto.";
+
+  carregarSuporteAdmin();
+}
+
+async function enviarBonusAdmin() {
+  const senha = document.getElementById("admPass").value;
+  const email = document.getElementById("admMail").value.trim();
+  const valor = parseFloat(document.getElementById("admBonusVal").value);
+  if (!email || !valor) return alert("Preencha e-mail e valor.");
+  const { data, error } = await db.rpc("admin_adicionar_saldo", { p_senha: senha, p_email: email, p_valor: valor });
+  if (error) return alert("Erro: " + error.message);
+  alert("✅ " + data);
+}
+
+async function aprovarPixAdmin(id) {
+  const senha = document.getElementById("admPass").value;
+  const { data, error } = await db.rpc("admin_aprovar_pix", { p_senha: senha, p_deposit_id: id });
+  if (error) return alert("Erro: " + error.message);
+  alert("✅ " + data);
+  carregarAdmin();
+}
+
+async function aprovarSaqueAdmin(id) {
+  const senha = document.getElementById("admPass").value;
+  const { data, error } = await db.rpc("admin_aprovar_saque", { p_senha: senha, p_withdrawal_id: id });
+  if (error) return alert("Erro: " + error.message);
+  alert("✅ " + data);
+  carregarAdmin();
+}
+
+async function liquidarTicketAdmin(code, st) {
+  const senha = document.getElementById("admPass").value;
+  const { data, error } = await db.rpc("admin_liquidar_ticket", { p_senha: senha, p_ticket_code: code, p_status: st });
+  if (error) return alert("Erro: " + error.message);
+  alert("✅ " + data);
+  carregarAdmin();
+}
+
+/* SUPORTE AO VIVO */
+let supTimer = null;
+
+function abrirSuporte() {
+  if (!usr) {
+    document.getElementById("aMsg").textContent = "Entre na sua conta para falar com o suporte.";
+    document.getElementById("authM").classList.remove("hidden");
+    return;
+  }
+  document.getElementById("supM").classList.remove("hidden");
+  carregarMsgsSuporte();
+  if (supTimer) clearInterval(supTimer);
+  supTimer = setInterval(carregarMsgsSuporte, 5000);
+}
+
+function fecharSuporte() {
+  document.getElementById("supM").classList.add("hidden");
+  if (supTimer) { clearInterval(supTimer); supTimer = null; }
+}
+
+async function carregarMsgsSuporte() {
+  if (!db || !usr) return;
+  const box = document.getElementById("supMsgs");
+  const { data } = await db.from("gp_support")
+    .select("*")
+    .eq("user_id", usr.id)
+    .order("created_at", { ascending: true })
+    .limit(50);
+
+  if (!data || !data.length) {
+    box.innerHTML = '<div style="text-align:center;color:var(--mt);margin:auto">Olá! Envie sua mensagem abaixo que responderemos em instantes.</div>';
+    return;
+  }
+
+  box.innerHTML = data.map(m => {
+    const isAdmin = m.sender === "admin";
+    const hora = new Date(m.created_at).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    return `
+      <div style="align-self:${isAdmin ? "flex-start" : "flex-end"};max-width:82%;background:${isAdmin ? "#1b2232" : "rgba(242,183,5,.16)"};border:1px solid ${isAdmin ? "#2c364a" : "rgba(242,183,5,.4)"};border-radius:10px;padding:8px 10px">
+        <small style="display:block;font-size:10px;font-weight:800;color:${isAdmin ? "#52c41a" : "var(--gd)"};margin-bottom:2px">${isAdmin ? "Suporte TRADICIONALBET" : "Você"} · ${hora}</small>
+        <div style="color:#fff;word-break:break-word">${m.message.replace(/</g, "&lt;")}</div>
+      </div>`;
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+async function enviarMsgSuporte() {
+  if (!db || !usr) return;
+  const inp = document.getElementById("supInp");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = "";
+  await db.from("gp_support").insert({
+    user_id: usr.id,
+    user_email: usr.email,
+    sender: "user",
+    message: txt
+  });
+  carregarMsgsSuporte();
+}
+
+async function carregarSuporteAdmin() {
+  const senha = document.getElementById("admPass").value;
+  const box = document.getElementById("admSupList");
+  if (!box || !senha) return;
+  const { data } = await db.rpc("admin_listar_suporte", { p_senha: senha });
+  if (!data || !data.length) {
+    box.innerHTML = "Nenhuma mensagem no momento.";
+    return;
+  }
+  box.innerHTML = data.map(m => `
+    <div class="slip-it">
+      <div class="slip-top"><span>${m.user_email}</span><small style="color:var(--mt)">${m.sender === "admin" ? "Respondido" : "Cliente"}</small></div>
+      <p style="margin:5px 0;color:#fff">${m.message.replace(/</g, "&lt;")}</p>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input class="fld" id="rep_${m.id}" placeholder="Responder..." style="margin:0;flex:1;padding:6px 8px;font-size:12px">
+        <button class="btn-gd" style="padding:6px 10px" onclick="responderSuporteAdmin('${m.user_id}','${m.user_email}','rep_${m.id}')">Enviar</button>
+      </div>
+    </div>`).join("");
+}
+
+async function responderSuporteAdmin(uid, email, inpId) {
+  const senha = document.getElementById("admPass").value;
+  const txt = document.getElementById(inpId).value.trim();
+  if (!txt) return;
+  const { data, error } = await db.rpc("admin_responder_suporte", {
+    p_senha: senha, p_user_id: uid, p_email: email, p_message: txt
+  });
+  if (error) return alert("Erro: " + error.message);
+  alert("✅ " + data);
+  carregarSuporteAdmin();
+}
+
+/* CARROSSEL DE BANNERS */
+let bannerIdx = 0;
+function mudarBanner(idx) {
+  const track = document.getElementById("heroTrack");
+  const dots = document.getElementById("heroDots")?.children;
+  if (!track) return;
+  const total = track.children.length;
+  bannerIdx = (idx + total) % total;
+  track.style.transform = `translateX(-${bannerIdx * 100}%)`;
+  if (dots) {
+    Array.from(dots).forEach((d, i) => {
+      d.style.width = i === bannerIdx ? "18px" : "6px";
+      d.style.background = i === bannerIdx ? "var(--gd)" : "rgba(255,255,255,.45)";
+    });
+  }
+}
+setInterval(() => mudarBanner(bannerIdx + 1), 4000);
+
+/* SUPER ODD CHELSEA */
+function apostarSuperOddChelsea() {
+  const jogoApi = games.find(g =>
+    (g.h || "").toLowerCase().includes("chelsea") ||
+    (g.a || "").toLowerCase().includes("chelsea")
+  );
+  const matchId = jogoApi ? jogoApi.id : "sr:match:chelsea_3012";
+
+  sel = [{
+    id: matchId,
+    h: jogoApi ? jogoApi.h : "Ipswich Town",
+    a: jogoApi ? jogoApi.a : "Chelsea",
+    c: "SUPER_CHELSEA",
+    lb: "🔥 Super Odd: Chelsea marca 1+ Gol",
+    o: 12.00,
+    lv: false,
+    dt: "30/12 · 17:15"
+  }];
+
+  document.getElementById("stk").value = "5.00";
+  render();
+  slip();
+  toggleSlip(true);
+}
+
+/* INICIALIZAÇÃO */
+window.addEventListener("load", async () => {
+  setTimeout(async () => {
+    if (getDb()) {
+      const { data } = await db.auth.getSession();
+      if (data?.session?.user) {
+        usr = data.session.user;
+        await onLogin();
+      }
+    }
+    loadMatches();
+  }, 400);
+});
+
+setInterval(() => {
+  loadMatches(true);
+  if (usr) conferirMeusBilhetes(false);
+}, 180000);
+</script>
+</body>
+</html>
