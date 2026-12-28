@@ -14,7 +14,9 @@
 <style>
 :root{--bg:#0b0f17;--hd:#121722;--sf:#141a26;--cd:#1b2232;--bd:#263044;--gd:#f2b705;--tx:#fff;--mt:#8e99ad;--rd:#ff4d4f}
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
 body{background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:72px}
+main,.view,.box{min-width:0;max-width:100%}
 button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .hdr{position:sticky;top:0;z-index:30;height:60px;background:var(--hd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 14px}
 .logo{font-size:21px;font-weight:900;font-style:italic;color:var(--gd)}.logo span{color:#fff}
