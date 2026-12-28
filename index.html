@@ -363,6 +363,47 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
         <p style="font-size:11px;color:var(--mt);margin-top:10px">Tabela: 🍒 2x · 🔔 3x · 💰 5x · 💎 10x · 🐯 20x</p>
       </div>
     </section>
+        <section id="v-bingo" class="view box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div>
+          <h3 style="color:var(--gd)">🎱 BINGO AO VIVO · SALA 75</h3>
+          <small style="font-size:11px;color:var(--mt)">Rodada #<span id="bgRoundId">0000</span> · Prêmio Acumulado: <strong style="color:#52c41a" id="bgPot">R$ 50,00</strong></small>
+        </div>
+        <div style="background:var(--cd);border:1px solid var(--gd);border-radius:10px;padding:6px 12px;text-align:center">
+          <small style="display:block;font-size:9px;color:var(--mt)" id="bgPhaseLbl">PRÓXIMO SORTEIO</small>
+          <strong style="font-size:16px;color:var(--gd)" id="bgTimer">01:30</strong>
+        </div>
+      </div>
+
+      <div style="background:linear-gradient(180deg,#1b263b,#0e1420);border:1.5px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px;text-align:center">
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px">
+          <div id="bgLastBall" style="width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe066,#dfa300);color:#111;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(242,183,5,.5)">--</div>
+          <div style="text-align:left">
+            <strong id="bgStatusTxt" style="font-size:13px;color:#fff;display:block">Apostas abertas para a rodada!</strong>
+            <small id="bgSubTxt" style="font-size:11px;color:var(--mt)">Compre até 4 cartelas (R$ 2,00 cada) · Linha 3x | Bingo 25x</small>
+          </div>
+        </div>
+        <div id="bgDrawnList" style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;min-height:26px"></div>
+      </div>
+
+      <div id="bgBuyBox" style="background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="font-size:12px">
+          <strong>Comprar Cartelas (R$ 2,00 cada)</strong>
+          <small style="display:block;color:var(--mt)">Você tem <span id="bgMyCount">0</span>/4 cartelas nesta rodada</small>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn-gd" onclick="comprarCartelaBingo(1)">+1 (R$ 2)</button>
+          <button class="btn-gd" onclick="comprarCartelaBingo(4)">+4 (R$ 8)</button>
+        </div>
+      </div>
+
+      <div id="bgCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:12px"></div>
+
+      <div style="background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:12px">
+        <strong style="display:block;margin-bottom:6px;color:var(--gd)">👥 Jogadores nesta rodada</strong>
+        <div id="bgPlayersList" style="color:var(--mt)">Nenhuma cartela comprada ainda.</div>
+      </div>
+    </section>
     <section id="v-admin" class="view box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <h3 style="color:var(--gd)">⚙️ Painel Admin</h3>
