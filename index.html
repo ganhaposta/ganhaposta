@@ -339,28 +339,13 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
         </div>
       </div>
     </section>
-    <section id="v-slots" class="view box" style="text-align:center">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h3 style="color:var(--gd)">🎰 TRADICIONAL FORTUNE SLOTS</h3>
-      </div>
-      <div style="background:linear-gradient(180deg,#1b263b,#0e1420);border:2px solid var(--gd);border-radius:14px;padding:18px;max-width:340px;margin:0 auto 14px">
-        <div id="slotGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:34px;background:var(--bg);padding:12px;border-radius:10px;border:1px solid var(--bd)">
-          <div>🐯</div><div>💰</div><div>🍒</div>
-          <div>💎</div><div>🐯</div><div>🔔</div>
-          <div>🍒</div><div>💎</div><div>🐯</div>
-        </div>
-        <p id="slotMsg" style="font-size:13px;font-weight:800;color:var(--gd);margin-top:12px;min-height:20px">Escolha o valor e gire!</p>
-      </div>
-      <div style="max-width:340px;margin:0 auto">
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
-          <button class="btn-dk" onclick="document.getElementById('slotBet').value=2">R$ 2</button>
-          <button class="btn-dk" onclick="document.getElementById('slotBet').value=5">R$ 5</button>
-          <button class="btn-dk" onclick="document.getElementById('slotBet').value=10">R$ 10</button>
-          <button class="btn-dk" onclick="document.getElementById('slotBet').value=20">R$ 20</button>
-        </div>
-        <input type="number" class="stk" id="slotBet" value="5" min="1" style="text-align:center">
-        <button id="btnSpin" class="btn-gd" style="width:100%;padding:12px;font-size:15px" onclick="girarSlot()">GIRAR AGORA</button>
-        <p style="font-size:11px;color:var(--mt);margin-top:10px">Tabela: 🍒 2x · 🔔 3x · 💰 5x · 💎 10x · 🐯 20x</p>
+        <section id="v-slots" class="view box" style="text-align:center;padding:32px 16px">
+      <div style="max-width:360px;margin:0 auto;background:linear-gradient(145deg,#1b2232,#101520);border:1.5px solid var(--gd);border-radius:16px;padding:28px 20px">
+        <div style="font-size:44px;margin-bottom:10px">🎰</div>
+        <span style="background:rgba(242,183,5,.16);border:1px solid var(--gd);color:var(--gd);font-size:11px;font-weight:900;padding:4px 12px;border-radius:99px;letter-spacing:.5px">EM BREVE</span>
+        <h3 style="font-size:20px;color:#fff;margin:14px 0 8px">Cassino & Slots Oficiais</h3>
+        <p style="font-size:13px;color:var(--mt);line-height:1.5;margin-bottom:20px">Estamos integrando os melhores provedores de slots para você jogar com saldo real e giros instantâneos.</p>
+        <button class="btn-gd" style="width:100%;padding:12px;font-size:13px" onclick="go('sports')">⚽ Voltar para Apostas Esportivas</button>
       </div>
     </section>
         <section id="v-bingo" class="view box">
