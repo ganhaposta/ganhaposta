@@ -2024,31 +2024,31 @@ function mudarBanner(idx) {
 }
 setInterval(() => mudarBanner(bannerIdx + 1), 4000);
 
-/* SUPER ODD CHELSEA */
-function apostarSuperOddChelsea() {
-  const jogoApi = games.find(g =>
-    (g.h || "").toLowerCase().includes("chelsea") ||
-    (g.a || "").toLowerCase().includes("chelsea")
-  );
-  const matchId = jogoApi ? jogoApi.id : "sr:match:chelsea_3012";
+  /* SUPER ODD REAL MADRID */
+  function apostarSuperOddChelsea() {
+    const jogoApi = games.find(g =>
+      (g.h || "").toLowerCase().includes("real madrid") ||
+      (g.a || "").toLowerCase().includes("real madrid")
+    );
+    const matchId = jogoApi ? jogoApi.id : "super_real_getafe";
 
-  sel = [{
-    id: matchId,
-    h: jogoApi ? jogoApi.h : "Ipswich Town",
-    a: jogoApi ? jogoApi.a : "Chelsea",
-    c: "SUPER_CHELSEA",
-    lb: "🔥 Super Odd: Chelsea marca 1+ Gol",
-    o: 12.00,
-    lv: false,
-    dt: "30/12 · 17:15"
-  }];
+    sel = [{
+      id: matchId,
+      h: jogoApi ? jogoApi.h : "Real Madrid",
+      a: jogoApi ? jogoApi.a : "Getafe",
+      c: "SUPER_CHELSEA",
+      lb: "🔥 Super Odd: Real Madrid vence",
+      o: 10.00,
+      lv: false,
+      dt: "03/01 · 12:15"
+    }];
 
-  document.getElementById("stk").value = "5.00";
-  render();
-  slip();
-  toggleSlip(true);
-}
-
+    document.getElementById("stk").value = "5.00";
+    render();
+    slip();
+    toggleSlip(true);
+  }
+  
 /* SALA DE BINGO AO VIVO (RODADAS DE 2 MINUTOS) */
 let bgRoundAtual = 0;
 let bgMinhasCartelas = [];
